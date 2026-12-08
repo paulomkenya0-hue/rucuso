@@ -1,0 +1,10 @@
+#lc-form[hidden],#lc-inbox[hidden],#lc-settings[hidden],#lc-resolved-label[hidden] { display:none; }
+.study-intro li { margin-block:12px; line-height:1.7; }
+.notice h2 { font-size:1.2rem; }
+#lc-form>label,.lc-groups label { display:block; margin-block:18px; font-size:1rem; line-height:1.6; }
+#lc-form small { display:block; font-weight:normal; font-size:.875rem; line-height:1.6; }
+.lc-groups { border:1px solid var(--border-strong); border-radius:12px; padding:16px; margin-block:24px; }
+.lc-groups legend { font-weight:700; padding-inline:8px; }
+#lc-form input[type="checkbox"] { width:20px; height:20px; vertical-align:middle; margin-right:8px; }
+.lc-entry p { white-space:pre-wrap; overflow-wrap:anywhere; }
+#lc-filter { padding:12px; font:inherit; margin:12px; max-width:100%; }
