@@ -8,3 +8,8 @@
 #lc-form input[type="checkbox"] { width:20px; height:20px; vertical-align:middle; margin-right:8px; }
 .lc-entry p { white-space:pre-wrap; overflow-wrap:anywhere; }
 #lc-filter { padding:12px; font:inherit; margin:12px; max-width:100%; }
+
+#lc-form .lc-field-error { color:#a32020; font-weight:600; }
+#lc-form .lc-field-error[hidden] { display:none; }
+#lc-form input[aria-invalid="true"] { border:2px solid #a32020; }
+#lc-receipt:not(:empty) { border:1px solid var(--border-strong); border-radius:12px; padding:24px; margin-block:24px; overflow-wrap:anywhere; }
