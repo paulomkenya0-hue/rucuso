@@ -312,7 +312,7 @@ const PUBLIC_NAV = [
   ["sec-sports", "Michezo"],
   ["sec-education", "Elimu"],
   ["sec-loan-pending", "Mkopo Pending"],
-  ["sec-loan-challenges", "SIMS / Ada / BOOM"],
+  ["sec-loan-challenges", "SIMS / Ada / BOOM / TRANSFER"],
   ["sec-announcements", "Matangazo"],
   ["sec-leadership", "Uongozi"],
   ["sec-parliament", "Bunge"],
