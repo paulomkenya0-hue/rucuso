@@ -69,3 +69,15 @@
 .lc-copy-feedback { font-size:.875rem; }
 @media(max-width:900px) { .lc-layout { grid-template-columns:1fr; gap:24px; } }
 @media(max-width:540px) { .lc-guide,.lc-page #lc-form { padding:20px; } .lc-page .study-fields { grid-template-columns:1fr; } .lc-page #lc-receipt:not(:empty) { padding:24px 18px; } }
+
+/* Confirmed submission popup: the form closes only after database success. */
+#lc-completed[hidden] { display:none; }
+.lc-completed { padding:28px; border:1px solid #dfd9ce; border-radius:22px; background:#fffdfa; text-align:center; }
+.lc-success-dialog { position:fixed; inset:0; margin:auto; width:min(560px,calc(100% - 28px)); max-height:calc(100dvh - 32px); padding:16px; border:1px solid #dfd9ce; border-radius:24px; background:#fffdfa; color:#29251f; overflow:auto; box-shadow:0 24px 100px #0004; }
+.lc-success-dialog:not([open]) { display:none; }
+.lc-success-dialog::backdrop { background:#15120ecc; }
+.lc-modal-close { display:block; margin-left:auto; }
+.lc-page .lc-success-dialog #lc-receipt:not(:empty) { margin:0; border:0; box-shadow:none; padding:12px 12px 24px; }
+.lc-page .lc-success-dialog .lc-minister-photo { width:112px; height:112px; }
+.lc-success-dialog button:focus-visible { outline:3px solid #514a3e; outline-offset:4px; }
+@media(max-width:540px) { .lc-success-dialog { padding:12px; } .lc-page .lc-success-dialog #lc-receipt:not(:empty) { padding:12px 4px 20px; } }
