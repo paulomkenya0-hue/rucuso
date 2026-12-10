@@ -13,3 +13,24 @@
 #lc-form .lc-field-error[hidden] { display:none; }
 #lc-form input[aria-invalid="true"] { border:2px solid #a32020; }
 #lc-receipt:not(:empty) { border:1px solid var(--border-strong); border-radius:12px; padding:24px; margin-block:24px; overflow-wrap:anywhere; }
+
+/* LOAN ERROR ALERTS */
+#lc-status[data-state="error"],
+#lc-submit-status[data-state="error"] {
+ color:#b00020 !important;
+ background:#fff2f2;
+ border:2px solid #b00020;
+ border-left-width:6px;
+ border-radius:8px;
+ padding:16px;
+ margin-block:16px;
+ font-weight:800;
+ text-transform:uppercase;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+#lc-form .lc-field-error {
+ color:#b00020 !important;
+ font-weight:800;
+ text-transform:uppercase;
+}
