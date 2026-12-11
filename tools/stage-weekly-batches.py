@@ -1,0 +1,2 @@
+import subprocess
+subprocess.run(['git', 'add', '--', 'admin/loan-challenges/index.html', 'css/loan-challenges.css', 'js/loan-challenges-admin.js', 'js/loan-challenges-common.js', 'js/loan-challenges-excel.js', 'js/loan-challenges.js', 'loan-challenges/index.html', 'privacy/index.html', 'tests/loan-challenges.test.js', 'supabase/migrations/035_weekly_loan_batches.sql', 'tests/loan-batches-postgres.integration.js', 'WEEKLY_LOAN_BATCHES_SETUP.md', 'tools/stage-weekly-batches.py'], check=True)

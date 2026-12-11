@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const {$,el,rpc}=window.RucusoCommunity,{groups,normalize,validate,error}=window.RucusoLoanChallenges;
+ const {$,el,rpc,date}=window.RucusoCommunity,{groups,normalize,validate,error}=window.RucusoLoanChallenges;
  const form=$('lc-form'),f=form.elements;let open=false,receipt=null,completed=false,saving=false;
  const status=(t,isError=false)=>{
  for(const id of ['lc-status','lc-submit-status','lc-reopen-status']){
@@ -24,7 +24,7 @@
   const feedback=el('p','','lc-copy-feedback');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
   copy.addEventListener('click',async()=>{try{if(!window.navigator?.clipboard?.writeText)throw new Error('CLIPBOARD_UNAVAILABLE');await window.navigator.clipboard.writeText(saved.reference);feedback.textContent='Kumbukumbu imenakiliwa.';}catch{feedback.textContent='Haijanakiliwa. Bonyeza kwa muda mrefu namba ya kumbukumbu, kisha chagua Nakili / Copy.';}});
   const code=el('code',saved.reference,'case-secret lc-reference');code.tabIndex=0;
-  $('lc-receipt').replaceChildren(profile,el('span','✓','lc-success-mark'),el('h2',editing?'Hongera! Mabadiliko yako yamehifadhiwa.':'Hongera! Taarifa zako zimewasilishwa kikamilifu.'),el('p','NAMBA YAKO YA KUMBUKUMBU','lc-reference-label'),code,el('p','Ihifadhi kwa ufuatiliaji kupitia Wizara ya Mikopo. Tumia kumbukumbu hii pamoja na simu iliyosajiliwa kufungua na kuhariri taarifa zako.'),copy,feedback);
+  $('lc-receipt').replaceChildren(profile,el('span','✓','lc-success-mark'),el('h2',editing?'Hongera! Mabadiliko yako yamehifadhiwa.':'Hongera! Taarifa zako zimewasilishwa kikamilifu.'),el('p','Mabadiliko ya taarifa hutenganishwa na usajili mpya katika batch ya wiki.','lc-batch-note'),el('p','NAMBA YAKO YA KUMBUKUMBU','lc-reference-label'),code,el('p','Ihifadhi kwa ufuatiliaji kupitia Wizara ya Mikopo. Tumia kumbukumbu hii pamoja na simu iliyosajiliwa kufungua na kuhariri taarifa zako.'),copy,feedback);
  }
 
  const dialog=$('lc-success-dialog');
@@ -87,5 +87,18 @@
    form.scrollIntoView?.({behavior:'smooth',block:'start'});
   }catch(err){submitError(error(err));}finally{button.disabled=false;}
  });
- rpc('loan_challenges_info').then(info=>{open=info?.is_open===true;form.hidden=!open;status(open?'Jaza taarifa kwa usahihi na chagua changamoto zote zinazokuhusu.':'Kupokea na kusasisha taarifa kumefungwa kwa sasa.');}).catch(e=>submitError(error(e)));
+ let scheduleTimer=null,scheduleVersion=0;
+ async function refreshSchedule(showStatus=true){
+  const ticket=++scheduleVersion,info=await rpc('loan_challenges_info');if(ticket!==scheduleVersion)return;
+  open=info?.is_open===true;
+  if(!completed&&!saving)form.hidden=!open;
+  const text=open?'INAPOKEA · Kufunga: '+date(info.closes_at):info.manually_open===false?'Kupokea kumesitishwa na msimamizi. Ratiba ya kawaida: Jumatatu 08:00–Ijumaa 17:00.':'IMEFUNGWA · Itafunguliwa: '+date(info.next_opens_at);
+  $('lc-schedule').replaceChildren(el('h2','Ratiba ya kupokea taarifa'),el('p','Jumatatu saa 08:00 hadi Ijumaa saa 17:00 · Tanzania'),el('strong',text),el('p',info.batch_label||''));
+  if(showStatus&&!completed&&!receipt&&!saving)status(open?'Jaza mara moja kwa usahihi. Taarifa zilizokwisha kujazwa hurekebishwa kupitia Hariri taarifa zako.':text);
+  if(scheduleTimer!==null)window.clearTimeout?.(scheduleTimer);
+  const target=open?info.closes_at:info.next_opens_at,delay=new Date(target)-new Date(info.server_now)+200;
+  if(Number.isFinite(delay)&&delay>0&&window.setTimeout)scheduleTimer=window.setTimeout(()=>refreshSchedule(false).catch(e=>submitError(error(e))),Math.min(delay,300000));
+ }
+ window.addEventListener?.('focus',()=>refreshSchedule(false).catch(e=>submitError(error(e))));
+ refreshSchedule().catch(e=>submitError(error(e)));
 })();

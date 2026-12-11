@@ -100,3 +100,14 @@
 .lc-search-form { margin-block:24px; }
 .lc-search-form label { display:block; font-weight:700; margin-bottom:8px; }
 #lc-search { width:100%; min-width:0; padding:14px; border:1px solid var(--border-strong); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; }
+
+/* Weekly workbench: a neutral surface with restrained navy accents. */
+.lc-batch-panel,.lc-schedule { background:var(--brand-soft); border:1px solid var(--brand-line); border-radius:18px; padding:22px; margin-bottom:24px; }
+.lc-batch-panel h2,.lc-schedule h2 { margin-top:0; }
+.lc-batch-panel label { display:grid; gap:8px; font-weight:700; }
+#lc-batch { width:100%; min-width:0; border:1px solid var(--border-strong); border-radius:10px; padding:14px; background:var(--surface); color:var(--text); font:inherit; }
+.lc-batch-summary { font-weight:700; line-height:1.8; }
+.lc-kind-tabs .btn { flex:1 1 150px; }
+.lc-batch-panel button:disabled { cursor:not-allowed; }
+.lc-schedule strong { display:block; line-height:1.8; color:var(--brand-heading); }
+@media(max-width:540px) { .lc-batch-panel,.lc-schedule { padding:18px; } }
