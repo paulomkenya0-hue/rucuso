@@ -126,3 +126,33 @@
   --muted-2: #aeb4a5;
   --gold-text: #c4c8b9;
 }
+
+/* Neutral milk surfaces, readable feedback and a visible keyboard focus. */
+.public-milk {
+  --border-strong: #858b80;
+  --focus-ring: #304e65;
+  --ok: #215b45;
+  --ok-bg: #edf5f0;
+  --warn: #805112;
+  --warn-bg: #fff4df;
+  --crit: #a21d2d;
+  --crit-bg: #fff0f1;
+  --info: #244c68;
+  --info-bg: #eef3f8;
+}
+.public-milk :focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; }
+.public-milk .err { color:var(--crit); background:var(--crit-bg); border-left:4px solid var(--crit); padding:12px 16px; border-radius:8px; }
+.public-milk .ok-msg { color:var(--ok); }
+.public-milk input[type="checkbox"],.public-milk input[type="radio"] { accent-color:var(--text-strong); }
+:root[data-theme="dark"] .public-milk {
+  --border-strong: #8c9785;
+  --focus-ring: #d7e2ec;
+  --ok: #b3e2c9;
+  --ok-bg: #173d30;
+  --warn: #f5d79a;
+  --warn-bg: #49360f;
+  --crit: #ffc2c9;
+  --crit-bg: #4f2028;
+  --info: #c2d9ee;
+  --info-bg: #20384d;
+}

@@ -126,11 +126,11 @@ async function identify(req: Request, admin: any, anon: any): Promise<{
 
   const { data: profile } = await admin
     .from("profiles")
-    .select("full_name, role, active, permissions, position")
+    .select("full_name, role, active, permissions, position, must_change_password")
     .eq("id", data.user.id)
     .maybeSingle();
 
-  if (!profile || profile.active !== true) {
+  if (!profile || profile.active !== true || profile.must_change_password === true) {
     return { role: "user", userId: data.user.id, name: null, superAdmin: false };
   }
 

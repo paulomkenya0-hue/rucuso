@@ -19,11 +19,11 @@ export async function requireSuperAdmin(
 
   const { data: profile, error: profErr } = await supabase
     .from("profiles")
-    .select("id, full_name, role, active")
+    .select("id, full_name, role, active, must_change_password")
     .eq("id", userData.user.id)
     .maybeSingle();
   if (profErr || !profile) return json(req, { error: "NO_PROFILE" }, 403);
-  if (!profile.active || profile.role !== "super_admin") {
+  if (!profile.active || profile.must_change_password === true || profile.role !== "super_admin") {
     return json(req, { error: "FORBIDDEN_NOT_SUPER_ADMIN" }, 403);
   }
   return { id: profile.id, full_name: profile.full_name };
@@ -50,11 +50,11 @@ export async function requireHeslbManager(
 
   const { data: profile, error: profErr } = await supabase
     .from("profiles")
-    .select("id, full_name, role, active, permissions, ministry_id")
+    .select("id, full_name, role, position, active, permissions, ministry_id, must_change_password")
     .eq("id", userData.user.id)
     .maybeSingle();
   if (profErr || !profile) return json(req, { error: "NO_PROFILE" }, 403);
-  if (!profile.active) return json(req, { error: "FORBIDDEN_NOT_HESLB_MANAGER" }, 403);
+  if (!profile.active || profile.must_change_password === true) return json(req, { error: "FORBIDDEN_NOT_HESLB_MANAGER" }, 403);
 
   const identity = { id: profile.id, full_name: profile.full_name };
   if (profile.role === "super_admin") return identity;
@@ -63,7 +63,8 @@ export async function requireHeslbManager(
     return json(req, { error: "FORBIDDEN_NOT_HESLB_MANAGER" }, 403);
   }
   const canManage = profile.role === "leader"
-    || profile.permissions?.manage_heslb_beneficiaries === true;
+    ? ["minister", "deputy_minister"].includes(profile.position)
+    : profile.permissions?.manage_heslb_beneficiaries === true;
   if (!canManage || !profile.ministry_id) {
     return json(req, { error: "FORBIDDEN_NOT_HESLB_MANAGER" }, 403);
   }
