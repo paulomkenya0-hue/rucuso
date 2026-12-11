@@ -156,3 +156,33 @@
   --info: #c2d9ee;
   --info-bg: #20384d;
 }
+
+/* Visible navy accents; the page itself remains white/milk. */
+.public-milk {
+ --navy:#18344d;
+ --brand-heading:#18344d;
+ --navy-700:#10283c;
+ --navy2:#244e70;
+ --brand-button:#244e70;
+ --brand-button-hover:#18344d;
+ --brand-button-ink:#ffffff;
+ --brand-soft:#eef4f9;
+ --brand-line:#b4c8d9;
+}
+.public-milk .btn--primary { background:var(--brand-button); border-color:var(--brand-button); color:var(--brand-button-ink); }
+.public-milk .btn--primary:hover:not(:disabled) { background:var(--brand-button-hover); border-color:var(--brand-button-hover); }
+.public-milk h1,.public-milk h2,.public-milk h3,.public-milk .hero__title { color:var(--brand-heading); }
+.public-milk .hero__panel { border-top:4px solid var(--brand-button); background:var(--brand-soft); }
+.public-milk .quickcard:hover,.public-milk .linkcard:hover { border-color:var(--brand-line); background:var(--brand-soft); }
+.public-milk .sitefooter { border-top:3px solid var(--brand-button); }
+:root[data-theme="dark"] .public-milk {
+ --brand-heading:#c1d5e6;
+ --brand-button:#2c5d7e;
+ --brand-button-hover:#244e70;
+ --brand-soft:#1f303d;
+ --brand-line:#8da9c0;
+}
+:root[data-theme="dark"] .public-milk .btn--primary { border-color:var(--brand-line); }
+
+.public-milk a:not(.btn) { color:var(--brand-heading); }
+.public-milk a.drawer__link--cta { color:#fff; }

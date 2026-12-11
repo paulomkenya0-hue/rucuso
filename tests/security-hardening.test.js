@@ -19,7 +19,7 @@ function contrast(a,b){const x=luminance(a),y=luminance(b);return(Math.max(x,y)+
  const light=rules('.public-milk'),dark={...light,...rules(':root[data-theme="dark"] .public-milk')};
  for(const[mode,tokens]of [['light',light],['dark',dark]]){
   for(const key of ['--text','--text-strong','--muted','--muted-2'])for(const bg of ['--bg','--surface','--bg-alt'])assert(contrast(tokens[key],tokens[bg])>=4.5,`${mode} ${key}/${bg}`);
-  for(const key of ['ok','warn','crit','info'])assert(contrast(tokens['--'+key],tokens['--'+key+'-bg'])>=4.5,`${mode} ${key}`);
+  assert(contrast(tokens['--brand-button'],tokens['--brand-button-ink'])>=4.5,mode+' brand button');assert(contrast(tokens['--brand-heading'],tokens['--bg'])>=4.5,mode+' navy heading');for(const key of ['ok','warn','crit','info'])assert(contrast(tokens['--'+key],tokens['--'+key+'-bg'])>=4.5,`${mode} ${key}`);
   for(const bg of ['--bg','--surface']){assert(contrast(tokens['--focus-ring'],tokens[bg])>=3,`${mode} focus`);assert(contrast(tokens['--border-strong'],tokens[bg])>=3,`${mode} control boundary`);}
  }
  console.log('Security/colour: real Edge gates reject forced-password/inactive/unprivileged roles; minister/deputy/explicit admins remain authorized; light/dark text and feedback >=4.5:1 and focus/control boundaries >=3:1.');

@@ -81,3 +81,18 @@
 .lc-page .lc-success-dialog .lc-minister-photo { width:112px; height:112px; }
 .lc-success-dialog button:focus-visible { outline:3px solid var(--focus-ring); outline-offset:4px; }
 @media(max-width:540px) { .lc-success-dialog { padding:12px; } .lc-page .lc-success-dialog #lc-receipt:not(:empty) { padding:12px 4px 20px; } }
+
+/* Reopen and manage a submitted record. */
+.lc-page .lc-guide,.lc-page #lc-form { border-top:4px solid var(--brand-button); }
+.lc-page .lc-guide ol li::before { color:var(--brand-heading); background:var(--brand-soft); width:32px; height:32px; display:grid; place-items:center; border-radius:8px; }
+.lc-page .lc-groups label:has(input:checked) { border-color:var(--brand-button); background:var(--brand-soft); }
+.lc-page #lc-form input[type="checkbox"] { accent-color:var(--brand-button); }
+.lc-page .lc-success-mark { color:var(--brand-heading); background:var(--brand-soft); }
+.lc-reopen-card { border-top:4px solid var(--brand-button); }
+#lc-reopen-status[data-state="error"] { color:var(--crit); background:var(--crit-bg); border:2px solid var(--crit); border-left-width:6px; border-radius:8px; padding:16px; font-weight:800; text-transform:uppercase; }
+#lc-reopen-status:empty { display:none; }
+#lc-reopen button { margin-top:18px; }
+.lc-delete { color:var(--crit); border-color:var(--crit); }
+.lc-delete:hover { background:var(--crit-bg); }
+
+.lc-edit-shortcut { margin:0 0 16px; }
