@@ -28,8 +28,8 @@
  }
  function card(r){
   const n=el('article',null,'study-card lc-entry');n.append(el('h2',r.full_name),el('p',`${r.index_number}\n${r.registration_number}\nSimu: ${r.phone}\nJinsia: ${r.gender||'Haijawekwa'}`),el('p',Object.values(groups).filter(g=>r[g.field]).map(g=>g.label).join('\n')||'Changamoto zote zimetatuliwa.'),el('p',`${kindName(r.entry_kind)} · Toleo ${r.edit_version||1} · ${r.reference} · Imesasishwa: ${date(r.updated_at)}`,'study-meta'));
-  if(batch==='registry'||selected()?.status==='open'){
-   const remove=el('button','Futa rekodi ya sasa','btn btn--ghost lc-delete');remove.type='button';remove.addEventListener('click',async()=>{
+  {
+   const remove=el('button','FUTA MWANAFUNZI — rekodi ya sasa','btn btn--ghost lc-delete');remove.type='button';remove.addEventListener('click',async()=>{
     if(!window.confirm('Futa rekodi ya sasa ya '+r.full_name+' ('+r.registration_number+')? Kumbukumbu haitafungua rekodi tena. Nakala za batches zilizofungwa zitabaki kwenye historia.'))return;
     remove.disabled=true;try{await rpc('delete_loan_challenge',{p_id:r.id,p_reference:r.reference});await refreshBatches();await load(true);status('Rekodi ya sasa imefutwa. Historia ya batches zilizofungwa imehifadhiwa.');}catch(e){status(error(e));}finally{remove.disabled=false;}
    });n.append(remove);
@@ -45,9 +45,9 @@
   finally{if(ticket===version){loading=false;$('lc-more').disabled=false;}}
  }
  async function exportRows(key,query,selection){const rows=[];let before=null,snap=null;while(true){const page=await rpc('search_loan_batch',{...selection,p_group:key,p_search:query,p_before:before?.created_at||null,p_before_id:before?.id||null,p_snapshot:snap});snap=page.snapshot;rows.push(...page.rows);if(page.rows.length<200)break;before=page.rows.at(-1);}return rows;}
- async function download(all){
+ async function download(all,registryAll=false){
   if(exporting)return;exporting=true;$('lc-export-all').disabled=$('lc-export-group').disabled=true;
-  try{if(await refreshBatches())await load(true);const key=all?'all':group,query=search,selection=scope(),b=selected();status('Inaandaa Excel…');const rows=await exportRows(key,query,selection);if(!rows.length){status('Hakuna taarifa katika chaguo hili.');return;}
+  try{if(await refreshBatches())await load(true);const key=all?'all':group,query=registryAll?'':search,selection=registryAll?{p_batch:null,p_kind:'all'}:scope(),b=registryAll?null:selected();status('Inaandaa Excel…');const rows=await exportRows(key,query,selection);if(!rows.length){status('Hakuna taarifa katika chaguo hili.');return;}
    const names={all:'Wote',sims:'SIMS',tuition:'Ada',boom:'BOOM',transfer:'TRANSFER',continuing:'CONTINUOUS'},bytes=all?window.RucusoLoanChallengeExcel.all(rows):window.RucusoLoanChallengeExcel.workbook([{name:names[key],rows}]);
    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=url;a.download=`rucuso-${b?new Date(b.opens_at).toISOString().slice(0,10)+'_'+new Date(b.closes_at).toISOString().slice(0,10):'REJISTA'}-${selection.p_kind}-${all?'Makundi-yote':names[key]}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
    status(`Excel ya ${b?b.label:'REJISTA'} · ${kindName(selection.p_kind)} imeandaliwa kwa rekodi ${rows.length}.${query?' Utafutaji: '+query+'.':''} Kupakua hakuweki alama ya Imetumwa moja kwa moja.`);
@@ -63,6 +63,7 @@
  $('lc-search-form').addEventListener('submit',e=>{e.preventDefault();return load(true).catch(e=>status(error(e)));});
  $('lc-search-clear').addEventListener('click',()=>{$('lc-search').value='';return load(true).catch(e=>status(error(e)));});
  $('lc-refresh').addEventListener('click',async()=>{try{await refreshBatches();await load(true);}catch(e){status(error(e));}});$('lc-filter').addEventListener('change',()=>load(true).catch(e=>status(error(e))));$('lc-more').addEventListener('click',()=>load(false).catch(e=>status(error(e))));$('lc-export-all').addEventListener('click',()=>download(true));$('lc-export-group').addEventListener('click',()=>download(false));
+ $('lc-export-registry').addEventListener('click',()=>download(true,true));
  $('lc-toggle').addEventListener('click',async()=>{const b=$('lc-toggle');b.disabled=true;try{await rpc('configure_loan_challenges',{p_open:!manualOpen});await settings();status('Hali ya kupokea taarifa imebadilishwa. Ratiba ya wiki inaendelea kutumika.');}catch(e){status(error(e));}finally{b.disabled=false;}});
  async function settings(){const info=await rpc('loan_challenges_info');manualOpen=info?.manually_open??info?.is_open===true;$('lc-open-state').textContent=manualOpen?'Kupokea kumeruhusiwa kwa ratiba: Jumatatu 08:00–Ijumaa 17:00 (Tanzania).':'Kupokea kumesitishwa na super admin.';$('lc-toggle').textContent=manualOpen?'Sitisha kupokea taarifa':'Ruhusu kupokea kwa ratiba';$('lc-settings').hidden=false;}
  async function refreshWorkflow(){

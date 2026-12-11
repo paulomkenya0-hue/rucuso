@@ -111,3 +111,8 @@
 .lc-batch-panel button:disabled { cursor:not-allowed; }
 .lc-schedule strong { display:block; line-height:1.8; color:var(--brand-heading); }
 @media(max-width:540px) { .lc-batch-panel,.lc-schedule { padding:18px; } }
+
+/* Export controls are explicit and wrap on mobile. */
+.lc-export-toolbar{padding:20px;border:2px solid var(--brand-button);border-radius:14px;background:var(--surface);margin-bottom:12px}
+.lc-export-toolbar button,#lc-export-registry{min-height:48px;white-space:normal}
+.lc-delete{display:inline-flex;min-height:44px;font-weight:800}
