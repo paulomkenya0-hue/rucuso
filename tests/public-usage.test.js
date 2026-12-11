@@ -1,0 +1,21 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('js/public-usage.js','utf8');
+const settle=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r));};
+(async()=>{
+ const nodes={},handlers={},requests=[],intervals=[],saved={};let fail=false,clock=10000;
+ const document={hidden:false,getElementById:id=>nodes[id]||=( {textContent:''}),addEventListener:(k,f)=>handlers[k]=f};
+ const window={RUCUSO_CONFIG:{SUPABASE_URL:'https://example.supabase.co',SUPABASE_ANON_KEY:'public-key'},addEventListener:(k,f)=>handlers[k]=f};
+ const DateMock=class extends Date{static now(){return clock;}};
+ const context={window,document,Date:DateMock,Intl,crypto:require('node:crypto').webcrypto,sessionStorage:{getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v},AbortSignal,setInterval:f=>intervals.push(f),fetch:async(url,opts)=>{const args=JSON.parse(opts.body);requests.push({url,args});if(fail)throw Error('offline');return{ok:true,json:async()=>url.endsWith('ru_usage_event')?{accepted:true}:{total_sessions:100,active_sessions:2,today_sessions:10,hour_sessions:4,today_clicks:25,hour_clicks:5,server_now:'2026-12-11T12:00:00Z'}};}};
+ vm.runInNewContext(source,context);await settle();assert.equal(nodes['ru-total'].textContent,'100');assert.match(nodes['ru-usage-state'].textContent,/Imesawazishwa/);
+ const target={dataset:{ruAction:'find_services'},matches:()=>false,id:''};
+ const click=trusted=>handlers.click({isTrusted:trusted,target:{closest:()=>target}});
+ click(true);click(true);await settle();assert.equal(requests.filter(r=>r.args.p_action==='find_services').length,1);
+ clock+=1000;click(false);await settle();assert.equal(requests.filter(r=>r.args.p_action==='find_services').length,1);
+ fail=true;clock+=1000;click(true);await settle();const queued=JSON.parse(saved['rucuso-usage-v1']).queue;assert.equal(queued.length,1);assert.match(nodes['ru-usage-state'].textContent,/session hii pekee/);assert.equal(nodes['ru-total'].textContent,'—');
+ fail=false;handlers.online();await settle();assert.equal(JSON.parse(saved['rucuso-usage-v1']).queue.length,0);const tries=requests.filter(r=>r.args.p_event===queued[0].id);assert.equal(tries.length,2);assert.equal(tries[0].args.p_session,tries[1].args.p_session);
+ document.hidden=true;clock+=1000;click(true);await settle();assert.equal(JSON.parse(saved['rucuso-usage-v1']).queue.length,0);
+ const before=requests.length;vm.runInNewContext(source,context);await settle();assert.equal(requests.length,before);
+ assert.equal(intervals.length,2);for(const r of requests)assert(!JSON.stringify(r.args).includes('full_name'));
+ console.log('Public usage client passed: single listener, double-click debounce, synthetic click rejection, anonymous payload, local-only fallback, retained retry UUID, hidden-tab pause and sync.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
