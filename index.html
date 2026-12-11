@@ -40,6 +40,7 @@
      prefers-reduced-motion. -->
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/public-milk.css?v=records-brand-20261211">
+<link rel="stylesheet" href="css/home-2027.css?v=1">
 </head>
 <body class="public-milk">
 <a class="skip-link" href="#main">Rukia hadi maudhui makuu</a>
@@ -165,22 +166,12 @@
         <p class="hero__eyebrow"><span id="heroGreeting">Ruaha Catholic University</span></p>
         <h1 class="hero__title" id="heroTitle">
           RUCUSO
-          <em>Sauti yako. Chuo chako. Mustakabali wako.</em>
+          <em>Huduma zako za chuo, sehemu moja.</em>
         </h1>
         <p class="hero__lede">
-          Tunawawezesha wanafunzi kupata huduma, kutoa maoni na kufuatilia uwajibikaji wa viongozi.
-          RUCUSO ni jukwaa la kueleza changamoto, kuomba msaada na kutoa mapendekezo kwa chuo.
+          Pata msaada, wasilisha changamoto na fuatilia taarifa zako kupitia RUCUSO. Mwaka wa Masomo 2026/2027.
         </p>
-        <div class="btnrow">
-          <button class="btn btn--primary" onclick="go('submit')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-            Toa Maoni
-          </button>
-          <button class="btn btn--onDark" onclick="goSection('sec-services')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h6"/></svg>
-            Huduma za Wanafunzi
-          </button>
-        </div>
+        <div class="btnrow"><button class="btn btn--primary" onclick="goSection('home-priority')">Tafuta huduma</button><button class="btn btn--ghost" onclick="go('track')">Fuatilia taarifa</button></div>
       </div>
 
       <div class="hero__panel">
@@ -193,8 +184,8 @@
     </div>
   </section>
 
-  <!-- ---------- quick actions ---------- -->
-  <section class="section section--edge" aria-labelledby="qaTitle">
+<section class="section container" id="home-priority" aria-labelledby="priority-title"><div class="home-heading"><div><span class="eyebrow">ANZA HAPA · 2026/2027</span><h2 id="priority-title">Unahitaji msaada gani?</h2></div></div><div class="home-priority-grid"><a class="home-service" href="/loan-challenges/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v14H3zM16 11h5v5h-5z"/></svg><h3>Mikopo</h3><p>SIMS, ada, BOOM, TRANSFER na CONTINUOUS.</p><span>Fungua huduma →</span></a><a class="home-service" href="/education/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1z"/></svg><h3>Elimu</h3><p>Wasilisha changamoto na mapendekezo ya masomo.</p><span>Fungua huduma →</span></a><a class="home-service" href="/community/#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 6-8 11-8-5-8-11V5z"/></svg><h3>Ulinzi na jumuiya</h3><p>Ripoti kilichopotea au jiunge na jumuiya.</p><span>Fungua huduma →</span></a><a class="home-service" href="/study/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM6 10v7q6 5 12 0v-7"/></svg><h3>Study Hub</h3><p>Tafuta, changia au omba nyenzo za masomo.</p><span>Fungua huduma →</span></a></div></section>  <!-- ---------- quick actions ---------- -->
+<details class="home-disclosure"><summary>Huduma nyingine na uthibitisho wa taarifa</summary>  <section class="section section--edge" aria-labelledby="qaTitle">
     <div class="container">
       <div class="sechead">
         <span class="eyebrow">Anza hapa</span>
@@ -286,10 +277,10 @@
         </button>
       </div>
     </div>
-  </section>
+  </section></details>
 
   <!-- ---------- about ---------- -->
-  <section class="section section--tint" id="sec-about" aria-labelledby="aboutTitle">
+  <details class="home-disclosure"><summary>Kuhusu RUCUSO</summary><section class="section section--tint" id="sec-about" aria-labelledby="aboutTitle">
     <div class="container">
       <div class="grid" style="grid-template-columns:1fr;gap:var(--sp-6);" data-about-grid>
         <div class="sechead" style="margin-bottom:0;">
@@ -319,10 +310,10 @@
         </div>
       </div>
     </div>
-  </section>
+  </section></details>
 
   <!-- ---------- student services ---------- -->
-  <section class="section" id="sec-services" aria-labelledby="servicesTitle">
+  <details class="home-disclosure"><summary>Huduma zote za wanafunzi</summary><section class="section" id="sec-services" aria-labelledby="servicesTitle">
     <div class="container">
       <div class="sectionhead-row">
         <div class="sechead">
@@ -333,24 +324,24 @@
       </div>
       <div class="svcgrid" id="serviceGrid"></div>
     </div>
-  </section>
+  </section></details>
 
-  <section class="section section--tint" id="sec-study" aria-labelledby="studyTitle">
+  <details class="home-disclosure"><summary>Study Hub — nyenzo za masomo</summary><section class="section section--tint" id="sec-study" aria-labelledby="studyTitle">
     <div class="container"><div class="sechead"><span class="eyebrow">Jifunze. Changia. Songa mbele.</span>
     <h2 class="sectitle" id="studyTitle">RUCU Study Hub</h2>
     <p class="secsub">Tafuta notes na past papers, changia ulizo nazo au omba material inayokosekana. Michango hupitiwa kabla ya kuchapishwa.</p>
     </div><div class="btnrow"><a class="btn btn--primary" href="study/">Fungua Study Hub →</a><a class="btn btn--ghost" href="study/#contribute">Changia au omba material</a></div></div>
-  </section>
+  </section></details>
 
-  <section class="section" id="sec-community" aria-labelledby="communityTitle"><div class="container"><div class="sechead"><span class="eyebrow">Tuko pamoja</span><h2 class="sectitle" id="communityTitle">Huduma na Jumuiya ya Wanafunzi</h2><p class="secsub">Ripoti kitu kilichopotea, toa maoni kuhusu chuo au jiunge na mazungumzo ya wanafunzi.</p></div><div class="btnrow"><a class="btn btn--primary" href="community/#security">Nimepoteza / nimeokota kitu</a><a class="btn btn--ghost" href="community/#feedback">Toa maoni ya chuo</a><a class="btn btn--ghost" href="community/#chat">Chat ya wanafunzi</a></div></div></section>
+  <details class="home-disclosure"><summary>Ulinzi, maoni na jumuiya</summary><section class="section" id="sec-community" aria-labelledby="communityTitle"><div class="container"><div class="sechead"><span class="eyebrow">Tuko pamoja</span><h2 class="sectitle" id="communityTitle">Huduma na Jumuiya ya Wanafunzi</h2><p class="secsub">Ripoti kitu kilichopotea, toa maoni kuhusu chuo au jiunge na mazungumzo ya wanafunzi.</p></div><div class="btnrow"><a class="btn btn--primary" href="community/#security">Nimepoteza / nimeokota kitu</a><a class="btn btn--ghost" href="community/#feedback">Toa maoni ya chuo</a><a class="btn btn--ghost" href="community/#chat">Chat ya wanafunzi</a></div></div></section></details>
 
-  <section class="section section--tint" id="sec-sports" aria-labelledby="sportsHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Michezo · Tukio la sasa</span><h2 class="sectitle" id="sportsHeading">Jisajili kwenye Michezo na Mashindano</h2><p class="secsub">Netball, volleyball, basketball, mpira wa miguu na mashindano mengine. Chagua mchezo mmoja au zaidi, jisajili mapema.</p></div><a class="btn btn--primary" href="/sports/">Chagua michezo yako →</a></div></section>
+  <details class="home-disclosure"><summary>Michezo na mashindano</summary><section class="section section--tint" id="sec-sports" aria-labelledby="sportsHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Michezo · Tukio la sasa</span><h2 class="sectitle" id="sportsHeading">Jisajili kwenye Michezo na Mashindano</h2><p class="secsub">Netball, volleyball, basketball, mpira wa miguu na mashindano mengine. Chagua mchezo mmoja au zaidi, jisajili mapema.</p></div><a class="btn btn--primary" href="/sports/">Chagua michezo yako →</a></div></section></details>
 
-  <section class="section" id="sec-loan-challenges" aria-labelledby="loanChallengesHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Mikopo na Uwezeshaji</span><h2 class="sectitle" id="loanChallengesHeading">Changamoto za mkopo: SIMS, Ada, BOOM, TRANSFER na CONTINUOUS</h2><p class="secsub">Wanufaika wa HESLB: allocation haionekani SIMS, disbursement ya ada haipo au BOOM haijaonekana? Jaza mara moja, chagua changamoto zote zinazokuhusu.</p></div><a class="btn btn--primary" href="/loan-challenges/">Wasilisha changamoto ya mkopo</a></div></section>
+  <details class="home-disclosure"><summary>Changamoto za mkopo HESLB</summary><section class="section" id="sec-loan-challenges" aria-labelledby="loanChallengesHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Mikopo na Uwezeshaji</span><h2 class="sectitle" id="loanChallengesHeading">Changamoto za mkopo: SIMS, Ada, BOOM, TRANSFER na CONTINUOUS</h2><p class="secsub">Wanufaika wa HESLB: allocation haionekani SIMS, disbursement ya ada haipo au BOOM haijaonekana? Jaza mara moja, chagua changamoto zote zinazokuhusu.</p></div><a class="btn btn--primary" href="/loan-challenges/">Wasilisha changamoto ya mkopo</a></div></section></details>
 
-  <section class="section section--tint" id="sec-loan-pending" aria-labelledby="loanPendingHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Mikopo na Uwezeshaji</span><h2 class="sectitle" id="loanPendingHeading">Malipo ya mkopo bado Pending?</h2><p class="secsub">Umeoneshwa cheque number lakini malipo bado pending? Wasilisha taarifa zako kwa Waziri wa Mikopo kwa ajili ya ufuatiliaji.</p></div><a class="btn btn--primary" href="/loan-pending/">Wasilisha sample yako →</a></div></section>
+  <details class="home-disclosure"><summary>Malipo ya mkopo Pending</summary><section class="section section--tint" id="sec-loan-pending" aria-labelledby="loanPendingHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Mikopo na Uwezeshaji</span><h2 class="sectitle" id="loanPendingHeading">Malipo ya mkopo bado Pending?</h2><p class="secsub">Umeoneshwa cheque number lakini malipo bado pending? Wasilisha taarifa zako kwa Waziri wa Mikopo kwa ajili ya ufuatiliaji.</p></div><a class="btn btn--primary" href="/loan-pending/">Wasilisha sample yako →</a></div></section></details>
 
-  <section class="section" id="sec-education" aria-labelledby="educationHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Elimu · RUCU</span><h2 class="sectitle" id="educationHeading">Maoni na Malalamiko ya Elimu</h2><p class="secsub">Mwanafunzi, CR, Mbunge au Waziri: wasilisha changamoto za masomo na mapendekezo yako kwa Wizara ya Elimu.</p></div><a class="btn btn--primary" href="/education/">Wasilisha jambo lako →</a></div></section>
+  <details class="home-disclosure"><summary>Maoni na malalamiko ya elimu</summary><section class="section" id="sec-education" aria-labelledby="educationHeading"><div class="container"><div class="sechead"><span class="eyebrow">Wizara ya Elimu · RUCU</span><h2 class="sectitle" id="educationHeading">Maoni na Malalamiko ya Elimu</h2><p class="secsub">Mwanafunzi, CR, Mbunge au Waziri: wasilisha changamoto za masomo na mapendekezo yako kwa Wizara ya Elimu.</p></div><a class="btn btn--primary" href="/education/">Wasilisha jambo lako →</a></div></section></details>
 
   <!-- ---------- announcements ---------- -->
   <section class="section section--tint" id="sec-announcements" aria-labelledby="annTitle">
@@ -374,7 +365,7 @@
   </section>
 
   <!-- ---------- leadership ---------- -->
-  <section class="section" id="sec-leadership" aria-labelledby="leadTitle">
+  <details class="home-disclosure"><summary>Uongozi wa RUCUSO</summary><section class="section" id="sec-leadership" aria-labelledby="leadTitle">
     <div class="container">
       <div class="sectionhead-row">
         <div class="sechead">
@@ -386,12 +377,12 @@
           </p>
         </div>
       </div>
-      <div class="leaderrows" id="leaderGrid"></div>
+      <label class="home-search-label" for="home-leader-search">Tafuta kiongozi, cheo au wizara</label><input type="search" id="home-leader-search" class="parl-search" autocomplete="off"><p id="home-leader-count" aria-live="polite"></p><div class="leaderrows" id="leaderGrid"></div>
     </div>
-  </section>
+  </section></details>
 
   <!-- ---------- parliament (wabunge) ---------- -->
-  <section class="section section--tint" id="sec-parliament" aria-labelledby="parlTitle">
+  <details class="home-disclosure"><summary>Wabunge — tafuta mwakilishi wako</summary><section class="section section--tint" id="sec-parliament" aria-labelledby="parlTitle">
     <div class="container">
       <div class="sectionhead-row">
         <div class="sechead">
@@ -403,10 +394,10 @@
       </div>
       <div class="parl-grid" id="parliamentGrid" aria-live="polite"></div>
     </div>
-  </section>
+  </section></details>
 
   <!-- ---------- documents ---------- -->
-  <section class="section section--tint" id="sec-documents" aria-labelledby="docTitle">
+  <details class="home-disclosure"><summary>Nyaraka na rasilimali</summary><section class="section section--tint" id="sec-documents" aria-labelledby="docTitle">
     <div class="container">
       <div class="sectionhead-row">
         <div class="sechead">
@@ -427,12 +418,12 @@
         <button class="pri" onclick="addDocument(event)">Pakia</button>
       </div>
     </div>
-  </section>
+  </section></details>
 
   <!-- ---------- important links ---------- -->
   <!-- Plain, not cream: sec-documents above is already section--tint, and the
        page alternates tinted/plain sections. Contact below carries the tint. -->
-  <section class="section" id="sec-links" aria-labelledby="linksTitle">
+  <details class="home-disclosure"><summary>Viungo rasmi</summary><section class="section" id="sec-links" aria-labelledby="linksTitle">
     <div class="container">
       <div class="sectionhead-row">
         <div class="sechead">
@@ -446,7 +437,7 @@
       </div>
       <div class="linkgrid" id="linkGrid"></div>
     </div>
-  </section>
+  </section></details>
 
   <!-- ---------- contact ---------- -->
   <section class="section section--tint" id="sec-contact" aria-labelledby="contactTitle">
@@ -1231,6 +1222,7 @@
 <script src="supabase/supabase-client.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/home-2027.js?v=1"></script>
 <!-- Enhancement layer. Each of these is optional: without them the page is
      still complete, they just stop moving. Tilt binds to whatever carries
      .tilt[data-tilt] and skips itself on touch and under reduced motion.

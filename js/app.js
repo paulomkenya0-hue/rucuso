@@ -475,6 +475,8 @@ function goSection(id, options) {
   closeDrawer(false);
   const el = document.getElementById(id);
   if (!el) return;
+  const disclosure = el.closest("details.home-disclosure");
+  if (disclosure) disclosure.open = true;
   navigationVersion++;
   // A section link pressed while a tool view is open: return to the page first.
   if (currentView !== "home") {
@@ -1945,12 +1947,29 @@ function publicServiceName(name) {
   return String(name || "").trim().toLowerCase() === "other services" ? "Huduma Nyingine" : name;
 }
 
+function serviceDescription(s) {
+  if (s.description && !/yataongezwa hivi karibuni/i.test(s.description)) return s.description;
+  const n=String(s.name||'').toLowerCase();
+  const copy=[
+    [/afya|health/, 'Pata mwongozo wa kufikia huduma za afya na wasilisha changamoto za ustawi wa wanafunzi.'],
+    [/fedha|finance/, 'Wasilisha hoja kuhusu malipo na michango ya wanafunzi na pata mwongozo wa wahusika.'],
+    [/ict|internet/, 'Ripoti changamoto za intaneti na matumizi ya mifumo ya chuo ili kupata mwongozo wa msaada.'],
+    [/malazi|accommodation/, 'Wasilisha changamoto za makazi na mazingira ya hosteli kwa ajili ya ufuatiliaji.'],
+    [/mitihani|exam/, 'Pata mwongozo wa taratibu za mitihani na wasilisha changamoto kwa wahusika.'],
+    [/masomo|academic/, 'Toa maoni kuhusu ufundishaji, ratiba na mazingira ya kujifunzia.'],
+    [/michezo|sport/, 'Jisajili kwenye michezo na mashindano na fuatilia taarifa za shughuli za RUCUSO.'],
+    [/mikopo|loan/, 'Wasilisha changamoto za HESLB na fuatilia taarifa kupitia Wizara ya Mikopo na Uwezeshaji.'],
+    [/usajili|registration/, 'Pata mwongozo wa usajili na wasilisha changamoto zinazozuia kukamilisha taratibu.']
+  ];
+  return copy.find(([pattern])=>pattern.test(n))?.[1] || 'Wasilisha ombi lako ili lielekezwe kwa mhusika anayefaa.';
+}
+
 function openService(i) {
   const s = visibleServices[i];
   if (!s) return;
   modalShell("serviceModalBg", publicServiceName(s.name),
     '<p style="color:var(--muted);line-height:1.75;margin-top:0">'
-    + (s.description ? esc(s.description) : "Maelezo ya huduma yataongezwa hivi karibuni.") + "</p>"
+    + esc(serviceDescription(s)) + "</p>"
     + (s.contact ? '<p class="servicecard__contact">' + navIcon(ICON_PHONE) + esc(s.contact) + "</p>" : ""),
     "Huduma ya RUCUSO");
 }
@@ -2050,7 +2069,7 @@ async function renderServices() {
         <span class="servicecard__icon">${navIcon(serviceIcon(s.name))}</span>
         <span class="servicecard__name">${esc(publicServiceName(s.name))}</span>
       </span>
-      <span class="servicecard__desc">${s.description ? esc(s.description) : '<span class="muted">Maelezo ya huduma yataongezwa hivi karibuni.</span>'}</span>
+      <span class="servicecard__desc">${esc(serviceDescription(s))}</span>
       ${s.contact ? '<span class="servicecard__contact">' + navIcon("M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.8 2z") + esc(s.contact) + "</span>" : ""}
       <span class="servicecard__foot">
         <span class="servicecard__cta">Soma zaidi ${navIcon("M5 12h14M13 6l6 6-6 6")}</span>
