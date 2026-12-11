@@ -96,3 +96,7 @@
 .lc-delete:hover { background:var(--crit-bg); }
 
 .lc-edit-shortcut { margin:0 0 16px; }
+
+.lc-search-form { margin-block:24px; }
+.lc-search-form label { display:block; font-weight:700; margin-bottom:8px; }
+#lc-search { width:100%; min-width:0; padding:14px; border:1px solid var(--border-strong); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; }

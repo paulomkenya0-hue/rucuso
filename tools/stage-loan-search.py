@@ -1,0 +1,2 @@
+import subprocess
+subprocess.run(["git","add","--"] + ['LOAN_ADMIN_SEARCH_SETUP.md', 'admin\\loan-challenges\\index.html', 'css\\loan-challenges.css', 'js\\loan-challenges-admin.js', 'js\\loan-challenges-common.js', 'supabase\\migrations\\034_loan_admin_search.sql', 'tests\\loan-challenges.test.js', 'tests\\loan-record-management-postgres.integration.js', 'tools\\stage-loan-search.py'],check=True)
