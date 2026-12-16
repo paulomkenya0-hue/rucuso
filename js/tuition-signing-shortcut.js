@@ -1,0 +1,1 @@
+(function(){'use strict';const link=document.getElementById('tuition-signing-shortcut');if(!link||!window.RucusoAPI)return;window.RucusoAPI.client.rpc('can_manage_tuition_signing').then(r=>{if(!r.error&&r.data===true)link.hidden=false;}).catch(()=>{});})();

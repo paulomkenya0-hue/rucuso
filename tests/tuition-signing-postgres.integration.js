@@ -1,0 +1,31 @@
+// Isolated PostgreSQL; no real students or live database.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const{PGlite}=require(process.env.RUCUSO_PGLITE_PATH||'@electric-sql/pglite');
+(async()=>{const db=new PGlite();try{
+ await db.exec(`create role anon;create role authenticated;create schema auth;
+ create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid;$$;
+ create table public.profiles(id uuid primary key,role text,position text,active boolean,must_change_password boolean,ministry_id text);
+ create table public.audit_logs(actor_id uuid,action text,details text);
+ create function public.can_manage_loan_pending()returns boolean language sql stable security definer set search_path=''as $$select exists(select 1 from public.profiles where id=auth.uid()and active and(role='super_admin'or ministry_id='loans'));$$;`);
+ const ids={};let n=1;for(const[k,role,pos,mid,active,forced]of [['super','super_admin',null,null,true,false],['minister','leader','minister','loans',true,false],['deputy','leader','deputy_minister','loans',true,false],['secretary','leader','ministry_secretary','loans',true,false],['other','leader','minister','education',true,false],['student','student',null,'loans',true,false],['admin','admin',null,'loans',true,false],['inactive','leader','minister','loans',false,false],['forced','super_admin',null,null,true,true]]){ids[k]='00000000-0000-4000-8000-'+String(n++).padStart(12,'0');await db.query('insert into profiles values($1,$2,$3,$4,$5,$6)',[ids[k],role,pos,active,forced,mid]);}
+ const sql=fs.readFileSync('supabase/migrations/037_tuition_signing_contacts.sql','utf8');await db.exec(sql);
+ const key=i=>'11111111-1111-4111-8111-'+String(i).padStart(12,'0');
+ const p={full_name:'Synthetic Student Name',registration_number:'ru / bafit /2024/007',index_number:'s5230.0178.2021',gender:'f',phone:'0622222222',tuition_confirmed:true,sms_consent:true};
+ async function who(k){await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[ids[k]||'']);await db.exec('set role '+(k?'authenticated':'anon'));}
+ async function submit(payload=p,k=1){return(await db.query('select public.submit_tuition_signing($1::jsonb,$2)r',[JSON.stringify(payload),key(k)])).rows[0].r;}
+ async function list(args=['',null,null,null]){return(await db.query('select public.list_tuition_signing($1,$2,$3,$4)r',args)).rows[0].r;}
+ await who();await assert.rejects(db.query('select * from tuition_signing_contacts'));await assert.rejects(list());
+ for(const[field,value]of [['full_name','Two Names'],['registration_number','BAD'],['index_number','S/P1234.0001.2021'],['gender','X'],['phone','255622222222'],['sms_consent',false],['tuition_confirmed',false]])await assert.rejects(submit({...p,[field]:value}));
+ const receipt=await submit();assert.match(receipt.reference,/^ADA-2026-27-/);assert.equal((await submit()).reference,receipt.reference);assert.equal((await submit()).already_saved,true);await assert.rejects(submit({...p,phone:'0722222222'}),/REQUEST_CHANGED/);
+ await assert.rejects(submit(p,2),/DUPLICATE_STUDENT/);await assert.rejects(submit({...p,registration_number:'RU/BAFIT/2024/008'},3),/DUPLICATE_STUDENT/);await assert.rejects(submit({...p,index_number:'P1234.0001.2021'},4),/DUPLICATE_STUDENT/);
+ for(const role of ['secretary','other','student','admin','inactive','forced']){await who(role);assert.equal((await db.query('select can_manage_tuition_signing()v')).rows[0].v,false);await assert.rejects(list());await assert.rejects(db.query('select configure_tuition_signing(false)'));await assert.rejects(db.query('select delete_tuition_signing(gen_random_uuid(),$1)',[receipt.reference]));}
+ for(const role of ['minister','deputy','super']){await who(role);const page=await list();assert.equal(page.total,1);assert.equal(page.rows[0].registration_number,'RU/BAFIT/2024/007');assert.equal(page.rows[0].phone,'0622222222');assert(!('submission_key'in page.rows[0]));await assert.rejects(db.query('select * from tuition_signing_contacts'));}
+ await who('deputy');await assert.rejects(db.query('select configure_tuition_signing(false)'));
+ await who('super');await db.exec('select configure_tuition_signing(false)');await who();assert.equal((await db.query('select tuition_signing_info()r')).rows[0].r.is_open,false);await assert.rejects(submit({...p,registration_number:'RU/BAFIT/2024/008',index_number:'P1234.0001.2021'},10),/INTAKE_CLOSED/);assert.equal((await submit()).reference,receipt.reference);
+ await who('super');await db.exec('select configure_tuition_signing(true)');
+ await db.exec("reset role;insert into tuition_signing_contacts(submission_key,full_name,registration_number,index_number,gender,phone,tuition_confirmed,sms_consent)select gen_random_uuid(),'Synthetic Student Number '||n,'RU/TEST/2024/'||n,'P1234.'||lpad(n::text,4,'0')||'.2021','M','0722222222',true,true from generate_series(1,605)n;");
+ await who('minister');const first=await list();assert.equal(first.rows.length,200);assert.equal(first.total,606);const all=[...first.rows];let page=first;while(page.rows.length===200){const end=page.rows.at(-1);page=await list(['',end.created_at,end.id,first.snapshot]);all.push(...page.rows);}assert.equal(all.length,606);assert.equal(new Set(all.map(r=>r.id)).size,606);assert.equal((await list(['RU/TEST/2024/605',null,null,null])).rows.length,1);assert.equal((await list(['%',null,null,null])).rows.length,0);
+ const row=(await list(['RU/BAFIT/2024/007',null,null,null])).rows[0];await db.query('select delete_tuition_signing($1,$2)',[row.id,row.reference]);assert.equal((await list()).total,605);
+ await db.exec('reset role');assert.equal((await db.query("select count(*)n from audit_logs where action='tuition_signing.deleted'")).rows[0].n,1);await db.exec(sql);await who('super');assert.equal((await list()).total,605);
+ console.log('Tuition signing PostgreSQL passed: server formats/consent, normalized identities, duplicate reg/index, idempotent retry, ministry/role isolation, intake pause, private raw rows, 606-row cursor export, literal search, audit deletion and repeat migration.');
+ }finally{await db.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
