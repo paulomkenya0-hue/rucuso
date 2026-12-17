@@ -250,6 +250,32 @@ shared `ai_queries` table (survives cold starts and multiple instances).
 Visitors are bucketed by a salted hash of IP + user agent, so no address is
 stored.
 
+`AI_RATE_SALT` is what makes that hash a secret. It has **no default**: if it
+is unset the function answers `503 AI_NOT_CONFIGURED` before building any key,
+because a salt everybody can read would let anyone recompute a bucket key
+from a fingerprint they already know. Set it once with
+`supabase secrets set AI_RATE_SALT="$(openssl rand -base64 32)"`. The chat
+shows the message and then answers from its built-in fallback, so a missing
+salt costs the assistant, not the portal.
+
+### CORS
+
+Every function in this directory answers through `corsHeaders()` in
+`supabase/functions/_shared/otp.ts`, so that file is the whole cross-origin
+policy. An `Origin` is echoed back only when it is on the allowlist:
+
+| Origin | Why |
+| --- | --- |
+| `https://rucuso.online` | production |
+| `https://www.rucuso.online` | production, the `www` spelling |
+| `http://localhost:8000`, `http://127.0.0.1:8000` | local development, port 8000 as documented in the top-level README |
+| whatever `CORS_DEV_ORIGINS` contains (comma separated) | extra development origins; a Supabase secret, never a code change |
+
+Everything else — including `Origin: null` from a `file://` page — gets no
+`Access-Control-Allow-Origin` header, so the browser refuses to expose the
+body. No origin is rejected with a 403: callers without an `Origin` (curl,
+server code, the dashboard's function tester) are not doing CORS at all.
+
 ## 5. Deploy everything
 
 ```bash
@@ -257,7 +283,7 @@ supabase secrets set SMS_PROVIDER=beem
 supabase secrets set SMS_API_KEY=your_key
 supabase secrets set SMS_API_SECRET=your_secret
 supabase secrets set SMS_SENDER_ID=RUCUSO
-supabase secrets set OTP_PEPPER=<openssl rand -base64 48>
+supabase secrets set OTP_PEPPER="$(openssl rand -base64 48)"
 supabase secrets set AI_API_KEY=your_provider_key
 
 supabase functions deploy send-otp

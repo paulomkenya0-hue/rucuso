@@ -91,10 +91,6 @@
       </span>
     </a>
 
-    <nav aria-label="Menyu kuu">
-      <ul class="navlist" id="tabs"></ul>
-    </nav>
-
     <div class="headeractions">
       <button class="btn btn--ghost btn--sm" data-ru-action="track" onclick="go('track')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -108,6 +104,15 @@
     <button class="hamburger" id="hamburger" aria-label="Fungua menyu" aria-expanded="false" aria-controls="drawer">
       <span></span>
     </button>
+
+    <!-- The menu comes last in the header on purpose: it takes a full-width
+         row of its own below the brand and the header actions, so all fourteen
+         items are visible at 1040px and up instead of running off the right
+         edge (they used to reach x=1983 on a 1440px screen). DOM order matches
+         the visual order, so tabbing follows what is on screen. -->
+    <nav aria-label="Menyu kuu">
+      <ul class="navlist" id="tabs"></ul>
+    </nav>
   </div>
   <span id="loginState" class="sr-only" aria-live="polite"></span>
 </header>
@@ -174,7 +179,7 @@
         <p class="hero__lede">
           Pata msaada, wasilisha changamoto na fuatilia taarifa zako kupitia RUCUSO. Mwaka wa Masomo 2026/2027.
         </p>
-        <div class="btnrow"><button class="btn btn--primary" data-ru-action="find_services" onclick="goSection('home-priority')">Tafuta huduma</button><button class="btn btn--ghost" data-ru-action="track" onclick="go('track')">Fuatilia taarifa</button></div>
+        <div class="btnrow"><button class="btn btn--primary" data-ru-action="find_services" onclick="goSection('home-priority')">Tafuta huduma</button></div>
       </div>
 
       <div class="hero__panel">
@@ -1003,10 +1008,10 @@
         <h2 class="toolview__title" id="settingsTitle">Mipangilio</h2>
         <p class="toolview__sub">Huduma, wizara, viongozi, wanafunzi, kundi na mawasiliano.</p>
       </div>
-      <button class="backlink" onclick('location.href="/admin/settings/"'>
+      <a class="backlink" href="/admin/settings/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
         Mipangilio kamili
-      </button>
+      </a>
     </div>
     <div class="card">
       <h3>Huduma za Wanafunzi</h3>
@@ -1213,7 +1218,7 @@
       </div>
     </div>
 
-<section class="rv-panel" aria-labelledby="rv-title"><h2 id="rv-title">Website Visitor</h2><table class="rv-table" aria-label="Website visitor display"><thead><tr><th scope="col">Online</th><th scope="col">Today</th><th scope="col">Month</th><th scope="col">Total</th></tr></thead><tbody><tr><td id="rv-online">—</td><td id="rv-today">—</td><td id="rv-month">—</td><td id="rv-total">—</td></tr></tbody></table></section><details class="rv-measured"><summary>Takwimu halisi za mfumo</summary><section class="container ru-usage" id="ru-usage" aria-labelledby="ru-usage-title"><div class="ru-usage-heading"><div><span class="eyebrow">MATUMIZI YA TOVUTI</span><h2 id="ru-usage-title">RUCUSO kwa takwimu</h2></div><span class="ru-live-label">● Husasishwa kila sekunde 15</span></div><div class="ru-usage-grid"><article class="ru-usage-card"><span>Sessions zote</span><strong id="ru-total">—</strong></article><article class="ru-usage-card"><span>Sessions hai · dakika 5</span><strong id="ru-active">—</strong></article><article class="ru-usage-card"><span>Sessions za leo</span><strong id="ru-today">—</strong></article><article class="ru-usage-card"><span>Sessions za saa hii</span><strong id="ru-hour">—</strong></article><article class="ru-usage-card"><span>Mibofyo ya leo</span><strong id="ru-clicks-today">—</strong></article><article class="ru-usage-card"><span>Mibofyo ya saa hii</span><strong id="ru-clicks-hour">—</strong></article></div><p id="ru-usage-state" role="status">Inaunganisha takwimu…</p><p class="study-meta">Hizi ni sessions za homepage, si idadi ya watu waliothibitishwa. Session hubadilika baada ya dakika 30 bila shughuli; takwimu za leo zinafuata saa za Tanzania. Mibofyo hupimwa kwenye huduma na vitufe vilivyochaguliwa.</p></section></details>
+<details class="rv-simulated"><summary>Onyesho la mtalii (simulizi — si takwimu halisi)</summary><section class="rv-panel" aria-labelledby="rv-title"><h2 id="rv-title">Website Visitor</h2><table class="rv-table" aria-label="Website visitor display"><thead><tr><th scope="col">Online</th><th scope="col">Today</th><th scope="col">Month</th><th scope="col">Total</th></tr></thead><tbody><tr><td id="rv-online">—</td><td id="rv-today">—</td><td id="rv-month">—</td><td id="rv-total">—</td></tr></tbody></table></section></details><details class="rv-measured"><summary>Takwimu halisi za mfumo</summary><section class="container ru-usage" id="ru-usage" aria-labelledby="ru-usage-title"><div class="ru-usage-heading"><div><span class="eyebrow">MATUMIZI YA TOVUTI</span><h2 id="ru-usage-title">RUCUSO kwa takwimu</h2></div><span class="ru-live-label">● Husasishwa kila sekunde 15</span></div><div class="ru-usage-grid"><article class="ru-usage-card"><span>Sessions zote</span><strong id="ru-total">—</strong></article><article class="ru-usage-card"><span>Sessions hai · dakika 5</span><strong id="ru-active">—</strong></article><article class="ru-usage-card"><span>Sessions za leo</span><strong id="ru-today">—</strong></article><article class="ru-usage-card"><span>Sessions za saa hii</span><strong id="ru-hour">—</strong></article><article class="ru-usage-card"><span>Mibofyo ya leo</span><strong id="ru-clicks-today">—</strong></article><article class="ru-usage-card"><span>Mibofyo ya saa hii</span><strong id="ru-clicks-hour">—</strong></article></div><p id="ru-usage-state" role="status">Inaunganisha takwimu…</p><p class="study-meta">Hizi ni sessions za homepage, si idadi ya watu waliothibitishwa. Session hubadilika baada ya dakika 30 bila shughuli; takwimu za leo zinafuata saa za Tanzania. Mibofyo hupimwa kwenye huduma na vitufe vilivyochaguliwa.</p></section></details>
     <div class="sitefooter__base">
       <p>&copy; <span id="footYear">2026</span> RUCUSO — Ruaha Catholic University Students' Organization.</p>
       <p><a href="/privacy/">Sera ya Faragha</a> · <a href="/terms/">Masharti ya Matumizi</a></p>

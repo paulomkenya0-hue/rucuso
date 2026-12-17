@@ -257,6 +257,16 @@ operation succeeded.
   caller may see — visitors get public content, staff additionally get aggregate report
   numbers. No individual report, attachment, student name, registration number, phone number or
   private leader field is ever sent to the model.
+- **Edge Function CORS is an allowlist, not a reflection.** `supabase/functions/_shared/otp.ts`
+  only echoes back an `Origin` that is on the list: `https://rucuso.online`,
+  `https://www.rucuso.online`, and the local development origins
+  `http://localhost:8000` / `http://127.0.0.1:8000` (port 8000 is what
+  [Running it locally](#running-it-locally) tells you to use). Any other origin — including a
+  `file://` page's `Origin: null` — receives no `Access-Control-Allow-Origin` header, so the
+  browser never hands over the body. Anything further is added with the `CORS_DEV_ORIGINS`
+  secret (comma separated) instead of editing code, and is a development-only setting.
+  Requests with no `Origin` at all (curl, server code, the Supabase dashboard) are not subject
+  to CORS and are unaffected.
 
 ## Setup
 
@@ -284,8 +294,8 @@ operation succeeded.
    supabase secrets set SMS_API_KEY=your_key
    supabase secrets set SMS_API_SECRET=your_secret   # Beem only
    supabase secrets set SMS_SENDER_ID=RUCUSO
-   supabase secrets set OTP_PEPPER=<openssl rand -base64 48>
-   supabase secrets set STUDENT_LOOKUP_RATE_LIMIT_SECRET=<openssl rand -base64 32>
+   supabase secrets set OTP_PEPPER="$(openssl rand -base64 48)"
+   supabase secrets set STUDENT_LOOKUP_RATE_LIMIT_SECRET="$(openssl rand -base64 32)"
    supabase functions deploy send-otp
    supabase functions deploy verify-otp
    supabase functions deploy lookup-student
@@ -303,12 +313,17 @@ operation succeeded.
    ```bash
    supabase secrets set AI_API_KEY=your_provider_key
    supabase secrets set AI_MODEL=gpt-4o-mini
-   supabase secrets set AI_RATE_SALT=<openssl rand -base64 32>
+   supabase secrets set AI_RATE_SALT="$(openssl rand -base64 32)"
    supabase functions deploy rucuso-ai
    ```
    Any OpenAI-compatible provider works; set `AI_API_BASE_URL` for gateways such as Groq,
    OpenRouter, DeepSeek or Together. Without this step the app still works and the AI button
    falls back to its built-in answers.
+
+   `AI_RATE_SALT` is **required for `rucuso-ai`** (it used to have a built-in default, and a
+   default salt is public information rather than a rate limit). The function answers
+   `503 AI_NOT_CONFIGURED` without it, and the chat shows why and then uses the built-in
+   answers, so nothing else on the site stops working. Generate it once and never commit it.
 7. Push to `main`; GitHub Pages publishes it.
 
 ## Running it locally
@@ -460,9 +475,12 @@ toast. Nothing is ever written to `localStorage`.
 - Full ministry-scoped RLS for leaders — `has_permission()` and `is_staff()` are in place, and
   migration 013 adds tier- and ministry-scoped access to feedback, but the executive tier's scope
   is still an open decision: `013_leadership_hierarchy.sql` currently sets `sees_all_ministries`
-  to true for all six executive posts, where the original intent was `president` and
-  `secretary_general` only. **Read that policy before applying the migration** — it is the one
-  place in the schema that widens access rather than narrowing it.
+  to true for **five** executive posts (`president`, `vice_president`, `secretary_general`,
+  `prime_minister`, `speaker`), where the original intent was `president` and
+  `secretary_general` only. It is a data decision now, not a code decision — see
+  `MINISTRY_VISIBILITY_PROPOSAL.md` for the options, the exact statement, and the two tests
+  that will fail on purpose if it changes. **Read that policy before touching the column** —
+  it is the one place in the schema that widens access rather than narrowing it.
 - A full Kiswahili/English language switcher (Kiswahili-first; some admin screens are English).
 - Real per-section URLs for SEO — all public views share one `index.html`.
 

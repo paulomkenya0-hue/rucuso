@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const {$,el,rpc,error}=window.RucusoCommunity;
+ const {$,el,rpc,error,auditAccess}=window.RucusoCommunity;
  const client=window.RucusoAPI?.client;const fields=name=>document.querySelector(`[name="${name}"]`);
  let info=null,offset=0,total=0,busy=false,exporting=false,version=0,pdfReady=null;
  const message=text=>$('sports-admin-status').textContent=text;
@@ -33,13 +33,21 @@
   if(exporting)return;exporting=true;$('export-xlsx').disabled=true;$('export-pdf').disabled=true;
   const f=filters(),title=info.title;let rows=[],expected=null;
   try{
+   // Server-checked: log_data_access() re-runs can_manage_sports() before it
+   // will record the attempt. No name, phone number or row is written — only
+   // actor, time, operation, outcome and how many rows were assembled.
+   await auditAccess('export','sports_roster','requested');
    do{const r=await rpc('sports_roster',{...f,p_offset:rows.length,p_limit:250});if(expected===null)expected=r.total;if(!r.rows.length&&rows.length<expected)throw new Error('EXPORT_CHANGED');rows.push(...r.rows);message(`Inaandaa download: ${rows.length} / ${expected}…`);}while(rows.length<expected);
+   await auditAccess('export','sports_roster','prepared',rows.length);
    if(!rows.length){message('Hakuna washiriki wanaolingana na vichujio hivi.');return;}
    const suffix=f.p_sport||'wote';const detail=describe(f);
    if(type==='xlsx')download(window.RucusoSportsExports.xlsx(rows,title,detail),`rucuso-michezo-${suffix}.xlsx`,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
    else{message('Inapakia PDF…');await ensurePdf();window.RucusoSportsExports.pdf(rows,title,detail).save(`rucuso-michezo-${suffix}.pdf`);}
+   // The browser has started the transfer; the server cannot see the file
+   // reach disk, so the record says only that much.
+   await auditAccess('export','sports_roster','download_initiated',rows.length);
    message(`Download ya wanafunzi ${rows.length} imeandaliwa.`);
-  }catch(e){message(e.message==='PDF_LIBRARY_UNAVAILABLE'?'Maktaba ya PDF haijapakia. Hakiki mtandao na refresh ukurasa.':error(e));}
+  }catch(e){auditAccess('export','sports_roster','failed');message(e.message==='PDF_LIBRARY_UNAVAILABLE'?'Maktaba ya PDF haijapakia. Hakiki mtandao na refresh ukurasa.':error(e));}
   finally{exporting=false;$('export-xlsx').disabled=false;$('export-pdf').disabled=false;}
  }
  async function setupSettings(){

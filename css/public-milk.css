@@ -1,24 +1,24 @@
 /* Public portal only; administration keeps its own design system. */
 .public-milk {
-  --navy: #262925;
-  --navy-700: #20231f;
-  --navy2: #41453f;
-  --gold: #d9d6cc;
-  --gold-soft: #eeece5;
-  --gold-ink: #272923;
-  --gold-text: #55594f;
-  --bg: #faf9f6;
-  --bg-alt: #f3f2ed;
-  --cream: #f3f2ed;
-  --cream-soft: #eeece6;
+  --navy: #15365d;
+  --navy-700: #0e2444;
+  --navy2: #285a8e;
+  --gold: #e9b949;
+  --gold-soft: #f7e7c1;
+  --gold-ink: #14263e;
+  --gold-text: #7a5710;
+  --bg: #f7f9fc;
+  --bg-alt: #eef3f9;
+  --cream: #eef3f9;
+  --cream-soft: #e4edf7;
   --surface: #fff;
   --card: #fff;
-  --border: #e5e4de;
-  --border-strong: #d2d2c9;
-  --text: #30332e;
-  --text-strong: #20231f;
-  --muted: #62665d;
-  --muted-2: #686c63;
+  --border: #dce5ef;
+  --border-strong: #c3d1e3;
+  --text: #17263c;
+  --text-strong: #17263c;
+  --muted: #53647b;
+  --muted-2: #5d6f86;
   --font-display: var(--font-sans);
 }
 .public-milk .utilitybar {
@@ -110,27 +110,28 @@
   color: var(--muted);
 }
 .public-milk .sitefooter__base { border-color: var(--border); }
-/* Preserve the visitor's explicit dark-mode preference in neutral tones. */
+/* Dark mode keeps the same navy family as the light theme — only the
+   lightness changes, so switching themes never changes the brand hue. */
 :root[data-theme="dark"] .public-milk {
-  --bg: #191b18;
-  --bg-alt: #20231f;
-  --surface: #272a25;
-  --card: #272a25;
-  --cream: #20231f;
-  --cream-soft: #30332d;
-  --border: #3c4037;
-  --border-strong: #565c50;
-  --text: #e3e5dc;
-  --text-strong: #f5f5ee;
-  --muted: #b6bcad;
-  --muted-2: #aeb4a5;
-  --gold-text: #c4c8b9;
+  --bg: #0d1520;
+  --bg-alt: #121b28;
+  --surface: #16202e;
+  --card: #16202e;
+  --cream: #121b28;
+  --cream-soft: #1b2635;
+  --border: #26334a;
+  --border-strong: #5b7091;
+  --text: #dfe6f2;
+  --text-strong: #f4f7fc;
+  --muted: #a3b1c6;
+  --muted-2: #97a6bd;
+  --gold-text: #e9b949;
 }
 
 /* Neutral milk surfaces, readable feedback and a visible keyboard focus. */
 .public-milk {
-  --border-strong: #858b80;
-  --focus-ring: #304e65;
+  --border-strong: #7b8ba3;
+  --focus-ring: #2f5f8f;
   --ok: #215b45;
   --ok-bg: #edf5f0;
   --warn: #805112;
@@ -145,8 +146,8 @@
 .public-milk .ok-msg { color:var(--ok); }
 .public-milk input[type="checkbox"],.public-milk input[type="radio"] { accent-color:var(--text-strong); }
 :root[data-theme="dark"] .public-milk {
-  --border-strong: #8c9785;
-  --focus-ring: #d7e2ec;
+  --border-strong: #5b7091;
+  --focus-ring: #9ec6f2;
   --ok: #b3e2c9;
   --ok-bg: #173d30;
   --warn: #f5d79a;
@@ -184,5 +185,10 @@
 }
 :root[data-theme="dark"] .public-milk .btn--primary { border-color:var(--brand-line); }
 
-.public-milk a:not(.btn) { color:var(--brand-heading); }
+/* Brand links everywhere — except one that is already marked as the current
+   page. .navlist a[aria-current="page"] paints a navy pill with white text;
+   this rule has the same specificity but loads later, so it was recolouring
+   that label to the same navy as the pill and the active item read as a blank
+   block in light mode (seen in Chrome at 1440x900 before this line changed). */
+.public-milk a:not(.btn):not([aria-current]) { color:var(--brand-heading); }
 .public-milk a.drawer__link--cta { color:#fff; }

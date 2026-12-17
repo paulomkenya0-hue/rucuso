@@ -997,21 +997,37 @@ function selectType(type) {
     b.setAttribute("aria-pressed", b.dataset.type === type ? "true" : "false"));
 }
 
+// An invalid field must not be signalled by colour alone: mirror the message
+// onto the field itself so the border, the screen reader and the text agree.
+function setFieldInvalid(field, invalid) {
+  if (!field) return;
+  if (invalid) field.setAttribute("aria-invalid", "true");
+  else field.removeAttribute("aria-invalid");
+}
+
 // Per-step validation, so a visitor is told what is missing while they are
 // still looking at the field. submitFeedback() remains the final gate.
 function fbValidate(step) {
-  const say = (msg) => {
+  // A new validation pass re-checks every field it owns, so a fixed field
+  // stops being marked the moment it stops being the reason.
+  ["f_type", "f_title", "f_desc", "f_name", "f_reg", "captchaAns"].forEach((id) =>
+    setFieldInvalid(document.getElementById(id), false)
+  );
+  const say = (msg, field) => {
     const box = document.getElementById(step === 5 ? "submitErr" : "fbErr" + step);
     if (box) box.textContent = msg;
+    if (msg) setFieldInvalid(field, true);
     return false;
   };
   if (step === 1) {
     const sel = document.getElementById("f_type");
-    if (!sel || !sel.value) return say("Chagua aina ya maoni ili kuendelea.");
+    if (!sel || !sel.value) return say("Chagua aina ya maoni ili kuendelea.", sel);
   }
   if (step === 3) {
-    if (!document.getElementById("f_title").value.trim()) return say("Andika kichwa fupi cha maoni yako.");
-    if (document.getElementById("f_desc").value.trim().length < 10) return say("Eleza zaidi kidogo ili tuweze kukusaidia vizuri.");
+    if (!document.getElementById("f_title").value.trim())
+      return say("Andika kichwa fupi cha maoni yako.", document.getElementById("f_title"));
+    if (document.getElementById("f_desc").value.trim().length < 10)
+      return say("Eleza zaidi kidogo ili tuweze kukusaidia vizuri.", document.getElementById("f_desc"));
   }
   if (step === 4) {
     // The identity block is on this step, so that is where it is checked —
@@ -1019,10 +1035,15 @@ function fbValidate(step) {
     if (document.getElementById("f_anon").checked) return true;
     const name = document.getElementById("f_name").value.trim();
     const reg = document.getElementById("f_reg").value.trim();
-    if (!name || !reg) return say("Weka jina lako na namba ya usajili, au chagua 'wasilisha bila jina'.");
+    if (!name || !reg)
+      return say(
+        "Weka jina lako na namba ya usajili, au chagua 'wasilisha bila jina'.",
+        name ? document.getElementById("f_reg") : document.getElementById("f_name")
+      );
   }
   if (step === 5) {
-    if (document.getElementById("captchaAns").value.trim() === "") return say("Jibu swali la uthibitisho ulio hapa chini.");
+    const ans = document.getElementById("captchaAns");
+    if (ans.value.trim() === "") return say("Jibu swali la uthibitisho ulio hapa chini.", ans);
   }
   const box = document.getElementById(step === 5 ? "submitErr" : "fbErr" + step);
   if (box) box.textContent = "";
@@ -1266,8 +1287,12 @@ async function verifyStudentLastName(ev) {
   const lastNameField = document.getElementById("ver_last_name");
   const lastName = String(lastNameField ? lastNameField.value : "").trim();
   const msg = document.getElementById("ver2_msg");
+  // Every attempt starts from a clean field state; the failure paths below
+  // re-mark it, so the border always matches the message on screen.
+  setFieldInvalid(lastNameField, false);
   if (!lastName) {
     msg.textContent = "Andika jina lako la mwisho.";
+    setFieldInvalid(lastNameField, true);
     setVerMark("err");
     return;
   }
@@ -1306,6 +1331,7 @@ async function verifyStudentLastName(ev) {
     // verification flow is trying to hide. Use the single shared sentence for
     // every failed last-name check; the real reason stays in the console log.
     msg.textContent = VERIFY_FAIL_TEXT;
+    setFieldInvalid(lastNameField, true);
     setVerMark("err");
     console.error("verify: last-name verification failed.", e);
   } finally {

@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const {$,el,rpc,date,button}=window.RucusoCommunity,{error}=window.RucusoLoanPending;
+ const {$,el,rpc,date,button,auditAccess}=window.RucusoCommunity,{error}=window.RucusoLoanPending;
  const client=window.RucusoAPI?.client;let offset=0,generation=0,loading=false,exporting=false,currentBank=null;
  const status=text=>$('loan-status').textContent=text;
  function card(row){
@@ -21,14 +21,16 @@
  async function pdfLibrary(){if(window.jspdf?.jsPDF)return;if(!pdfReady)pdfReady=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js';script.onload=resolve;script.onerror=()=>{script.remove();pdfReady=null;reject(new Error('PDF_LIBRARY_UNAVAILABLE'));};document.head.append(script);});await pdfReady;}
  async function download(kind){
   if(exporting)return;exporting=true;$('loan-excel').disabled=$('loan-pdf').disabled=true;
-  try{if(kind==='pdf')await pdfLibrary();const bank=currentBank;let rows=[],total=Infinity;
+  try{await auditAccess('export','loan_pending','requested');if(kind==='pdf')await pdfLibrary();const bank=currentBank;let rows=[],total=Infinity;
    while(rows.length<total){const page=await rpc('list_loan_pending_samples',{p_bank:bank,p_offset:rows.length,p_accounts:true});total=page.total;if(!page.rows.length)break;rows.push(...page.rows);}
+   await auditAccess('export','loan_pending','prepared',rows.length);
    if(!rows.length){status('Hakuna sample za kupakua katika chaguo hili.');return;}
    const title='Sample za malipo ya mkopo Pending',filter='Benki: '+(bank==='OTHER'?'Nyingine':bank||'Zote');
    if(kind==='pdf')window.RucusoLoanPendingExports.pdf(rows,title,filter).save('rucuso-pending-samples.pdf');
    else{const blob=new Blob([window.RucusoLoanPendingExports.xlsx(rows,title,filter)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rucuso-pending-samples.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-   status(`Sample ${rows.length} zimepakuliwa. Faili lina taarifa binafsi; lishiriki na wahusika wa ufuatiliaji pekee.`);
-  }catch(e){status(/PDF_LIBRARY_UNAVAILABLE/.test(String(e.message))?'PDF haijapakia. Hakiki mtandao au tumia Excel.':error(e));}
+   await auditAccess('export','loan_pending','download_initiated',rows.length);
+   status(`Sample ${rows.length} zimeandaliwa; pakua limeanza. Faili lina taarifa binafsi; lishiriki na wahusika wa ufuatiliaji pekee.`);
+  }catch(e){auditAccess('export','loan_pending','failed');status(/PDF_LIBRARY_UNAVAILABLE/.test(String(e.message))?'PDF haijapakia. Hakiki mtandao au tumia Excel.':error(e));}
   finally{exporting=false;$('loan-excel').disabled=$('loan-pdf').disabled=false;}
  }
  async function settings(){

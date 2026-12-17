@@ -851,6 +851,60 @@
       });
       if (error) console.warn("audit log write failed:", error.message);
     },
+
+    // Bulk export / import audit. logAction() above records that a page did
+    // something; this records that a bulk movement of data was attempted, and
+    // it goes through an RPC (migration 038) rather than a direct insert
+    // because the RPC is where the server re-checks the permission the dataset
+    // requires. What lands in audit_logs is actor, timestamp, operation,
+    // outcome and a record count — never a name, a phone number, a bank
+    // account, a registration number or a row of the file. The stages are:
+    // 'requested' — the work started; 'prepared' — export only, the rows were
+    // assembled; 'download_initiated' — export only, the browser created the
+    // file and invoked the download, which is NOT a claim that it reached disk;
+    // 'attempted' — import only, this many rows were parsed and submitted;
+    // 'committed' — import only, this many rows actually landed; 'failed' — it
+    // broke. attempted and committed are logged as separate numbers so a
+    // partial import cannot read as a complete one. There is deliberately no
+    // 'downloaded' or 'saved': the server cannot see a browser write a file to
+    // disk, so it must not say that it did.
+    //
+    // This throws only when the server says the caller may not touch this
+    // dataset — either as RPC error 42501 or, from migration 038, as the
+    // return value -1 (which is what the server sends after writing the
+    // '.denied' row, because an exception would roll that row back). Both are
+    // a real answer and the caller has to stop, so an export cannot simply
+    // continue and leave no trail. Every other failure (most often migration
+    // 038 not applied yet) is a console warning instead: RLS has already
+    // authorised the underlying read, and a missing log line must not break a
+    // download that is legitimately allowed.
+    async logDataAccess(operation, dataset, outcome, recordCount) {
+      const { data, error } = await client.rpc("log_data_access", {
+        p_operation: operation,
+        p_dataset: dataset,
+        p_outcome: outcome,
+        p_record_count: recordCount == null ? null : Number(recordCount),
+      });
+      if (!error) {
+        if (data === -1 || (typeof data === "number" && data < 0)) {
+          const e = new Error("NOT_AUTHORIZED");
+          e.code = "NOT_AUTHORIZED";
+          throw e;
+        }
+        if (data == null) {
+          console.warn("data-access audit returned no value");
+          return false;
+        }
+        return true;
+      }
+      if (error.code === "42501" || /NOT_AUTHORIZED/.test(String(error.message || ""))) {
+        const e = new Error(error.message || "NOT_AUTHORIZED");
+        e.code = "NOT_AUTHORIZED";
+        throw e;
+      }
+      console.warn("data-access audit write failed:", error.message);
+      return false;
+    },
     async listAudit(limit = 50) {
       return ok(await client
         .from("audit_logs").select("*").order("created_at", { ascending: false }).limit(limit));

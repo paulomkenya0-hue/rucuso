@@ -341,13 +341,29 @@
   byId("exportButton").addEventListener("click", async () => {
     const button = byId("exportButton");
     button.disabled = true;
+    let auditOpened = false;
     try {
+      // Server-checked first: log_data_access() re-runs is_heslb_manager()
+      // before it will record the attempt, and throws if this account may not
+      // touch the dataset. The read below is RLS-gated by the same helper, so
+      // the two agree — this makes the agreement explicit and leaves a row.
+      await API.logDataAccess("export", "heslb_beneficiaries", "requested");
+      auditOpened = true;
       const rows = await filteredRows();
+      await API.logDataAccess("export", "heslb_beneficiaries", "prepared", rows.length);
       await audit("HESLB Beneficiary Export", `Exported ${rows.length} filtered records.`);
       const csv = [HESLBImport.HEADERS.join(","), ...rows.map((row) => HESLBImport.HEADERS.map((key) => csvCell(row[key])).join(","))].join("\r\n");
       const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-      const link = document.createElement("a"); link.href = url; link.download = "heslb-beneficiaries.csv"; link.click(); URL.revokeObjectURL(url);
-    } catch (error) { notify(error.message, true); }
+      const link = document.createElement("a"); link.href = url; link.download = "heslb-beneficiaries.csv"; link.click();
+      // Revoking synchronously can cancel the download in some browsers, which
+      // would make the record below untrue. Revoke once the browser has had the
+      // object URL long enough to start the transfer.
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await API.logDataAccess("export", "heslb_beneficiaries", "download_initiated", rows.length);
+    } catch (error) {
+      if (auditOpened) API.logDataAccess("export", "heslb_beneficiaries", "failed").catch(() => {});
+      notify(error.message, true);
+    }
     finally { button.disabled = false; }
   });
 
@@ -435,11 +451,15 @@
     const validated = pendingImport.valid;
     const updateExisting = pendingImport.updateExisting;
     const records = validated.map((row) => row.record);
-    await audit("HESLB Bulk Import Started", `Import started for ${records.length} validated records.`);
     let saved = 0;
     let failed = 0;
     const failures = [];
+    let auditOpened = false;
     try {
+      await API.logDataAccess("import", "heslb_beneficiaries", "requested");
+      auditOpened = true;
+      await API.logDataAccess("import", "heslb_beneficiaries", "attempted", records.length);
+      await audit("HESLB Bulk Import Started", `Import started for ${records.length} validated records.`);
       for (let offset = 0; offset < records.length; offset += 100) {
         const chunk = records.slice(offset, offset + 100);
         try {
@@ -454,6 +474,15 @@
           });
         }
       }
+      // attempted (above) = records.length, committed = saved, failed = failed.
+      // The three numbers are logged separately so a partial run is legible:
+      // attempted and committed are never collapsed into one figure.
+      await API.logDataAccess("import", "heslb_beneficiaries", "committed", saved);
+      if (failed) await API.logDataAccess("import", "heslb_beneficiaries", "failed", failed);
+      // The import is over. Whatever breaks after this point (refreshing the
+      // table) is not the import, so it must not be recorded as one that
+      // failed after it had already succeeded.
+      auditOpened = false;
       await audit("HESLB Bulk Import Completed", `Succeeded ${saved}; failed ${failed}; update-existing=${updateExisting}.`);
       if (failed) await audit("HESLB Bulk Import Failed", `Failed ${failed} of ${records.length} validated records.`);
       notify(`Zilizohifadhiwa: ${saved}. Zilizoshindikana: ${failed}. Rudufu: ${pendingImport.duplicates.length}. Batili: ${pendingImport.invalid.length}.`, failed > 0);
@@ -465,6 +494,7 @@
       }
       await refresh();
     } catch (error) {
+      if (auditOpened) API.logDataAccess("import", "heslb_beneficiaries", "failed", saved).catch(() => {});
       await audit("HESLB Bulk Import Failed", `Import failed after saving ${saved} records.`);
       notify(`Zilizohifadhiwa: ${saved}. Zilizobaki hazikukamilika. ${error.message}`, true);
     } finally { button.disabled = !pendingImport || pendingImport.valid.length === 0; }

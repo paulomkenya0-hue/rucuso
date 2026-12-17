@@ -44,6 +44,16 @@
         <p><span id="totalCount">0</span> wanafunzi kwa jumla — tafuta, sajili, au leta kwa mpigo.</p>
       </div>
 
+      <!-- Export lives outside the tabs so the one control that produces a
+           full copy of the registry is never hidden behind a tab label. -->
+      <div class="pagetools">
+        <button class="pri" id="downloadAllStudentsBtn"
+                title="Pakua wanafunzi wote kama CSV — si kichujio cha sasa, na inajumuisha zaidi ya vipengele 500 bila kikomo">
+          Pakua Wanafunzi Wote (CSV)
+        </button>
+        <span class="muted">Orodha kamili ya database, si kurasa inayoonyeshwa sasa.</span>
+      </div>
+
       <div class="tabbtns">
         <button class="active" data-tab="list">Orodha ya Wanafunzi</button>
         <button data-tab="single">Sajili Mmoja Mmoja</button>
@@ -116,7 +126,6 @@
             (kwa Namba ya Usajili sawa) <b>hawataandikwa upya</b> na uagizaji huu — tumia "Hariri" kwenye orodha
             kubadilisha taarifa za mtu mmoja.</p>
           <button class="sec" id="downloadTemplateBtn">Pakua Fomu Mfano ya CSV</button>
-          <button class="pri" id="downloadAllStudentsBtn">Pakua Wanafunzi Wote (CSV)</button>
           <div id="csvDrop" class="dropzone" style="margin-top:12px;">
             Bofya hapa au buruta faili la .csv hapa
             <input id="csv_file" type="file" accept=".csv" class="hidden">
@@ -234,9 +243,9 @@
         <td>${esc(s.phone_number || "—")}</td>
         <td><span class="pill ${active ? "ok" : "crit"}">${active ? "Amilifu" : "Amezimwa"}</span></td>
         <td style="white-space:nowrap;">
-          <a class="link" href="#" data-act="edit" data-id="${s.id}">Hariri</a> ·
-          <a class="link" href="#" data-act="toggle" data-id="${s.id}">${active ? "Zima" : "Washa"}</a> ·
-          <a class="link" href="#" data-act="delete" data-id="${s.id}">Futa</a>
+          <a class="link" href="#" data-act="edit" data-id="${s.id}" title="Hariri ${esc(s.full_name)}" aria-label="Hariri ${esc(s.full_name)}">Hariri</a> ·
+          <a class="link" href="#" data-act="toggle" data-id="${s.id}" title="${active ? "Zima" : "Washa"} ${esc(s.full_name)}" aria-label="${active ? "Zima" : "Washa"} ${esc(s.full_name)}">${active ? "Zima" : "Washa"}</a> ·
+          <a class="link link--danger" href="#" data-act="delete" data-id="${s.id}" title="Futa kabisa ${esc(s.full_name)} — inahitaji uthibitisho" aria-label="Futa kabisa ${esc(s.full_name)}">Futa</a>
         </td>
       </tr>`;
     }).join("") : `<tr><td colspan="9" class="muted">Hakuna mwanafunzi anayelingana na utafutaji.</td></tr>`;
@@ -402,10 +411,20 @@
     btn.disabled = true;
     btn.textContent = "Inapakua wanafunzi...";
 
+    let auditOpened = false;
     try {
       if (!window.RucusoGuard.hasPermission(profile, "manage_students")) {
         throw new Error("Huna ruhusa ya kupakua taarifa za wanafunzi.");
       }
+
+      // The check above only decides whether the button is usable. This is the
+      // server's own answer: log_data_access() (migration 038) re-checks
+      // manage_students, and if it holds it records actor, time, operation and
+      // outcome — never a name, a phone number or a row of the file. It throws
+      // NOT_AUTHORIZED when the caller may not touch the dataset, so an export
+      // cannot be made to run and leave no trail behind it.
+      await window.RucusoAPI.logDataAccess("export", "students", "requested");
+      auditOpened = true;
 
       const all = [];
       const pageSize = 500;
@@ -446,6 +465,11 @@
         )
       ].join("\r\n");
 
+      // The rows are assembled and the file is about to be handed to the
+      // browser. "prepared" is as far as the server can honestly go: it cannot
+      // observe a download, so nothing here ever claims one.
+      await window.RucusoAPI.logDataAccess("export", "students", "prepared", all.length);
+
       const url = URL.createObjectURL(
         new Blob([csv], { type: "text/csv;charset=utf-8" })
       );
@@ -457,8 +481,17 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
 
+      // "download_initiated": the browser has created the file and invoked the
+      // download. That is as far as the server can honestly see — it does not
+      // mean the file was written, kept, or will not be deleted.
+      await window.RucusoAPI.logDataAccess("export", "students", "download_initiated", all.length);
+
       alert(`CSV imeandaliwa: wanafunzi ${all.length}.`);
     } catch (error) {
+      // Only if the request was actually opened: a caller who was refused at
+      // the first call already has a server-written ".denied" row, and adding
+      // a second, caller-written one would just be noise.
+      if (auditOpened) window.RucusoAPI.logDataAccess("export", "students", "failed").catch(() => {});
       alert("Export imeshindikana: " + (error.message || error));
     } finally {
       btn.disabled = false;
@@ -492,10 +525,19 @@
     if (!pendingFile) { toast("Chagua faili la CSV kwanza.", "err"); return; }
     btn.disabled = true; btn.textContent = "Inaagiza...";
     summary.innerHTML = "";
+    let auditOpened = false;
     try {
+      // Same contract as the export above: the server re-checks the permission
+      // this dataset needs before it will even record that an import started.
+      await window.RucusoAPI.logDataAccess("import", "students", "requested");
+      auditOpened = true;
+
       const text = await pendingFile.text();
       const lines = String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      if (lines.length < 2) { toast("Faili haina data ya kutosha.", "err"); return; }
+      if (lines.length < 2) {
+        if (auditOpened) window.RucusoAPI.logDataAccess("import", "students", "failed").catch(() => {});
+        toast("Faili haina data ya kutosha.", "err"); return;
+      }
       const headers = lines[0].split(",").map((h) => h.trim().toUpperCase());
       const idx = (name) => headers.indexOf(name);
       const iReg = idx("REGISTRATION NUMBER"), iFirst = idx("FIRST NAME"), iMiddle = idx("MIDDLE NAME"),
@@ -504,6 +546,7 @@
 
       const missing = ["REGISTRATION NUMBER", "FIRST NAME", "LAST NAME"].filter((h) => idx(h) === -1);
       if (missing.length) {
+        if (auditOpened) window.RucusoAPI.logDataAccess("import", "students", "failed").catch(() => {});
         summary.innerHTML = `<p class="err">Safu za lazima hazipo kwenye faili: ${missing.join(", ")}.</p>`;
         return;
       }
@@ -541,9 +584,21 @@
 
       let added = 0;
       if (rows.length) {
+        // "attempted": this many rows were parsed and submitted for writing.
+        await window.RucusoAPI.logDataAccess("import", "students", "attempted", rows.length);
         const result = await D.importStudents(rows);
         added = result.added;
       }
+      // "committed": this many actually landed. attempted and committed are
+      // separate numbers, so a file that submitted 500 rows and wrote 497 is
+      // visible as such. A file that produced nothing still gets a row, so an
+      // import that silently matched nothing is as visible as one that added a
+      // thousand students.
+      await window.RucusoAPI.logDataAccess("import", "students", "committed", added);
+      // The sequence is closed: anything after this point (rendering the
+      // summary, refreshing the table) is not the import, so it must not be
+      // recorded as one that failed after it had already succeeded.
+      auditOpened = false;
 
       summary.innerHTML = `
         <div class="card" style="background:transparent;">
@@ -558,6 +613,7 @@
       state.page = 1;
       await loadAndRender();
     } catch (e) {
+      if (auditOpened) window.RucusoAPI.logDataAccess("import", "students", "failed").catch(() => {});
       summary.innerHTML = `<p class="err">${esc(D.errText(e))}</p>`;
     } finally {
       btn.disabled = false; btn.textContent = "LETA WANAFUNZI";

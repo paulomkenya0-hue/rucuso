@@ -166,15 +166,73 @@ export async function resolveStudent(
   return { id: data.id, phone: normalizePhone(data.phone_number) };
 }
 
+// ---------- CORS ----------
+//
+// Every Edge Function answers through this helper, so this is the whole
+// cross-origin policy. It used to echo back whatever Origin the caller sent,
+// which is not a policy at all: any website on the internet could read a
+// response. Now an Origin is only echoed when it is on the allowlist below;
+// anything else gets no Access-Control-Allow-Origin header, so the browser
+// refuses to hand the body to the caller. Origin "null" (a file:// page or a
+// sandboxed iframe) is not on the list either.
+//
+// Nothing answers 403 to an unknown Origin on purpose: server-to-server
+// callers send no Origin and are not subject to CORS at all, and a hard
+// rejection would break the Supabase dashboard's function tester without
+// protecting anything the missing header does not already protect.
+
+// Production. Both spellings: www redirects today and could become a
+// first-class host without anybody remembering this file.
+const PRODUCTION_ORIGINS = new Set([
+  "https://rucuso.online",
+  "https://www.rucuso.online",
+]);
+
+// Development origins are DOCUMENTED here but never enabled by default.
+//
+// A developer serving the site locally (`python -m http.server 8000`, the port
+// README.md documents) has to opt in explicitly, by setting one of:
+//
+//   CORS_ALLOW_LOCALHOST=true        -> enables the two origins below
+//   CORS_DEV_ORIGINS="http://localhost:5173,http://127.0.0.1:3000"
+//                                      -> enables exactly those, any port
+//
+// Setting CORS_DEV_ORIGINS does NOT also switch on localhost:8000; the two
+// switches are independent so that enabling a specific dev port never silently
+// opens every other one. Because the default is "off", a deployed function
+// never answers a localhost page just because this file mentions port 8000 —
+// production allows rucuso.online and nothing else until somebody sets a
+// secret on purpose.
+const LOCALHOST_DEV_ORIGINS = [
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
+];
+
+function devOrigins(): string[] {
+  const explicit = (Deno.env.get("CORS_DEV_ORIGINS") || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const flag = (Deno.env.get("CORS_ALLOW_LOCALHOST") || "").trim().toLowerCase();
+  const localhostEnabled = flag === "true" || flag === "1" || flag === "yes";
+  return localhostEnabled ? [...explicit, ...LOCALHOST_DEV_ORIGINS] : explicit;
+}
+
+function isAllowedOrigin(origin: string): boolean {
+  if (PRODUCTION_ORIGINS.has(origin)) return true;
+  return devOrigins().includes(origin);
+}
+
 export function corsHeaders(req: Request): Record<string, string> {
-  const origin = req.headers.get("origin") ?? "*";
-  return {
-    "Access-Control-Allow-Origin": origin,
+  const origin = req.headers.get("origin");
+  const headers: Record<string, string> = {
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
+  if (origin && isAllowedOrigin(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
 }
 
 export function json(req: Request, body: unknown, status = 200): Response {

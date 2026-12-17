@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const {$,el,rpc,date}=window.RucusoCommunity,{groups,error}=window.RucusoLoanChallenges;
+ const {$,el,rpc,date,auditAccess}=window.RucusoCommunity,{groups,error}=window.RucusoLoanChallenges;
  let cursor=null,snapshot=null,group='all',search='',loaded=0,version=0,loading=false,exporting=false,manualOpen=false;
  let batch='',currentBatch='',kind='new',batchOptions=[],marking=false,authorized=false,isSuper=false,batchVersion=0,refreshTimer=null;
  const status=t=>$('lc-admin-status').textContent=t;
@@ -47,11 +47,12 @@
  async function exportRows(key,query,selection){const rows=[];let before=null,snap=null;while(true){const page=await rpc('search_loan_batch',{...selection,p_group:key,p_search:query,p_before:before?.created_at||null,p_before_id:before?.id||null,p_snapshot:snap});snap=page.snapshot;rows.push(...page.rows);if(page.rows.length<200)break;before=page.rows.at(-1);}return rows;}
  async function download(all,registryAll=false){
   if(exporting)return;exporting=true;$('lc-export-all').disabled=$('lc-export-group').disabled=true;
-  try{if(await refreshBatches())await load(true);const key=all?'all':group,query=registryAll?'':search,selection=registryAll?{p_batch:null,p_kind:'all'}:scope(),b=registryAll?null:selected();status('Inaandaa Excel…');const rows=await exportRows(key,query,selection);if(!rows.length){status('Hakuna taarifa katika chaguo hili.');return;}
+  try{await auditAccess('export','loan_challenges','requested');if(await refreshBatches())await load(true);const key=all?'all':group,query=registryAll?'':search,selection=registryAll?{p_batch:null,p_kind:'all'}:scope(),b=registryAll?null:selected();status('Inaandaa Excel…');const rows=await exportRows(key,query,selection);await auditAccess('export','loan_challenges','prepared',rows.length);if(!rows.length){status('Hakuna taarifa katika chaguo hili.');return;}
    const names={all:'Wote',sims:'SIMS',tuition:'Ada',boom:'BOOM',transfer:'TRANSFER',continuing:'CONTINUOUS'},bytes=all?window.RucusoLoanChallengeExcel.all(rows):window.RucusoLoanChallengeExcel.workbook([{name:names[key],rows}]);
    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=url;a.download=`rucuso-${b?new Date(b.opens_at).toISOString().slice(0,10)+'_'+new Date(b.closes_at).toISOString().slice(0,10):'REJISTA'}-${selection.p_kind}-${all?'Makundi-yote':names[key]}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-   status(`Excel ya ${b?b.label:'REJISTA'} · ${kindName(selection.p_kind)} imeandaliwa kwa rekodi ${rows.length}.${query?' Utafutaji: '+query+'.':''} Kupakua hakuweki alama ya Imetumwa moja kwa moja.`);
-  }catch(e){status(error(e));}finally{exporting=false;$('lc-export-all').disabled=$('lc-export-group').disabled=false;}
+   await auditAccess('export','loan_challenges','download_initiated',rows.length);
+   status(`Excel ya ${b?b.label:'REJISTA'} · ${kindName(selection.p_kind)} imeandaliwa kwa rekodi ${rows.length}; pakua limeanza.${query?' Utafutaji: '+query+'.':''} Kupakua hakuweki alama ya Imetumwa moja kwa moja.`);
+  }catch(e){auditAccess('export','loan_challenges','failed');status(error(e));}finally{exporting=false;$('lc-export-all').disabled=$('lc-export-group').disabled=false;}
  }
  $('lc-batch').addEventListener('change',()=>{batch=$('lc-batch').value;kind='new';describe();return load(true).catch(e=>status(error(e)));});
  for(const k of ['new','correction','all'])$('lc-kind-'+k).addEventListener('click',()=>{if(batch==='registry')return;kind=k;describe();return load(true).catch(e=>status(error(e)));});

@@ -17,6 +17,30 @@
     return 'Hatua haijakamilika. Hakiki taarifa na mtandao, kisha jaribu tena.';
   }
   async function rpc(name,args) { if(!window.RucusoAPI)throw new Error('NOT_CONFIGURED'); const r=await window.RucusoAPI.client.rpc(name,args);if(r.error)throw r.error;return r.data; }
+  // Bulk export/import audit. Server-checked (log_data_access, migration 038)
+  // and deliberately never fatal: the underlying RPC has already decided whether
+  // this caller may read the rows, so a log line that cannot be written is a
+  // console warning, not a lost download. Best effort by design.
+  //
+  // One thing is tracked rather than ignored: a refusal. The server answers -1
+  // (wrapped by RucusoAPI.logDataAccess as NOT_AUTHORIZED) and has already
+  // written the '.denied' row itself, so this remembers the pair and stops
+  // asking — otherwise a module's own catch block logging 'failed' after a
+  // refusal would write a second '.denied' row for the same attempt.
+  const auditRefused = new Set();
+  async function auditAccess(operation,dataset,outcome,recordCount) {
+    const key = operation+':'+dataset;
+    if (auditRefused.has(key)) return false;
+    try {
+      await window.RucusoAPI?.logDataAccess?.(operation,dataset,outcome,recordCount);
+      return true;
+    } catch (e) {
+      const raw = String(e?.code||'')+' '+String(e?.message||'');
+      if (/NOT_AUTHORIZED|42501/.test(raw)) { auditRefused.add(key); return false; }
+      console.warn('data-access audit write failed:', e?.message || e);
+      return false;
+    }
+  }
   function button(text,handler,cls='btn btn--ghost') { const n=el('button',text,cls);n.type='button';n.addEventListener('click',async()=>{n.disabled=true;try{await handler();}catch(e){alert(error(e));}finally{n.disabled=false;}});return n; }
-  window.RucusoCommunity={$,el,date,error,rpc,button,labels};
+  window.RucusoCommunity={$,el,date,error,rpc,button,labels,auditAccess};
 })();

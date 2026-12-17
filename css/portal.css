@@ -502,6 +502,26 @@ main { display: block; }
 }
 @media (min-width: 1040px) { .navlist { display: flex; } }
 
+/* The full menu is about 1500px wide on its own, so at every desktop width
+   below roughly 2200px the header row used to run off the right edge: the
+   last menu items, "Fuatilia", "Toa Maoni" and the theme toggle were painted
+   outside the viewport and could not be reached (checked in Chrome at
+   1440x900 before this change — the page would not scroll to them either).
+
+   The header now lays out as two deliberate rows instead of one row that does
+   not fit: brand + header actions + theme toggle first, then the menu on a
+   full-width row of its own where its fourteen items wrap onto two lines.
+   Nothing is clipped, and DOM order matches the visual order so tabbing
+   follows what is on screen. */
+.siteheader__inner { flex-wrap: wrap; }
+@media (min-width: 1040px) {
+  .siteheader__inner > nav { flex: 1 1 100%; min-width: 0; }
+  .navlist { flex-wrap: wrap; row-gap: 4px; }
+  /* With the menu moved to its own row, keep the actions beside the toggle
+     rather than letting space-between float them into the middle. */
+  .headeractions { margin-left: auto; }
+}
+
 .headeractions { display: none; align-items: center; gap: var(--sp-2); }
 @media (min-width: 1040px) { .headeractions { display: flex; } }
 
@@ -942,10 +962,29 @@ body.drawer-open { overflow: hidden; }
 .err {
   color: var(--crit);
   font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   margin-top: var(--sp-2);
-  line-height: 1.5;
+  line-height: 1.55;
 }
+.err::before { content: "\26A0\FE0E"; margin-right: 6px; }
 .err:empty { display: none; }
+
+/* A field the form has rejected is marked in the DOM, not just in colour:
+   red border, red ring and a message the screen reader already announces. */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--crit);
+  box-shadow: 0 0 0 3px var(--crit-bg);
+}
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+  border-color: var(--crit);
+  box-shadow: 0 0 0 3px var(--crit-bg);
+}
 .ok-msg { color: var(--ok); font-size: var(--fs-sm); }
 .ok-msg:empty { display: none; }
 
@@ -1677,6 +1716,7 @@ input[type="checkbox"] {
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
 }
 .backlink:hover { color: var(--navy); }
 :root[data-theme="dark"] .backlink:hover { color: var(--text-strong); }
@@ -2358,6 +2398,9 @@ input[type="checkbox"] {
    24. Tables
    -------------------------------------------------------------------------- */
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+/* Preview tables (the SMS recipient list, for one) scroll inside their own
+   card on a phone instead of pushing the whole admin layout sideways. */
+#recipientList { overflow-x: auto; }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
 th {
   color: var(--muted);
@@ -2410,6 +2453,26 @@ tbody tr:hover { background: var(--bg-alt); }
 .pagehead h2 { margin: 0 0 4px; font-size: var(--fs-xl); letter-spacing: -0.01em; }
 .pagehead p { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
 .pagehead .accent { display: inline-block; width: 26px; height: 3px; background: var(--gold); border-radius: 2px; margin-bottom: 8px; }
+
+/* Persistent action bar: controls that must not be missed (export above all)
+   sit between the page heading and the tab strip instead of behind a tab. */
+.pagetools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+}
+.pagetools .muted { font-size: var(--fs-xs); }
+@media (max-width: 560px) {
+  .pagetools { flex-direction: column; align-items: stretch; }
+  .pagetools > button { width: 100%; }
+}
 
 .layout { display: flex; gap: 0; min-height: calc(100vh - 60px); }
 .sidebar {

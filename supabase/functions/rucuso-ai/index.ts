@@ -14,11 +14,12 @@
 //
 // Secrets required (supabase secrets set ...):
 //   AI_API_KEY        provider key (OpenAI, Groq, OpenRouter, DeepSeek, ...)
+//   AI_RATE_SALT      random string; salts the visitor rate-limit bucket hash.
+//                     Required: see hashKey() below for why there is no default.
 // Optional (sane defaults are built in):
 //   AI_API_BASE_URL   default https://api.openai.com/v1
 //   AI_MODEL          default gpt-4o-mini
 //   AI_MAX_TOKENS     default 600
-//   AI_RATE_SALT      random string; salts the visitor rate-limit bucket hash
 //
 // Available automatically in every function (no need to set):
 //   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
@@ -83,11 +84,21 @@ function memoryRecord(key: string) {
   memoryHits.set(key, kept);
 }
 
+// The salt exists so a visitor's bucket key cannot be recomputed from public
+// information. The old default was the literal "rucuso-ai", a constant that
+// lives in this repository: anyone could hash any fingerprint themselves,
+// confirm that a captured ai_queries.client_key belonged to a known visitor,
+// or aim their own traffic at somebody else's quota. There is deliberately no
+// fallback any more. An unconfigured salt fails closed in the handler below
+// rather than quietly rate-limiting against a public constant.
+function rateSalt(): string {
+  return (Deno.env.get("AI_RATE_SALT") || "").trim();
+}
+
 async function hashKey(raw: string): Promise<string> {
-  const salt = Deno.env.get("AI_RATE_SALT") || "rucuso-ai";
   const digest = await crypto.subtle.digest(
     "SHA-256",
-    new TextEncoder().encode(salt + ":" + raw),
+    new TextEncoder().encode(rateSalt() + ":" + raw),
   );
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, "0"))
@@ -608,6 +619,31 @@ serve(async (req: Request) => {
   const staff = role === "staff";
 
   // ---------------- rate limiting ----------------
+  // Fail closed. The visitor bucket key is salted, and a salted key built from
+  // a public constant would not be a rate limit at all — so without AI_RATE_SALT
+  // this function answers nothing instead of pretending to throttle. Staff keys
+  // are "staff:<user id>" and never used the salt, but they are refused too:
+  // half a policy that only admins notice is worse than one that is obviously
+  // broken. The browser already treats AI_NOT_CONFIGURED as "say why, then show
+  // the built-in answers", so a missing secret degrades the assistant, it does
+  // not break the portal.
+  if (!rateSalt()) {
+    console.error(
+      "[rucuso-ai] AI_RATE_SALT is not set; refusing to build a rate-limit key " +
+        "from a public constant. Run: supabase secrets set AI_RATE_SALT=$(openssl rand -base64 32)",
+    );
+    return json(
+      req,
+      {
+        error: "AI_NOT_CONFIGURED",
+        message:
+          "Huduma ya RUCUSO AI bado haijawekwa kwenye mfumo. Wasiliana na msimamizi wa mfumo.",
+        fallback: true,
+      },
+      503,
+    );
+  }
+
   const clientKey = staff ? "staff:" + userId : "anon:" + (await hashKey(callerFingerprint(req)));
   const shortLimit = staff ? LIMIT_SHORT.staff : LIMIT_SHORT.public;
   const longLimit = staff ? LIMIT_LONG.staff : LIMIT_LONG.public;
