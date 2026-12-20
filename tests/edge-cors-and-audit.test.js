@@ -203,7 +203,7 @@ function header(headers, name) {
   // ordering; this checks the new one did not collide with an existing number).
   const numbers = files.map((f) => Number(f.slice(0, 3)));
   assert.equal(new Set(numbers).size, numbers.length, "migration numbers stay unique");
-  assert.ok(Math.max(...numbers) === 38, "038 is the highest migration number");
+  assert.ok(numbers.includes(38) && Math.max(...numbers) >= 38, "038 remains present as later migrations are added");
 
   const sql = read("supabase/migrations/" + mig);
   assert.match(sql, /create or replace function public\.log_data_access\(/);
@@ -421,3 +421,4 @@ function header(headers, name) {
   console.error(e);
   process.exitCode = 1;
 });
+

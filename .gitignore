@@ -5,3 +5,6 @@ node_modules/
 supabase/.temp/
 .env
 .env.*
+
+# Local restore copies must not be published.
+/RUCUSO-BACKUPS/

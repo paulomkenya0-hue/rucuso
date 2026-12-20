@@ -1,0 +1,1 @@
+(function(){'use strict';const link=document.getElementById('loan-review-shortcut');if(!link||!window.RucusoAPI)return;window.RucusoAPI.client.rpc('can_manage_unfunded_loans').then(r=>{if(!r.error&&r.data===true)link.hidden=false;}).catch(()=>{});})();

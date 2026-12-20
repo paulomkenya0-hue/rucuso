@@ -29,6 +29,8 @@ const htmlFiles = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name === ".git" || e.name === "node_modules") continue;
+    // Local archival HTML is not part of the deployed website.
+    if (path.resolve(dir) === path.resolve(ROOT) && e.name.toLowerCase() === "rucuso-backups") continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p);
     else if (e.name.endsWith(".html")) htmlFiles.push(p);
