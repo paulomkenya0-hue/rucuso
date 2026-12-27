@@ -1,0 +1,607 @@
+
+============================================================
+  announcements-parliament.test.js
+============================================================
+✔ 018 is additive: no drop table, truncate, or bulk delete (6.7931ms)
+✔ existing announcements stay visible: status defaults to published (1.0308ms)
+✔ public announcement policy requires published status; drafts are staff-only (0.6409ms)
+✔ save_announcement checks authorization before anything else and is not callable by anon (2.7903ms)
+✔ parliament table is RLS-locked and the public view hides private contact data (0.4708ms)
+✔ new buckets have a MIME allow-list and no SVG anywhere (0.962ms)
+✔ client validates images by size, type and file signature (2.8345ms)
+✔ admin parliament page uses the guard and permission check and escapes output (2.5331ms)
+✔ public site renders parliament and only https images (4.1046ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33.9685
+
+============================================================
+  assets.test.js
+============================================================
+checked 45 HTML pages, 738 distinct local references
+
+  ok   every page declares a favicon
+  ok   every local reference resolves
+  ok   favicon.ico exists and is not empty
+  ok   assets/favicon-32.png exists and is not empty
+  ok   assets/apple-touch-icon.png exists and is not empty
+  ok   assets/ruc-logo.png exists and is not empty
+  ok   favicon.ico has a valid ICO header
+  ok   assets/favicon-32.png has a valid PNG signature
+  ok   assets/apple-touch-icon.png has a valid PNG signature
+  ok   assets/ruc-logo.png has a valid PNG signature
+
+all 10 checks passed
+
+============================================================
+  bulk-sms.test.js
+============================================================
+✔ bulk SMS reuses one provider module and reads credentials from secrets only (5.9603ms)
+✔ requireHeslbManager mirrors is_heslb_manager() for the service-role path (1.4343ms)
+✔ send-bulk-sms is guarded, bounded, and only texts registered numbers (1.4213ms)
+✔ the bulk SMS audit row carries counts and no personal data (1.3498ms)
+✔ supabase-client exposes sendBulkSms over the send-bulk-sms function (1.3106ms)
+✔ the composer page is gated to the HESLB managers and sends in batches (1.3936ms)
+✔ leadership directory: banded rows for non-ministry tiers, ministries grouped in columns (7.9963ms)
+✔ migration 016 splits the bands and seeds the ministry secretary post (3.2178ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32.8786
+
+============================================================
+  chat-approval.test.js
+============================================================
+Chat approvals: dashboard entry, denied access, pending member, safe name, approval RPC and updated count passed
+
+============================================================
+  deputy-access.test.js
+============================================================
+Deputy UI: minister/deputy can open their guarded inbox; secretaries, executives and officers remain denied.
+
+============================================================
+  edge-cors-and-audit.test.js
+============================================================
+Edge CORS/audit: allowlisted origins echo and everything else gets no Access-Control-Allow-Origin; AI_RATE_SALT fails closed with no literal default; migration 038 writes actor/operation/outcome/count only and every bulk export and import path calls it.
+  (32 checks)
+(node:18116) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+============================================================
+  education-feedback.test.js
+============================================================
+Education: unverified role labels, normalized intake, server-controlled verification, closed form, private inbox, safe text, role filters, and replies passed.
+
+============================================================
+  heslb-beneficiary-registration.test.js
+============================================================
+HESLB beneficiary registration tests passed: validation, normalization, form flow, idempotent retry, hidden completed form, denied access, search, all-606 export, deduplicated SMS numbers, text-safe eight-column XLSX with correct column order.
+
+============================================================
+  heslb-import.test.js
+============================================================
+✔ parses quoted commas and normalizes Tanzania phone formats (1.3454ms)
+✔ rejects invalid phone, faculty, year and status with actionable errors (0.2854ms)
+✔ marks rows with a malformed column count invalid (0.1451ms)
+✔ rejects quotes embedded in an unquoted CSV value (0.2144ms)
+✔ flags duplicate index numbers in the input file (0.2153ms)
+✔ does not overwrite existing rows unless explicitly enabled (0.229ms)
+✔ warns when a phone is already associated with a different existing index (0.159ms)
+✔ reports missing required headers without treating data as valid (0.2042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8.7408
+
+============================================================
+  heslb-page.test.js
+============================================================
+✔ HESLB admin inline JavaScript parses (2.4115ms)
+✔ admin dashboard HESLB permission gate parses (3.8529ms)
+✔ leader dashboard HESLB summary script parses (2.8019ms)
+✔ HESLB import controls include template, preview, and explicit update opt-in (1.0376ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17.7016
+
+============================================================
+  heslb-security.test.js
+============================================================
+✔ HESLB database authorization explicitly allows Super Admin and scopes ministry roles (1.5951ms)
+✔ HESLB records have no anonymous read grant and all row operations are RLS-gated (1.0387ms)
+✔ public HESLB verifier returns only a boolean and selects no beneficiary details (1.1285ms)
+✔ leadership positions have a single source of truth (6.2135ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.4144
+
+============================================================
+  hierarchy.test.js
+============================================================
+refreshHierarchy / positionsByTier
+  ok   DB.positions normalised to column names
+  ok   label survives the rename
+  ok   unknown key returns null
+  ok   three tiers, in rank order
+  ok   cabinet posts ordered by rank
+  ok   ministry_required is a boolean, not the RPC value
+  ok   ministry_required false for standalone posts
+
+vacantSlots
+  ok   standalone posts vacant once each
+  ok   ministry posts vacant per active ministry (inactive ministry skipped)
+  ok   vacancy carries the label, not just the key
+  ok   filling one ministry does not close the post everywhere
+  ok   that post is no longer listed for the filled ministry
+  ok   president still vacant
+  ok   ministry-less minister closes the post for all ministries
+  ok   president no longer vacant once filled
+
+refreshHierarchy failure is not fatal
+  ok   DB.hierarchy emptied on failure
+  ok   DB.positions emptied on failure
+  ok   vacantSlots returns [] rather than throwing
+
+registrationPattern (case + LIKE escaping)
+  ok   lower case is upper-cased
+  ok   mixed case normalised
+  ok   surrounding whitespace trimmed
+  ok   percent is escaped so it cannot match anything
+  ok   underscore is escaped
+  ok   backslash is escaped
+  ok   ordinary registration numbers are untouched
+
+all 25 checks passed
+
+============================================================
+  leader-admin-actions.test.js
+============================================================
+✔ every action the leaders page sends is handled by the function switch (3.5647ms)
+✔ every action the function handles is reachable from the page (0.6843ms)
+✔ the edit-leader modal submits the update action with a profile_id (1.2673ms)
+✔ the edit button opens the modal in edit mode and sets the editing id (0.2343ms)
+✔ deactivate (Zima) sends the profile id and the exact action name (0.6165ms)
+✔ activate sends the profile id and the exact action name (0.3621ms)
+✔ delete (Futa) sends the profile id and the exact action name (0.2556ms)
+✔ reset_password sends the profile id and the exact action name (0.2404ms)
+✔ the backend rejects an unknown action with a controlled error (0.1545ms)
+✔ authorization is checked server-side before any action runs (0.3112ms)
+✔ requireSuperAdmin refuses callers who are not active super admins (1.518ms)
+✔ verify-student builds its registration filter through the shared helper (1.8952ms)
+✔ verify-student normalises last names for case, whitespace and Unicode (1.2683ms)
+✔ migration 015 grants executive leaders read access to the student directory (1.0386ms)
+✔ migration 015 grants executive leaders announcement publish and edit (0.9554ms)
+✔ is_executive_leader() is table-driven and names the five executive posts (1.8428ms)
+✔ publish_announcement() validates fields server-side and stamps the author (2.3708ms)
+✔ update_announcement() validates fields server-side (1.2748ms)
+✔ publish_announcement() has an explicit SECURITY DEFINER authorization guard (0.9245ms)
+✔ update_announcement() has an explicit SECURITY DEFINER authorization guard (0.8755ms)
+✔ the SECURITY DEFINER guard is the boundary, not RLS, inside both RPCs (1.0256ms)
+✔ the admin announcements page writes through the validated RPCs (2.0191ms)
+✔ the leader dashboard exposes students and announcements to executives only (0.9421ms)
+✔ create-leader no longer needs an email: it derives one from the username (0.1718ms)
+✔ create-leader stores the student registration number it is given (0.1136ms)
+✔ update-leader does not blank the stored email when none is sent (0.0811ms)
+✔ the leader form searches existing students instead of asking for an email (0.1311ms)
+✔ the student lookup only offers active students (1.6511ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.368
+
+============================================================
+  loan-challenges.test.js
+============================================================
+Loan challenges: independent checkbox groups, formats/06-07 phones, private receipts and updates, access gate, cursor exports, safe DOM and six-sheet XLSX, server-search wiring, filtered Excel and clear-search checks passed.
+
+============================================================
+  loan-pending.test.js
+============================================================
+Pending samples: exact intake fields, S/P validation, bank selection, account zeros, closure, access gate, safe text, masked/revealed accounts, independent settings, multi-page export and real XLSX checks passed.
+
+============================================================
+  loan-review.test.js
+============================================================
+Unfunded loans client passed: 10-character reference and WhatsApp manual-evidence link, normalization, form validation, idempotent retry, hidden completed form, denied access, search, all-606 export, overlapping criteria sheets and text-safe ten-column XLSX.
+
+============================================================
+  no-secrets.test.js
+============================================================
+planted secrets are detected
+  ok   SMS_API_KEY literal detected
+  ok   OTP_PEPPER literal detected
+  ok   service role JWT detected
+
+benign config shapes are not flagged
+  ok   no false positives on env-var reads and templates
+  ok   comment about service_role is not a key value
+
+all 5 checks passed
+
+============================================================
+  otp-oracle.test.js
+============================================================
+all 163 checks passed
+
+============================================================
+  public-usage.test.js
+============================================================
+Public usage client passed: single listener, double-click debounce, synthetic click rejection, anonymous payload, local-only fallback, retained retry UUID, hidden-tab pause and sync.
+
+============================================================
+  rucuso-ai.test.js
+============================================================
+✔ AI knowledge migration stores approved text and indexes full-text search (2.7031ms)
+✔ AI analytics return aggregates only through service-role RPCs (2.0581ms)
+✔ AI retrieval is role-gated, uses live facts, and does not send report rows (2.5694ms)
+✔ AI dashboard manages knowledge behind the super-admin gate and cites sources safely (2.2224ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16.944
+
+============================================================
+  security-hardening.test.js
+============================================================
+Security/colour: real Edge gates reject forced-password/inactive/unprivileged roles; minister/deputy/explicit admins remain authorized; light/dark text and feedback >=4.5:1 and focus/control boundaries >=3:1.
+(node:13052) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+============================================================
+  session-boundary.test.js
+============================================================
+✔ Google authentication without an active staff profile never becomes a staff session (5.1902ms)
+✔ homepage cannot create/delete announcements and filters drafts even for staff (5.3276ms)
+✔ staff identity switching clears private page rather than showing old account data (2.0639ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.8955
+
+============================================================
+  sports-registration.test.js
+============================================================
+Sports: multi-choice intake, reg/phone normalization, closed/duplicate intake, minister access, complete filtered export, valid XLSX, safe text and PDF pagination passed
+
+============================================================
+  sql-structure.test.js
+============================================================
+supabase/migrations (38 files)
+  ok   002_production_backend.sql is structurally complete
+  ok   003_ai_assistant.sql is structurally complete
+  ok   004_roles_permissions.sql is structurally complete
+  ok   005_leader_visibility_and_password_flow.sql is structurally complete
+  ok   006_student_phone_verification.sql is structurally complete
+  ok   007_leader_photo_upload_limit.sql is structurally complete
+  ok   008_heslb_beneficiaries.sql is structurally complete
+  ok   009_heslb_access_and_year_stats.sql is structurally complete
+  ok   010_executive_leadership_positions.sql is structurally complete
+  ok   011_students_pagination_support.sql is structurally complete
+  ok   012_student_lookup_rate_limit.sql is structurally complete
+  ok   013_leadership_hierarchy.sql is structurally complete
+  ok   014_course_codes.sql is structurally complete
+  ok   015_executive_rbac_and_announcement_validation.sql is structurally complete
+  ok   016_leadership_row_bands.sql is structurally complete
+  ok   017_ai_knowledge_and_live_facts.sql is structurally complete
+  ok   018_announcement_management_and_parliament.sql is structurally complete
+  ok   019_study_hub.sql is structurally complete
+  ok   020_student_community.sql is structurally complete
+  ok   021_sports_registration.sql is structurally complete
+  ok   023_education_feedback.sql is structurally complete
+  ok   024_loan_pending_samples.sql is structurally complete
+  ok   025_loan_account_alphanumeric.sql is structurally complete
+  ok   026_staff_accounts_and_ministry_inboxes.sql is structurally complete
+  ok   027_deputy_ministry_access.sql is structurally complete
+  ok   028_loan_challenges.sql is structurally complete
+  ok   029_loan_transfer.sql is structurally complete
+  ok   030_loan_challenge_reference.sql is structurally complete
+  ok   031_continuing_allocation.sql is structurally complete
+  ok   032_security_permissions.sql is structurally complete
+  ok   033_loan_record_management.sql is structurally complete
+  ok   034_loan_admin_search.sql is structurally complete
+  ok   035_weekly_loan_batches.sql is structurally complete
+  ok   036_public_usage_counters.sql is structurally complete
+  ok   037_tuition_signing_contacts.sql is structurally complete
+  ok   038_data_access_audit.sql is structurally complete
+  ok   039_unfunded_loan_review.sql is structurally complete
+  ok   040_heslb_beneficiary_registration.sql is structurally complete
+
+identifier case
+  ok   no migration declares an object with a mixed-case name
+
+ordering
+  ok   migration numbers are unique
+  ok   migrations are in ascending order
+  ok   012_student_lookup_rate_limit.sql exists
+  ok   013_leadership_hierarchy.sql exists
+
+all 43 checks passed
+
+============================================================
+  staff-account-provisioning.test.js
+============================================================
+Staff accounts: real super-admin gate, directory-only listing, account linked to existing profile, untrusted role fields ignored, password returned once, repeat protection, cleanup, and no super-admin reset through leader actions passed.
+(node:21064) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+============================================================
+  staff-portals.test.js
+============================================================
+Staff portal UI: guarded duty cards, module links/counts, super-only routing editor, isolated errors, selected ministry payload, secret reply tracking and aggregate restriction passed.
+
+============================================================
+  student-community.test.js
+============================================================
+Community: hostels, private intake, year gates, token tracking, pending/approved/suspended chat, safe text, staff response and SQL privacy contracts passed
+
+============================================================
+  student-feedback-verification.test.js
+============================================================
+✔ student verification uses registration number and last name instead of phone OTP (1.9136ms)
+✔ verification logic normalizes last-name checks and keeps identity hidden until success (1.7113ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11.883
+
+============================================================
+  student-name-matching.test.js
+============================================================
+✔ "SANGA" matches the full name "Angelina Barbino SANGA" (1.0013ms)
+✔ "sanga" matches the same record (case-insensitive) (0.1752ms)
+✔ "MWALYANZI" matches the full name "Frank MWALYANZI" (0.0845ms)
+✔ "KAPINGA" matches a full name containing KAPINGA (0.0806ms)
+✔ leading/trailing spaces in the input last name are tolerated (0.094ms)
+✔ repeated spaces inside the stored full name are collapsed (0.1342ms)
+✔ Unicode-normalized names match regardless of composition form (0.2495ms)
+✔ the input matches the full name even when the last_name column is null (0.1253ms)
+✔ the input matches the full name even when the last_name column is wrong (0.1045ms)
+✔ a non-matching last name does not verify (0.1437ms)
+✔ a short input does not substring-match a longer name component (0.2147ms)
+✔ an empty or whitespace-only input never matches (0.1532ms)
+✔ a full-name match requires the whole component, not a prefix (0.2283ms)
+✔ registration "RU / BAED / 2024 / 002" normalises to the canonical form (0.1888ms)
+✔ lowercase registration input normalises to the same canonical form (0.1833ms)
+✔ all casings and spacings of the same number produce one canonical value (0.147ms)
+✔ a well-formed registration is recognised as shaped (0.3682ms)
+✔ an invalid registration input is rejected as unshaped (0.1837ms)
+✔ a failed verification does not reveal whether the registration exists (0.1813ms)
+✔ the registration lookup uses the shared regFilter, not a hand-built string (0.0532ms)
+✔ the rate-limit bucket uses the same normalised registration as the query (0.0566ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.1816
+
+============================================================
+  study-hub.test.js
+============================================================
+Study Hub: publication filtering, safe text/links, submissions, request flow, permission gate and SQL contracts passed
+
+============================================================
+  top-leadership.test.js
+============================================================
+✔ top leadership positions include the full executive set and speaker (3.489ms)
+✔ speaker and deputy speaker are visible in the top-leadership dropdown group (4.5274ms)
+✔ authorization treats speaker as top leadership (2.9564ms)
+✔ leader creation success message no longer promises email confirmation (1.5106ms)
+✔ super admin can edit an existing leader from the admin page (4.2798ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.819
+
+============================================================
+  tuition-signing.test.js
+============================================================
+Tuition signing client passed: normalization, form validation, idempotent retry, hidden completed form, denied access, search, all-606 export, deduplicated SMS numbers and text-safe eight-column XLSX.
+
+============================================================
+  ui-consistency.test.js
+============================================================
+UI consistency: navy/amber palette in light and dark, strong hero scrim, uppercase red errors with aria-invalid, collapsed long sections, one export button in a page-level action bar, no dead inline handler.
+
+============================================================
+  verify-behaviour.test.js
+============================================================
+PASS  verify behaviour  (97 checks)
+
+============================================================
+  verify-edge-contract.test.js
+============================================================
+✔ verification edge function returns structured JSON for invalid input and server failure (1.1372ms)
+✔ client maps edge-function errors to friendly student verification messaging (0.5007ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8.2972
+
+============================================================
+  verify-rules.test.js
+============================================================
+PASS  registration format  (128 checks)
+
+============================================================
+  visitor-display.test.js
+============================================================
+Simulated footer display passed: stable refresh, Tanzania midnight, month reset, total continuity and separate measured counters.
+
+============================================================
+  wiring.check.js
+============================================================
+  ok   js/map.js  #mapHost
+  ok   css/motion.css styles .tilt
+  ok   css/motion.css styles .btn__spin
+  ok   css/motion.css styles .mapcard
+  ok   css/motion.css styles .ratelimit
+  ok   css/motion.css styles .fhint
+  ok   index.html loads css/motion.css
+  ok   index.html loads js/verify-ux.js
+  ok   index.html loads js/tilt.js
+  ok   index.html loads js/map.js
+  ok   script load order is correct
+
+all wiring checks passed
+
+============================================================
+  syntax
+============================================================
+  ok   js/loan-pending-common.js
+  ok   js/loan-pending.js
+  ok   js/loan-pending-admin.js
+  ok   js/loan-pending-exports.js
+  ok   js/education-common.js
+  ok   js/education.js
+  ok   js/education-admin.js
+  ok   js/sports.js
+  ok   js/sports-admin.js
+  ok   js/sports-exports.js
+  ok   js/admin-chat.js
+  ok   js/admin-chat-shortcut.js
+  ok   js/community-common.js
+  ok   js/community.js
+  ok   js/student-services-staff.js
+  ok   js/study.js
+  ok   js/app.js
+  ok   js/data.js
+  ok   supabase/supabase-client.js
+  ok   js/auth-guard.js
+  skip js/config.js (not present)
+  ok   js/verify-ux.js
+  ok   js/tilt.js
+  ok   js/map.js
+  ok   js/heslb-beneficiary-common.js
+  ok   js/heslb-beneficiary.js
+  ok   js/heslb-beneficiary-admin.js
+  ok   js/heslb-beneficiary-excel.js
+  ok   admin\admins\index.html (1 inline script block)
+  ok   admin\ai\index.html (1 inline script block)
+  ok   admin\announcements\index.html (1 inline script block)
+  ok   admin\audit-logs\index.html (1 inline script block)
+  ok   admin\categories\index.html (1 inline script block)
+  ok   admin\dashboard\index.html (1 inline script block)
+  ok   admin\documents\index.html (1 inline script block)
+  ok   admin\feedback\index.html (1 inline script block)
+  ok   admin\heslb\index.html (1 inline script block)
+  ok   admin\leaders\index.html (1 inline script block)
+  ok   admin\login\index.html (1 inline script block)
+  ok   admin\ministries\index.html (1 inline script block)
+  ok   admin\parliament\index.html (1 inline script block)
+  ok   admin\reports\index.html (1 inline script block)
+  ok   admin\services\index.html (1 inline script block)
+  ok   admin\settings\index.html (1 inline script block)
+  ok   admin\sms\index.html (1 inline script block)
+  ok   admin\students\index.html (1 inline script block)
+  ok   change-password\index.html (1 inline script block)
+  ok   index.html (1 inline script block)
+  ok   leader\dashboard\index.html (1 inline script block)
+  ok   leader\login\index.html (1 inline script block)
+
+============================================================
+  secrets
+============================================================
+  note  skipping tests/no-secrets.js, tests/no-secrets.test.js (planted test credentials)
+scanned 349 files for credentials
+
+  ok   no .env file is tracked by git
+  ok   supabase/config.js carries no service role key
+  ok   no credential-shaped literals found
+
+no secrets found
+
+============================================================
+  summary
+============================================================
+  PASS  announcements-parliament.test.js
+  PASS  assets.test.js
+  PASS  bulk-sms.test.js
+  PASS  chat-approval.test.js
+  PASS  deputy-access.test.js
+  PASS  edge-cors-and-audit.test.js
+  PASS  education-feedback.test.js
+  PASS  heslb-beneficiary-registration.test.js
+  PASS  heslb-import.test.js
+  PASS  heslb-page.test.js
+  PASS  heslb-security.test.js
+  PASS  hierarchy.test.js
+  PASS  leader-admin-actions.test.js
+  PASS  loan-challenges.test.js
+  PASS  loan-pending.test.js
+  PASS  loan-review.test.js
+  PASS  no-secrets.test.js
+  PASS  otp-oracle.test.js
+  PASS  public-usage.test.js
+  PASS  rucuso-ai.test.js
+  PASS  security-hardening.test.js
+  PASS  session-boundary.test.js
+  PASS  sports-registration.test.js
+  PASS  sql-structure.test.js
+  PASS  staff-account-provisioning.test.js
+  PASS  staff-portals.test.js
+  PASS  student-community.test.js
+  PASS  student-feedback-verification.test.js
+  PASS  student-name-matching.test.js
+  PASS  study-hub.test.js
+  PASS  top-leadership.test.js
+  PASS  tuition-signing.test.js
+  PASS  ui-consistency.test.js
+  PASS  verify-behaviour.test.js
+  PASS  verify-edge-contract.test.js
+  PASS  verify-rules.test.js
+  PASS  visitor-display.test.js
+  PASS  wiring.check.js
+  PASS  syntax
+  PASS  secrets
+
+all 40 suites passed
