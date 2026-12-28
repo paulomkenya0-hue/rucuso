@@ -1,0 +1,14 @@
+/* HESLB pending-disbursement intake (migration 041). Self-contained: this file
+   only adds what the two heslb-pending pages need on top of portal.css,
+   public-milk.css, study.css and tuition-signing.css. */
+[hidden]{display:none!important}
+#hpd-form input[name="full_name"],#hpd-form input[name="registration_number"],#hpd-form input[name="form_four_index"]{text-transform:uppercase}
+#hpd-form small{display:block;font-weight:normal;line-height:1.5;margin-top:6px;color:var(--muted)}
+.hpd-confirm{margin-top:20px}
+.hpd-notice{padding:16px;border:1px solid var(--border);background:var(--bg-alt);border-radius:10px;font-size:.875rem;line-height:1.6}
+.hpd-duplicates{padding:16px;border:1px solid #b45309;border-top:4px solid #b45309;border-radius:12px;background:#fffbeb;color:#78350f;margin-block:16px;font-size:.875rem;line-height:1.6}
+.hpd-duplicates ul{margin-block:8px;padding-inline-start:20px}
+.hpd-duplicates li{margin-block:6px;overflow-wrap:anywhere}
+.hpd-count{font-weight:700}
+.ts-entry p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.hpd-notice,.hpd-duplicates{padding:14px}}

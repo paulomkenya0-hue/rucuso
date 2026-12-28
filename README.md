@@ -732,3 +732,43 @@ accept 6–30 ASCII letters/digits, including `015000AHGJ500`; numeric-only acco
 remain supported. Input and exports keep text values and leading zeros. The fix
 updates the database CHECK and intake RPC as well as browser validation; it does
 not overwrite existing reports or change who can read them.
+
+## Temporary HESLB pending-disbursement intake (migration 041)
+
+Apply `supabase/migrations/041_heslb_pending_disbursement.sql` in the Supabase
+SQL editor, then deploy the frontend. Public form: `/heslb-pending-disbursement/`;
+private roster: `/admin/heslb-pending-disbursement/`. This is a short-lived
+collection for students whose first HESLB disbursement has not arrived **and**
+whose loan has not yet been transferred — both confirmations are required before
+submit. It writes into no existing table: `heslb_beneficiaries`,
+`heslb_beneficiary_registrations` (040), `tuition_signing_contacts` (037),
+`loan_pending_samples` and `loan_challenges` are untouched, and no applied
+migration file is modified.
+
+The intake collects exactly four student fields — full three names, Form Four
+Index Number, university registration number and gender — with no phone, email,
+programme, bank or loan-amount field. Everything is upper-cased in the browser
+and again as a database CHECK, every field is mandatory, the registration number
+accepts any legitimate RU programme code, and the Form Four Index (`S1234.0001.2000`
+or `P1234.0001.2000`) is validated separately. Submission never claims or
+guarantees disbursement, approval or transfer.
+
+Both tables have RLS enabled with zero policies and every grant revoked from
+public/anon/authenticated; the public workflow is exactly two SECURITY DEFINER
+RPCs (open/closed flag, validated submit). The admin gate reuses the existing
+`is_heslb_manager()` permission (super_admin, the Loans minister/deputy, admins
+with `manage_heslb_beneficiaries`); opening and closing the form is super_admin
+only and audited. Closing flips an `is_open` flag — records are never deleted,
+and there is deliberately no expiry date or purge job. Duplicate registration
+numbers and duplicate index numbers are refused with distinct errors, retries on
+the same idempotency key return the first reference, and the dashboard shows
+duplicate-name warnings plus search, totals and a full-roster Excel export
+(seven inline-text columns, no CDN) audited under the
+`heslb_pending_disbursement` dataset case added to `log_data_access()`.
+
+`node tests/run-all.js` includes the intake suite (validation, upper-casing,
+duplicates, closed-form rejection, access gates, 606-row audited export, RLS and
+grant assertions on migration 041). The optional real PostgreSQL-engine
+integration test uses fabricated identities only:
+`RUCUSO_PGLITE_PATH=/path/to/@electric-sql/pglite node tests/heslb-pending-postgres.integration.js`.
+See `HESLB_PENDING_DISBURSEMENT_SETUP.md`.

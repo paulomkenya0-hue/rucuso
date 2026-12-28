@@ -1,0 +1,2 @@
+import subprocess
+subprocess.run(['git', 'add', '--', 'heslb-pending-disbursement/index.html', 'admin/heslb-pending-disbursement/index.html', 'css/heslb-pending.css', 'js/heslb-pending-common.js', 'js/heslb-pending.js', 'js/heslb-pending-admin.js', 'js/heslb-pending-excel.js', 'supabase/migrations/041_heslb_pending_disbursement.sql', 'tests/heslb-pending-disbursement.test.js', 'tests/heslb-pending-postgres.integration.js', 'tests/run-all.js', 'HESLB_PENDING_DISBURSEMENT_SETUP.md', 'tools/stage-heslb-pending-disbursement.py'],check=True)
