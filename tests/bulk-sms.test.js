@@ -37,55 +37,34 @@ test("requireHeslbManager mirrors is_heslb_manager() for the service-role path",
   assert.match(admin, /\.replace\(\/\[\^a-z0-9\]\/g, ""\)/);
 });
 
-test("send-bulk-sms is guarded, bounded, and only texts registered numbers", () => {
+test("DARSMS endpoint is super-admin only and checks registered recipients", () => {
   const edge = read("supabase/functions/send-bulk-sms/index.ts");
-
-  // Authorization runs before any provider call.
-  assert.match(edge, /await requireHeslbManager\(req/);
-  assert.ok(
-    edge.indexOf("requireHeslbManager(req") < edge.indexOf("sendSms("),
-    "authorization must precede sending",
-  );
-
-  // A per-call cap so one request cannot run past the function timeout.
-  assert.match(edge, /const MAX_RECIPIENTS_PER_CALL = (\d+)/);
-  const cap = Number(edge.match(/const MAX_RECIPIENTS_PER_CALL = (\d+)/)[1]);
-  assert.ok(cap > 0 && cap <= 500, "recipient cap should be a small positive number");
-
-  // Recipients are checked against the register, not trusted as sent.
-  assert.match(edge, /from\("heslb_beneficiaries"\)/);
-  assert.match(edge, /\.in\("phone", phones\)/);
-
-  // Message length is bounded on the server, not just in the composer.
-  assert.match(edge, /MAX_BULK_MESSAGE_CHARS/);
-  assert.match(edge, /INVALID_MESSAGE/);
+  assert.match(edge, /await requireSuperAdmin\(req, db\)/);
+  assert.ok(edge.indexOf("await requireSuperAdmin") < edge.indexOf("await overview()"));
+  assert.match(edge, /DARSMS_ADMIN_ID/);
+  assert.match(edge, /heslb_beneficiaries/);
+  assert.match(edge, /tuition_signing_contacts/);
+  assert.match(edge, /sms_consent/);
+  assert.match(edge, /metrics.parts>3/);
+  assert.match(edge, /live.balance<credits/);
+  assert.match(edge, /!live.live/);
+  assert.ok(edge.indexOf(".insert(record)") < edge.indexOf("await darsms('sms/send'"));
+  const migration=read("supabase/migrations/042_darsms_batches.sql");
+  assert.match(migration, /enable row level security/);
+  assert.match(migration, /revoke all on public.rucuso_sms_batches from public, anon, authenticated/);
+  assert.match(migration, /rucuso_sms_unresolved/);
 });
 
-test("the bulk SMS audit row carries counts and no personal data", () => {
-  const edge = read("supabase/functions/send-bulk-sms/index.ts");
-  const call = edge.match(/await logAudit\(([\s\S]*?)\);\n/);
-  assert.ok(call, "expected a logAudit call");
-  assert.match(call[1], /recipients=/);
-  assert.match(call[1], /sent=/);
-  assert.doesNotMatch(call[1], /\bmessage\b/);
-  assert.doesNotMatch(call[1], /\bphone\b/);
-});
-
-test("supabase-client exposes sendBulkSms over the send-bulk-sms function", () => {
-  const api = read("supabase/supabase-client.js");
-  assert.match(api, /async sendBulkSms\(message, phones\)/);
-  assert.match(api, /functions\.invoke\("send-bulk-sms",\s*\{/);
-});
-
-test("the composer page is gated to the HESLB managers and sends in batches", () => {
-  const page = read("admin/sms/index.html");
-  assert.match(page, /requireRole\(\["super_admin", "admin", "leader"\]/);
-  assert.match(page, /rpc\("is_heslb_manager"\)/);
-  assert.match(page, /API\.sendBulkSms\(/);
-  assert.match(page, /const BATCH_SIZE = (\d+)/);
-  // Active-by-default, matching the recipients the register considers current.
-  assert.match(page, /id="filterStatus"[^>]*><option value="active" selected/);
-  assert.match(page, /rel="icon"/);
+test("DARSMS browser console does not hold provider credentials", () => {
+  const api=read("supabase/supabase-client.js");
+  const page=read("admin/sms/index.html");
+  const js=read("js/admin-sms-darsms.js");
+  assert.match(api,/functions\.invoke\("send-bulk-sms"/);
+  assert.match(page,/admin-sms-darsms\.js/);
+  assert.match(js,/requireRole\(\['super_admin'\]/);
+  assert.match(js,/API\.sendBulkSms/);
+  assert.match(js,/action:'check'/);
+  assert.doesNotMatch(page+js+api,/X-API-Key|dev\.darsms\.co\.tz/);
 });
 
 test("leadership directory: banded rows for non-ministry tiers, ministries grouped in columns", () => {

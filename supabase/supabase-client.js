@@ -179,7 +179,7 @@
       let query = client.from("heslb_beneficiaries").select(
         "full_name, index_number, phone, faculty, year_of_study, status, created_at, updated_at",
         { count: "exact" }
-      ).order("full_name");
+      ).order("full_name").order("index_number");
       if (filters.faculty) query = query.eq("faculty", filters.faculty);
       if (filters.year) query = query.eq("year_of_study", Number(filters.year));
       if (filters.status) query = query.eq("status", filters.status);
@@ -227,22 +227,20 @@
       if (error) throw friendlyError(error);
       return !!(data && data.verified === true);
     },
-    // Sends one batch of a bulk SMS campaign to HESLB beneficiaries. The
-    // recipient list is the caller's (staff can already read the register), but
-    // send-bulk-sms re-checks every number against heslb_beneficiaries before
-    // spending any credit, so this cannot be used to text arbitrary numbers.
-    // Batches are small on purpose; walk the list and aggregate the counts.
-    async sendBulkSms(message, phones) {
-      const { data, error } = await client.functions.invoke("send-bulk-sms", {
-        body: { message, phones },
-      });
-      if (error) throw friendlyError(error);
-      if (data && data.error) {
-        const err = new Error(String(data.error));
-        err.code = data.error;
-        throw err;
+    // DARSMS: authenticated Edge Function; API credentials never reach the browser.
+    async smsConsole(body) {
+      const { data, error } = await client.functions.invoke("send-bulk-sms", { body });
+      let code = data?.error;
+      if (error && error.context && typeof error.context.json === "function") {
+        try { code = (await error.context.json())?.error || code; } catch (_) { /* network or non-JSON response */ }
       }
-      return data || { requested: 0, sent: 0, failed: 0, skipped: 0 };
+      if (typeof code === "string") { const err = new Error(code); err.code = code; throw err; }
+      if (error) throw friendlyError(error);
+      if (!data) throw new Error("EMPTY_RESPONSE");
+      return data;
+    },
+    async sendBulkSms(message, phones, source, id) {
+      return this.smsConsole({ action: "send", message, phones, source, id, confirm: true });
     },
 
     // ---------------- Students ----------------

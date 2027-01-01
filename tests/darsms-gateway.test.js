@@ -1,0 +1,14 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const {stripTypeScriptTypes}=require('node:module');
+const source=fs.readFileSync(path.join(__dirname,'../supabase/functions/_shared/darsms.ts'),'utf8').replace(/^export /gm,'');
+function load(env,fetch){const ctx={Deno:{env:{get:k=>env[k]}},fetch,AbortSignal,Response};vm.createContext(ctx);vm.runInContext(stripTypeScriptTypes(source,{mode:'transform'}),ctx);return vm.runInContext('({smsMetrics,darsms,overview,messageIds,maxRecipients})',ctx);}
+const response=data=>new Response(JSON.stringify({success:true,data}),{status:200});
+test('GSM7, extended characters, Unicode and concatenation boundaries',()=>{const {smsMetrics:m}=load({},()=>{});for(const [s,n] of [['',0],['a'.repeat(160),1],['a'.repeat(161),2],['a'.repeat(459),3],['a'.repeat(460),4],['^'.repeat(80),1],['^'.repeat(81),2],['漢'.repeat(70),1],['漢'.repeat(71),2],['😀'.repeat(35),1],['😀'.repeat(36),2]])assert.equal(m(s).parts,n);});
+test('overview verifies RUCUSO and actual credits; defaults to one-recipient cap',async()=>{const calls=[];const g=load({DARSMS_API_KEY:'fake-test-key'},async(url,opts)=>{calls.push(opts);return response(url.endsWith('/balance')?{sms_balance:1000}:[{sender_id:'RUCUSO',status:'APPROVED'}]);});const result=await g.overview();assert.equal(result.balance,1000);assert.equal(result.approved,true);assert.equal(result.live,false);assert.equal(result.max_recipients,1);assert.equal(calls.length,2);assert.equal(calls[0].headers['X-API-Key'],'fake-test-key');assert.equal(calls[0].method,'GET');});
+test('send uses HTTPS JSON with explicit sender and no redirects',async()=>{const g=load({DARSMS_API_KEY:'fake-test-key'},async(url,opts)=>{assert.match(url,/^https:\/\/dev\.darsms\.co\.tz\/api\/v1\/integrations\/sms\/send$/);assert.equal(opts.redirect,'error');assert.equal(JSON.parse(opts.body).senderId,'RUCUSO');return response({messageIds:['id-one']});});assert.equal(g.messageIds(await g.darsms('sms/send',{senderId:'RUCUSO',to:['255700000001'],message:'Test'}),1).length,1);});
+test('missing key, rejected HTTP and ambiguous send failures',async()=>{await assert.rejects(load({},()=>{throw Error('must not fetch');}).overview(),e=>e.code==='SMS_PROVIDER_NOT_CONFIGURED');await assert.rejects(load({DARSMS_API_KEY:'fake'},async()=>new Response('{"success":false}',{status:401})).darsms('balance'),e=>e.code==='DARSMS_AUTH_ERROR');await assert.rejects(load({DARSMS_API_KEY:'fake'},async()=>{throw Error('network');}).darsms('sms/send',{}),e=>e.ambiguous===true);});
+test('bad or duplicate provider ids rejected, max batch safe',()=>{const g=load({DARSMS_MAX_BATCH_RECIPIENTS:'5000'},()=>{});assert.equal(g.maxRecipients(),1);assert.throws(()=>g.messageIds({messageIds:['a','a']},2),e=>e.ambiguous);assert.throws(()=>g.messageIds({},2),e=>e.ambiguous);});
