@@ -1,6 +1,6 @@
 import { darsms, GatewayError, messageIds, overview, SENDER, smsMetrics } from './darsms.ts';
 import { normalizePhone, json } from './otp.ts';
-export const TEMPLATE='Ndg {NAME}, Rais wa RUCUSO anakukumbusha kusaini ada ya HESLB, kulipia DA/DIRECT COST na bima kabla ya 05/01/2027 kuepuka penalty.';
+export const TEMPLATE='Ndg {NAME}, Rais wa RUCUSO anakukumbusha kusaini ada ya HESLB, kulipia ADA/DIRECT COST na BIMA kabla ya 05/01/2027 kuepuka penalty.';
 const REG=/^RU\/[A-Z0-9-]+\/(2023|2024|2025)\/[0-9]{1,8}$/;
 const phone=(p:unknown)=>{const n=normalizePhone(p);return n&&/^\+255[678]\d{8}$/.test(n)?n:null;};
 const first=(n:string)=>n.trim().split(/\s+/)[0];
@@ -67,6 +67,8 @@ export async function feeCampaign(req:Request,db:any,auth:{id:string},body:any){
   const h=await hash(p);
   const existing=await db.from('rucuso_fee_campaign').select('state').eq('recipient_hash',h).maybeSingle();
   if(existing.error)return err(req,'DATABASE_ERROR',500);if(existing.data)return json(req,{state:existing.data.state,duplicate:true});
+  // Legacy bulk attempts may not identify individual recipients; keep their global safety gate.
+  // Fee-campaign attempts are isolated by recipient_hash in the atomic claim RPC.
   const pending=await db.from('rucuso_sms_batches').select('id').eq('actor_id',auth.id).in('state',['unknown','submitting']).limit(1);if(pending.error)return err(req,'DATABASE_ERROR',500);if(pending.data?.length)return err(req,'PREVIOUS_SUBMISSION_UNKNOWN',409);
   const live=await overview();if(!live.live||Deno.env.get('DARSMS_FEE_CAMPAIGN_ENABLED')!=='true')return err(req,'LIVE_DISABLED',403);
   if(!live.approved)return err(req,'SENDER_NOT_APPROVED',409);
