@@ -44,7 +44,7 @@ export async function darsms(path: string, payload?: object): Promise<any> {
 }
 export function maxRecipients() {
   const n = Number(Deno.env.get('DARSMS_MAX_BATCH_RECIPIENTS') ?? '1');
-  return Number.isSafeInteger(n) && n >= 1 && n <= 50 ? n : 1;
+  return Number.isSafeInteger(n) && n >= 1 && n <= 100 ? n : 1;
 }
 export async function overview() {
   const [balance, senders] = await Promise.all([darsms('balance'), darsms('sender-ids')]);

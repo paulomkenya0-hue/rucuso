@@ -8,7 +8,7 @@
   $('gate').classList.add('hidden'); $('body').classList.remove('hidden');
   $('whoami').textContent = `${session.profile.full_name} (${session.profile.role})`;
   $('logoutBtn').onclick = () => window.RucusoGuard.logout('/');
-  const BATCH_SIZE = 50;
+  const BATCH_SIZE = 100;
   const MAX = 5000;
   const fields = ['source','filterFaculty','filterYear','filterStatus','singlePhone'];
   const BASIC = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";

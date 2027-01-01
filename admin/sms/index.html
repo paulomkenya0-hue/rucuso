@@ -67,6 +67,23 @@
         <div class="sms-stat"><small>Utumaji</small><strong id="liveStatus">—</strong><small id="creditEstimate">Makadirio: —</small></div>
       </div>
       <div class="sms-actions" style="margin-bottom:16px"><button class="sec" id="refreshBalance" type="button">Sasisha salio</button><span id="gatewayMessage" role="status" aria-live="polite"></span></div>
+      <section class="card" id="feeCampaign" aria-labelledby="feeHeading">
+        <h3 id="feeHeading">Kampeni ya ada na bima — 05/01/2027</h3>
+        <p class="sms-note">Viongozi kwanza; wanafunzi wa 2023–2025 baada yao. Jumla isizidi 990 pamoja na viongozi. Baki na credits 10 kwa majaribio. Kila kundi linahitaji uhakiki na uthibitisho wako.</p>
+        <label><input type="checkbox" id="feeAuthorized" style="width:auto"> Nimethibitisha tarehe, ujumbe wa Rais, na ruhusa ya kutumia mawasiliano ya viongozi kwa taarifa rasmi.</label>
+        <label for="feeCsv">CSV ya wanafunzi (reg,index,phone)</label><input type="file" id="feeCsv" accept=".csv,text/csv">
+        <button type="button" class="sec" id="feePlan">Pakia viongozi na hakiki CSV</button>
+        <p id="feeNotice" role="status" aria-live="polite"></p>
+        <details><summary>Viongozi wenye tatizo la namba</summary><div id="feeMissing"></div></details>
+        <label for="feeTemplate">Ujumbe binafsi: {NAME} = jina la kwanza</label>
+        <textarea id="feeTemplate" rows="4" maxlength="160">Ndugu {NAME}, Rais wa RUCUSO anakukumbusha kulipa ada na bima kabla ya 05/01/2027 na kuhakikisha umesajiliwa SIMS ili kuepuka penalty.</textarea>
+        <label for="feeBatch">Kundi la kuhakiki</label><select id="feeBatch"><option value="">Pakia orodha kwanza</option></select>
+        <label><input type="checkbox" id="feeShowPhone" style="width:auto"> Onyesha namba kamili kwa uhakiki wa ndani</label><p id="feeTotals"></p><div class="sms-table-wrap sms-recipients"><table><thead><tr><th>Chagua</th><th>Jina / cheo</th><th>Reg. No.</th><th>Simu</th><th>Ujumbe / credits</th><th>Hali</th></tr></thead><tbody id="feeRows"></tbody></table></div>
+        <label><input type="checkbox" id="feeReview" style="width:auto"> Nimehakiki wapokeaji waliochaguliwa na ujumbe wa kila mmoja.</label>
+        <div class="sms-actions"><button type="button" class="pri" id="feeSend" disabled>Tuma kundi lililohakikiwa</button><button type="button" class="sec" id="feeStop" disabled>Simamisha</button><button type="button" class="sec" id="feeHistory">Sasisha historia ya kampeni</button></div>
+        <p id="feeProgress" role="status" aria-live="polite"></p>
+        <details><summary>Historia ya kampeni (maombi na ripoti)</summary><div id="feeHistoryRows"></div></details>
+      </section>
       <section class="card" aria-labelledby="recHeading">
         <h3 id="recHeading" style="margin-top:0">1. Chagua wapokeaji</h3>
         <label for="source">Aina ya wapokeaji</label>
@@ -129,6 +146,7 @@
 <script src="/supabase/supabase-client.js"></script>
 <script src="/js/auth-guard.js"></script>
 <script src="/js/heslb-import.js"></script>
-<script src="/js/admin-sms-darsms.js?v=1"></script>
+<script src="/js/admin-sms-darsms.js?v=2"></script>
+<script src="/js/admin-sms-fee.js?v=1"></script>
 </body>
 </html>

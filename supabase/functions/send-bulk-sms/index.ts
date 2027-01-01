@@ -3,7 +3,8 @@ import { serve } from "https://deno.land/std@0.203.0/http/server.ts";
 import { getSupabase, json, normalizePhone, preflight, readJson } from "../_shared/otp.ts";
 import { isResponse, logAudit, requireSuperAdmin } from "../_shared/admin.ts";
 import { darsms, GatewayError, messageIds, overview, SENDER, smsMetrics } from "../_shared/darsms.ts";
-const MAX_RECIPIENTS_PER_CALL = 50;
+import { feeCampaign } from "../_shared/fee-campaign.ts";
+const MAX_RECIPIENTS_PER_CALL = 100;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TERMINAL = new Set(['DELIVERED','FAILED','REJECTED']);
 const STATUS = new Set(['QUEUED','SENT',...TERMINAL]);
@@ -39,6 +40,10 @@ serve(async (req: Request) => {
     const owner = Deno.env.get('DARSMS_ADMIN_ID')?.trim();
     if (owner && auth.id !== owner) return fail(req,'FORBIDDEN_NOT_SUPER_ADMIN',403);
     const body = await readJson(req);
+    if (typeof body.action === 'string' && body.action.startsWith('fee_')) {
+      if (!owner) return fail(req,'FORBIDDEN_NOT_SUPER_ADMIN',403);
+      return await feeCampaign(req,db,auth,body);
+    }
     if (body.action === 'overview') return json(req, await overview());
     if (body.action === 'history') {
       const {data,error} = await db.from('rucuso_sms_batches').select('*').eq('actor_id',auth.id).order('created_at',{ascending:false}).limit(50);
