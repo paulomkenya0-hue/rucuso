@@ -18,7 +18,66 @@ function selectBatch(){selected=new Set();$('feeReview').checked=false;render();
 $('feeSelectAll').onclick=()=>{if(busy)return;selected=new Set(current().filter(r=>!statuses.has(r.hash)).map(r=>r.phone));$('feeReview').checked=false;render();};$('feeClear').onclick=()=>{if(!busy)selectBatch();};$('feeShowPhone').onchange=render;$('feeBatch').onchange=selectBatch;$('feeTemplate').oninput=()=>{$('feeReview').checked=false;render();};$('feeReview').onchange=buttons;$('feeAuthorized').onchange=()=>{$('feeReview').checked=false;buttons();};
 async function history(){const h=await api.smsConsole({action:'fee_history'});statuses=new Map(h.rows.map(r=>[r.recipient_hash,r.state]));locked=h.rows.some(r=>['unknown','submitting'].includes(r.state))||!!h.unresolved?.length;if(locked)notice('feeProgress','Kuna ombi la awali lisilo na uhakika. Hakiki DARSMS na historia kabla ya kutuma.');const node=$('feeHistoryRows');node.replaceChildren();for(const r of h.rows){const p=document.createElement('p');p.textContent=`${new Date(r.created_at).toLocaleString('sw-TZ')} | ${r.kind} | ${r.state} `;if(r.provider_id){const b=document.createElement('button');b.type='button';b.className='sec';b.textContent='Ripoti';b.onclick=async()=>{b.disabled=true;try{const v=await api.smsConsole({action:'fee_status',hash:r.recipient_hash});b.textContent=v.status;}catch(e){b.textContent='Hitilafu; jaribu tena';}finally{b.disabled=false;}};p.append(b);}node.append(p);}render();}
 $('feeHistory').onclick=async()=>{try{await history();}catch(e){notice('feeProgress',String(e.code||e.message));}};
-$('feePlan').onclick=async()=>{if(busy)return;if(!$('feeAuthorized').checked){notice('feeNotice','Thibitisha ruhusa kwanza.');return;}busy=true;buttons();groups=[];try{const file=$('feeCsv').files[0];if(!file||file.size>2000000)throw Error('Chagua CSV halali yenye ukubwa usiozidi 2 MB.');const data=csv((await file.text()).replace(/^\uFEFF/,'')),head=data.shift().map(v=>v.trim().toLowerCase());for(const k of ['reg','index','phone'])if(!head.includes(k))throw Error('CSV lazima iwe na reg,index,phone.');const rows=data.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]||''])));if(rows.length>3000)throw Error('CSV ina zaidi ya rekodi 3000.');const seen=new Set();const verified=[];for(let i=0;i<rows.length;i+=100){notice('feeNotice',`Inahakiki CSV ${Math.min(i+100,rows.length)}/${rows.length}...`);const v=await api.smsConsole({action:'fee_check',rows:rows.slice(i,i+100)});for(const r of v.rows)if(!seen.has(r.phone)){seen.add(r.phone);verified.push(r);}}const students=verified.slice(0,990);groups=[];for(let i=0;i<students.length;i+=100)groups.push(students.slice(i,i+100));for(const r of groups.flat())r.hash=await hash(r.phone);const sel=$('feeBatch');sel.replaceChildren();groups.forEach((g,i)=>sel.add(new Option(`Batch ${String(i+1).padStart(2,'0')} — Wanafunzi (${g.length})`,String(i))));sel.value='0';await history();selectBatch();notice('feeNotice',`Wanafunzi halali ${verified.length}; waliopangwa ${students.length} (max 990). Chagua wapokeaji unaotaka. Hakuna SMS iliyotumwa.`);}catch(e){groups=[];notice('feeNotice',String(e.code||e.message));}finally{busy=false;render();}};
+// Read-only requests may be retried; paid sends must never be retried here.
+async function readWithRetry(body, progress) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try { return await api.smsConsole(body); }
+    catch (error) {
+      const detail = String(error.code || error.message || error);
+      const transient = /failed to send a request|fetch|network|timeout|relay|connection|mtandao/i.test(detail);
+      if (!transient || attempt === 3) throw error;
+      if (progress) progress(attempt);
+      await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+    }
+  }
+}
+$('feePlan').onclick = async () => {
+  if (busy) return;
+  if (!$('feeAuthorized').checked) { notice('feeNotice','Thibitisha ruhusa kwanza.'); return; }
+  busy = true; locked = true; groups = []; selected = new Set();
+  $('feeReview').checked = false;
+  const sel = $('feeBatch'); sel.replaceChildren();
+  const controls = ['feePlan','feeCsv','feeBatch','feeAuthorized','feeReview','feeTemplate','feeHistory','feeReconcile'];
+  controls.forEach(id => $(id).disabled = true);
+  render();
+  let checked = 0, total = 0;
+  try {
+    const file = $('feeCsv').files[0];
+    if (!file || file.size > 2000000) throw Error('Chagua CSV halali yenye ukubwa usiozidi 2 MB.');
+    const data = csv((await file.text()).replace(/^\uFEFF/,''));
+    const head = (data.shift() || []).map(v => v.trim().toLowerCase());
+    for (const k of ['reg','index','phone']) if (!head.includes(k)) throw Error('CSV lazima iwe na reg,index,phone.');
+    const rows = data.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(['reg','index','phone'].map(k => [k,(r[head.indexOf(k)] || '').trim()])));
+    total = rows.length;
+    if (!total || total > 3000) throw Error('CSV lazima iwe na rekodi 1 hadi 3000.');
+    const verified = [], seen = new Set();
+    // Smaller verification queries, independent of the 100-recipient review batches.
+    const chunkSize = 25;
+    while (checked < total) {
+      const end = Math.min(checked + chunkSize,total);
+      const range = `${checked + 1}-${end}/${total}`;
+      notice('feeNotice',`Inahakiki CSV ${range}...`);
+      const result = await readWithRetry({action:'fee_check',rows:rows.slice(checked,end)}, attempt => notice('feeNotice',`Muunganisho umekatika. Uhakiki ${range}; jaribio ${attempt + 1}/3...`));
+      if (!Array.isArray(result?.rows)) throw Error('INVALID_VERIFICATION_RESPONSE');
+      for (const r of result.rows) if (!seen.has(r.phone)) { seen.add(r.phone); verified.push(r); }
+      checked = end;
+    }
+    const students = verified.slice(0,990);
+    for (const r of students) r.hash = await hash(r.phone);
+    for (let i = 0; i < students.length; i += 100) groups.push(students.slice(i,i+100));
+    groups.forEach((g,i) => sel.add(new Option(`Batch ${String(i+1).padStart(2,'0')} — Wanafunzi (${g.length})`,String(i))));
+    sel.value = '0';
+    notice('feeNotice',`CSV: ${total}; halali: ${verified.length}; waliopangwa: ${students.length} (max 990). Hakuna SMS iliyotumwa.`);
+    try { await history(); }
+    catch (e) { locked = true; notice('feeProgress',`CSV imehakikiwa, lakini historia haipatikani: ${String(e.code||e.message)}. Sasisha historia kabla ya kutuma.`); }
+    selectBatch();
+  } catch (e) {
+    groups = []; locked = true; sel.replaceChildren();
+    notice('feeNotice',`Uhakiki umesimama (${checked}/${total}). ${String(e.code||e.message)}. Hakuna SMS iliyotumwa; pakia tena baada ya muunganisho kurejea.`);
+  } finally {
+    busy = false; controls.forEach(id => $(id).disabled = false); render();
+  }
+};
 $('feeReconcile').onclick=async()=>{if(busy)return;if(!confirm('Nimehakiki report ya DARSMS na ujumbe wa awali. Unganisha historia bila kutuma tena?'))return;busy=true;buttons();$('feeReconcile').disabled=true;try{const v=await api.smsConsole({action:'fee_reconcile',id:$('feeOldBatch').value.trim(),provider_id:$('feeProviderId').value.trim(),message:$('feeOldMessage').value,confirm:true});notice('feeRecoveryNote',`Report: ${v.status}. Namba imezuiwa kutumwa tena kwenye kampeni.`);await history();notice('feeProgress',locked?'Bado kuna maombi mengine yasiyothibitishwa.':'Historia imehakikiwa. Chagua wapokeaji wapya.');}catch(e){notice('feeRecoveryNote',String(e.code||e.message));}finally{busy=false;$('feeReconcile').disabled=false;render();}};
 $('feeStop').onclick=()=>{stop=true;notice('feeProgress','Itasimama baada ya ombi la sasa.');};
 $('feeSend').onclick=async()=>{if(busy||locked||!$('feeReview').checked||!$('feeAuthorized').checked||!valid())return;const rows=chosen(),template=$('feeTemplate').value.trim();if(!confirm(`Tuma SMS halisi kwa ${rows.length} katika kundi hili? Ujumbe mmoja kwa kila mtu.`))return;busy=true;stop=false;for(const id of ['feeBatch','feeTemplate','feePlan','feeCsv','feeAuthorized','feeReview','feeHistory'])$(id).disabled=true;render();let n=0;try{for(const r of rows){if(stop)break;const v=await api.smsConsole({action:'fee_send',row:r,template,authorized:true,confirm:true});statuses.set(r.hash,v.state);if(v.state!=='accepted')throw Error(`Hali ${v.state} (${v.error_code||'UNKNOWN'}); hakiki DARSMS kabla ya kuendelea.`);n++;notice('feeProgress',`${n}/${rows.length} imepokelewa na DARSMS (si delivery).`);await new Promise(ok=>setTimeout(ok,1100));}}catch(e){locked=true;notice('feeProgress',`Imesimama: ${String(e.code||e.message)}. Hakiki historia na DARSMS kabla ya kufungua tena.`);}finally{busy=false;for(const id of ['feeBatch','feeTemplate','feePlan','feeCsv','feeAuthorized','feeReview','feeHistory'])$(id).disabled=false;$('feeReview').checked=false;try{await history();}catch(e){locked=true;}render();}};
