@@ -35,12 +35,12 @@ export async function darsms(path: string, payload?: object): Promise<any> {
     });
   } catch { throw new GatewayError('DARSMS_NETWORK_ERROR', !!payload); }
   let body: any;
-  try { body = await res.json(); } catch { throw new GatewayError('DARSMS_BAD_RESPONSE', !!payload); }
+  try { body = await res.json(); } catch { console.warn('DARSMS response not JSON', { path: payload ? 'sms/send' : 'read', status: res.status }); throw new GatewayError('DARSMS_BAD_RESPONSE', !!payload); }
   if (!res.ok || body?.success !== true) {
     const code = res.status === 401 || res.status === 403 ? 'DARSMS_AUTH_ERROR' : res.status === 429 ? 'DARSMS_RATE_LIMIT' : 'DARSMS_REQUEST_FAILED';
     throw new GatewayError(code, !!payload && (res.status >= 500 || res.ok));
   }
-  return body.data;
+  return body.data ?? (path === 'sms/send' ? body : undefined);
 }
 export function maxRecipients() {
   const n = Number(Deno.env.get('DARSMS_MAX_BATCH_RECIPIENTS') ?? '1');
@@ -50,11 +50,16 @@ export async function overview() {
   const [balance, senders] = await Promise.all([darsms('balance'), darsms('sender-ids')]);
   const credits = balance?.sms_balance;
   if (typeof credits !== 'number' || !Number.isSafeInteger(credits) || credits < 0 || !Array.isArray(senders)) throw new GatewayError('DARSMS_BAD_RESPONSE');
-  return { balance: credits, sender: SENDER, approved: senders.some(s => s?.sender_id === SENDER && s?.status === 'APPROVED'), live: Deno.env.get('DARSMS_LIVE_ENABLED') === 'true', max_recipients: maxRecipients() };
+  return { balance: credits, sender: SENDER, approved: senders.some(s => (s?.sender_id ?? s?.senderId) === SENDER && s?.status === 'APPROVED'), live: Deno.env.get('DARSMS_LIVE_ENABLED') === 'true', max_recipients: maxRecipients() };
 }
-export function messageIds(data: any, max: number): string[] {
-  if (!Array.isArray(data?.messageIds)) throw new GatewayError('DARSMS_BAD_RESPONSE', true);
-  const ids = data.messageIds;
-  if (ids.length > max || ids.some((id: unknown) => typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) || new Set(ids).size !== ids.length) throw new GatewayError('DARSMS_BAD_RESPONSE', true);
+// Accept the documented camelCase and the snake_case variant. Never invent IDs.
+export function messageIds(data: any, expected: number): string[] {
+  const raw = data?.messageIds ?? data?.message_ids ?? (expected === 1 && (data?.messageId ?? data?.message_id) ? [data.messageId ?? data.message_id] : undefined);
+  const ids = Array.isArray(raw) ? raw : [];
+  if (!Number.isSafeInteger(expected) || expected < 1 || ids.length !== expected || ids.some((id: unknown) => typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) || new Set(ids).size !== ids.length) {
+    // No provider body, phone, key or message content in logs.
+    console.warn('DARSMS send response shape mismatch', { camel: Array.isArray(data?.messageIds), snake: Array.isArray(data?.message_ids), count: ids.length, expected, queued: typeof data?.queued === 'number' ? data.queued : null });
+    throw new GatewayError('DARSMS_BAD_RESPONSE', true);
+  }
   return ids;
 }

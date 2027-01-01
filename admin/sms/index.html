@@ -69,22 +69,28 @@
       <div class="sms-actions" style="margin-bottom:16px"><button class="sec" id="refreshBalance" type="button">Sasisha salio</button><span id="gatewayMessage" role="status" aria-live="polite"></span></div>
       <section class="card" id="feeCampaign" aria-labelledby="feeHeading">
         <h3 id="feeHeading">Kampeni ya ada na bima — 05/01/2027</h3>
-        <p class="sms-note">Viongozi kwanza; wanafunzi wa 2023–2025 baada yao. Jumla isizidi 990 pamoja na viongozi. Baki na credits 10 kwa majaribio. Kila kundi linahitaji uhakiki na uthibitisho wako.</p>
-        <label><input type="checkbox" id="feeAuthorized" style="width:auto"> Nimethibitisha tarehe, ujumbe wa Rais, na ruhusa ya kutumia mawasiliano ya viongozi kwa taarifa rasmi.</label>
+        <p class="sms-note">Wanafunzi wa 2023–2025 pekee. Kampeni isizidi wapokeaji 990; batches za hadi 100. Baki na credits 10. Chagua wapokeaji mwenyewe na hakiki kila ujumbe.</p>
+        <label><input type="checkbox" id="feeAuthorized" style="width:auto"> Nimethibitisha tarehe, ujumbe wa Rais, na ridhaa ya wanafunzi kupokea taarifa rasmi.</label>
         <label for="feeCsv">CSV ya wanafunzi (reg,index,phone)</label><input type="file" id="feeCsv" accept=".csv,text/csv">
-        <button type="button" class="sec" id="feePlan">Pakia viongozi na hakiki CSV</button>
+        <button type="button" class="sec" id="feePlan">Pakia na hakiki CSV ya wanafunzi</button>
         <p id="feeNotice" role="status" aria-live="polite"></p>
-        <details><summary>Viongozi wenye tatizo la namba</summary><div id="feeMissing"></div></details>
+        
         <label for="feeTemplate">Ujumbe binafsi: {NAME} = jina la kwanza</label>
         <textarea id="feeTemplate" rows="4" maxlength="160">Ndugu {NAME}, Rais wa RUCUSO anakukumbusha kulipa ada na bima kabla ya 05/01/2027 na kuhakikisha umesajiliwa SIMS ili kuepuka penalty.</textarea>
         <label for="feeBatch">Kundi la kuhakiki</label><select id="feeBatch"><option value="">Pakia orodha kwanza</option></select>
-        <label><input type="checkbox" id="feeShowPhone" style="width:auto"> Onyesha namba kamili kwa uhakiki wa ndani</label><p id="feeTotals"></p><div class="sms-table-wrap sms-recipients"><table><thead><tr><th>Chagua</th><th>Jina / cheo</th><th>Reg. No.</th><th>Simu</th><th>Ujumbe / credits</th><th>Hali</th></tr></thead><tbody id="feeRows"></tbody></table></div>
+        <button type="button" class="sec" id="feeSelectAll">Chagua kundi lote</button> <button type="button" class="sec" id="feeClear">Ondoa chaguo zote</button><label><input type="checkbox" id="feeShowPhone" style="width:auto"> Onyesha namba kamili kwa uhakiki wa ndani</label><p id="feeTotals"></p><div class="sms-table-wrap sms-recipients"><table><thead><tr><th>Chagua</th><th>Jina</th><th>Reg. No.</th><th>Simu</th><th>Ujumbe / credits</th><th>Hali</th></tr></thead><tbody id="feeRows"></tbody></table></div>
         <label><input type="checkbox" id="feeReview" style="width:auto"> Nimehakiki wapokeaji waliochaguliwa na ujumbe wa kila mmoja.</label>
         <div class="sms-actions"><button type="button" class="pri" id="feeSend" disabled>Tuma kundi lililohakikiwa</button><button type="button" class="sec" id="feeStop" disabled>Simamisha</button><button type="button" class="sec" id="feeHistory">Sasisha historia ya kampeni</button></div>
         <p id="feeProgress" role="status" aria-live="polite"></p>
+        <details id="feeRecovery"><summary>Hakiki SMS ya awali iliyofika bila kutumwa tena</summary>
+        <p class="sms-note">Kwa kundi la zamani la mtu mmoja lenye hali isiyojulikana: hakiki report ya DARSMS, kisha weka Batch ID ya website, Message ID ya DARSMS (si Batch ID ya DARSMS), na ujumbe halisi wa awali. Mfumo utaangalia delivery na kuzuia namba hiyo kupokea tena katika kampeni hii.</p>
+        <label for="feeOldBatch">Batch ID ya website</label><input id="feeOldBatch" autocomplete="off">
+        <label for="feeProviderId">DARSMS Message ID</label><input id="feeProviderId" autocomplete="off">
+        <label for="feeOldMessage">Ujumbe halisi uliotumwa awali</label><textarea id="feeOldMessage" rows="3" maxlength="480"></textarea>
+        <button type="button" class="sec" id="feeReconcile">Hakiki delivery ya awali (haitumi SMS)</button><p id="feeRecoveryNote" role="status"></p></details>
         <details><summary>Historia ya kampeni (maombi na ripoti)</summary><div id="feeHistoryRows"></div></details>
       </section>
-      <section class="card" aria-labelledby="recHeading">
+      <section class="card" aria-labelledby="recHeading" hidden style="display:none">
         <h3 id="recHeading" style="margin-top:0">1. Chagua wapokeaji</h3>
         <label for="source">Aina ya wapokeaji</label>
         <select id="source"><option value="tuition" selected>Kusaini ada — walioomba SMS na kuthibitishwa kwenye rejista</option><option value="register">Wanufaika wa HESLB — taarifa rasmi nyingine zilizoidhinishwa</option></select>
@@ -104,7 +110,7 @@
         <div class="sms-recipients" id="recipientList" hidden></div>
       </section>
 
-      <section class="card" aria-labelledby="composeHeading">
+      <section class="card" aria-labelledby="composeHeading" hidden style="display:none">
         <h3 id="composeHeading" style="margin-top:0">2. Andika ujumbe</h3>
         <div class="sms-compose">
           <label for="messageInput">Ujumbe (sehemu zisizozidi tatu)</label>
@@ -120,7 +126,7 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="sendHeading">
+      <section class="card" aria-labelledby="sendHeading" hidden style="display:none">
         <h3 id="sendHeading" style="margin-top:0">3. Tuma</h3>
         <div class="sms-actions">
           <button class="sec" id="templateButton" type="button">Tumia mfano wa ukumbusho</button>
@@ -132,7 +138,7 @@
         <p id="sendMessage" role="status" aria-live="polite"></p>
       </section>
       <section class="card" aria-labelledby="historyHeading">
-        <h3 id="historyHeading">4. Historia na ripoti za SMS</h3>
+        <h3 id="historyHeading">Historia na ripoti za SMS za awali</h3>
         <p class="muted">Makundi 50 ya mwisho kutoka kwenye website hii. Imepokelewa na DARSMS si sawa na imefika kwenye simu.</p>
         <button class="sec" id="refreshHistory" type="button">Sasisha historia</button>
         <p id="historyMessage" role="status" aria-live="polite"></p>
@@ -146,7 +152,7 @@
 <script src="/supabase/supabase-client.js"></script>
 <script src="/js/auth-guard.js"></script>
 <script src="/js/heslb-import.js"></script>
-<script src="/js/admin-sms-darsms.js?v=2"></script>
-<script src="/js/admin-sms-fee.js?v=1"></script>
+<script src="/js/admin-sms-darsms.js?v=3"></script>
+<script src="/js/admin-sms-fee.js?v=3"></script>
 </body>
 </html>

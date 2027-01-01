@@ -1,12 +1,52 @@
-# RUCUSO fee campaign — 05 January 2027
+# RUCUSO student-only SMS hotfix
 
-Patch for the previously deployed DARSMS web update. Does not include contact records or credentials. Run the SQL migration manually in the same RUCUSO Supabase project, then deploy the existing function and publish these source files. Do not commit the separate recipient workbook or CSV.
+This incremental update assumes migrations 042 and 043 are already applied and
+DARSMS credentials are configured on the existing Supabase project. No new SQL
+migration is required. Existing history is retained. No student data or keys are
+included in this source archive.
 
-1. Verify the date and authorization of the President's notice and legitimate role-contact usage. Review missing/conflicting leadership contacts in the Super Admin portal. The function reads active official internal leadership records only after an explicit authorization confirmation; it does not scrape public contacts. Names and phone numbers are not persisted in browser storage or campaign ledger. CSV matches registration, index and phone against active HESLB and tuition consent records. Batch 01 is leaders only; student rows follow in groups up to 100, up to 990 combined. A student who is also a leader is excluded from student batches by phone. The source CSV is a candidate pool, not an approval list. Check the actual website plan before sending.
-2. SQL Editor: run `supabase/migrations/043_fee_campaign.sql`. No existing history rows are deleted. Creates a separate one-off campaign ledger and raises legacy batch size constraints.
-3. `npx supabase secrets set DARSMS_FEE_CAMPAIGN_ENABLED=false --project-ref ratxhdnjigwuehcrzosm`
-4. `npx supabase functions deploy send-bulk-sms --project-ref ratxhdnjigwuehcrzosm`
-5. Commit only the files in this patch; push main. Reload /admin/sms/.
-6. Import the candidate CSV, tick authorization, inspect the full plan and previews. Use the existing single-recipient flow for a test on an authorized recipient, with `DARSMS_MAX_BATCH_RECIPIENTS=1` and `DARSMS_LIVE_ENABLED=true`. To test personalization itself, use the new campaign with one selected approved recipient; that recipient counts toward the 990 and will not be sent again. After approval, set `DARSMS_FEE_CAMPAIGN_ENABLED=true` and `DARSMS_LIVE_ENABLED=true`; optionally set `DARSMS_MAX_BATCH_RECIPIENTS=100` for the older non-personalized feature. The new campaign uses individual DARSMS API calls, sequentially, not a 100-message provider request. Keep the tab open. Each batch is separately reviewed. A one-part message is mandatory; if a name introduces Unicode or a long message, shorten the template and review again. The campaign stops before balance falls below 10 (based on provider balance and ledger); other DARSMS clients and the legacy sender are not subject to this reservation, so do not send simultaneously. All 990 slots, including rejected/uncertain attempts, count conservatively. No automatic retries. Unknown/submitting rows block further claims: inspect provider reports and reconcile with authorized database administrator before resuming; never delete the ledger to retry. Provider accepted does not mean delivered. Use campaign history and individual report buttons.
+## Deploy (from the existing repository)
 
-Limitations: first name only, no automatic delivery polling, no automatic scheduling, no browser or live provider test performed. The authorization of the fee deadline is not independently verified. The active leadership directory may differ from the public list and some entries may lack valid phones.
+1. Turn off live sending while updating (both flags).
+2. Extract the ZIP into the existing repository. Deploy `send-bulk-sms` to the
+   same Supabase project, commit only the files in this patch, and push the
+   existing publishing branch. Refresh the browser.
+3. Import the original candidate CSV with `reg,index,phone` (990 students,
+   2023-2025). Review the records that pass the existing HESLB and consent checks.
+   Each batch has at most 100, starts with no recipients checked, and sends only
+   the selected students. `{NAME}` is resolved server-side from the verified
+   consent record. Each personalized message must fit one SMS segment.
+4. For a prior ambiguous single-recipient legacy batch, find the actual message
+   ID in DARSMS reports (ask provider support if not exposed). Open "Hakiki SMS ya
+   awali iliyofika bila kutumwa tena". Enter the website batch UUID, the provider
+   message ID, and the exact original SMS text. Confirm only after reviewing the
+   provider report. The endpoint checks delivery status, recipient, timestamp,
+   and original payload hash. It records the confirmed delivery and excludes
+   that phone from the fee campaign. This performs only a read against DARSMS,
+   never another SMS send. Keep unresolved submissions locked. Do not delete
+   ledger entries or manually mark arbitrary messages delivered.
+5. Once reconciliation and preview succeed, enable both live flags with batch
+   limit 100. Select one authorized new recipient first, verify history and
+   balance, then proceed with other manually reviewed groups. Credits are
+   checked before each personalized submission. The existing SQL claim enforces
+   at most 990 recorded recipients and a 10-credit minimum reserve. Previous
+   sends or tests reduce the actual available campaign capacity.
+
+## Changes
+
+- Remove leadership lookup and leadership sending from the fee campaign.
+- Hide the old general composer, disable its paid `send` route, retain its
+  history and delivery refresh. Other website leadership pages remain intact.
+- Accept DARSMS `messageIds` and `message_ids`, plus explicit singular ID for
+  one recipient. Missing or invalid IDs remain ambiguous; no blind retries.
+- Log safe response shape diagnostics only, without phone, key, or message.
+- Recover a confirmed delivered legacy single-recipient batch without resend.
+
+## Verification
+
+Node mock gateway tests cover documented and alternative response shapes,
+invalid IDs, ambiguous responses, GSM-7/Unicode and balance/sender checks.
+JavaScript syntax checks passed. Live DARSMS send and browser/Supabase database
+integration tests require the user's deployment. The real POST response that
+caused the error has not been captured, so the parser fix is not a guarantee
+that every provider response will be recognized.

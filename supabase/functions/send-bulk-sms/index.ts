@@ -1,8 +1,8 @@
 // RUCUSO DARSMS console. All paid operations require a live super-admin session.
 import { serve } from "https://deno.land/std@0.203.0/http/server.ts";
 import { getSupabase, json, normalizePhone, preflight, readJson } from "../_shared/otp.ts";
-import { isResponse, logAudit, requireSuperAdmin } from "../_shared/admin.ts";
-import { darsms, GatewayError, messageIds, overview, SENDER, smsMetrics } from "../_shared/darsms.ts";
+import { isResponse, requireSuperAdmin } from "../_shared/admin.ts";
+import { darsms, GatewayError, overview } from "../_shared/darsms.ts";
 import { feeCampaign } from "../_shared/fee-campaign.ts";
 const MAX_RECIPIENTS_PER_CALL = 100;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -16,9 +16,6 @@ const safeHistory = (r: any) => {
     pending:values.filter(v=>!TERMINAL.has(String(v))).length, refreshed_at:r.refreshed_at };
 };
 function fail(req: Request, code: string, status = 400) { return json(req, { error: code }, status); }
-async function digest(value: string) {
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))), b=>b.toString(16).padStart(2,'0')).join('');
-}
 // Phone numbers in the HESLB register are stored in +255 form; tuition consent
 // records use local 0 form. Require a matching index AND phone for reminders.
 async function eligible(db: any, phones: string[], source: string) {
@@ -72,47 +69,15 @@ serve(async (req: Request) => {
       if(updateError) return fail(req,'DATABASE_ERROR',500);
       return json(req,{...safeHistory({...row,statuses,refreshed_at:now}),refresh_errors:errors});
     }
-    if (body.action !== 'check' && body.action !== 'send') return fail(req,'INVALID_REQUEST');
+    // Legacy history/refresh remain available. All new sends use the student CSV route.
+    if (body.action === 'send') return fail(req,'USE_STUDENT_CSV_CAMPAIGN',403);
+    if (body.action !== 'check') return fail(req,'INVALID_REQUEST');
     const source=body.source;
     if(source!=='tuition'&&source!=='register') return fail(req,'INVALID_SOURCE');
     const raw=Array.isArray(body.phones)?body.phones:[];
     if(!raw.length||raw.length>MAX_RECIPIENTS_PER_CALL) return fail(req,'INVALID_RECIPIENTS');
-    const phones=[...new Set(raw.map(normalizePhone).filter((p):p is string=>!!p&&/^\+255[678]\d{8}$/.test(p)))].sort();
+    const phones=[...new Set<string>(raw.map(normalizePhone).filter((p: string|null):p is string=>!!p&&/^\+255[678]\d{8}$/.test(p)))].sort();
     if(!phones.length) return fail(req,'INVALID_RECIPIENTS');
-    const targets=await eligible(db,phones,source);
-    if(body.action==='check') return json(req,{phones:targets});
-    if(typeof body.id!=='string'||!UUID.test(body.id)||body.confirm!==true) return fail(req,'CONFIRM_REQUIRED');
-    const message=typeof body.message==='string'?body.message.trim():'';
-    const metrics=smsMetrics(message);
-    if(!message||message.length>480||metrics.parts>3||/[\u0000-\u0009\u000b\u000c\u000e-\u001f\u007f]/.test(message)) return fail(req,'INVALID_MESSAGE');
-    if(targets.length!==phones.length||!targets.length) return fail(req,'RECIPIENTS_CHANGED',409);
-    const hash=await digest(JSON.stringify([source,message,phones]));
-    const {data: previous,error: priorError}=await db.from('rucuso_sms_batches').select('*').eq('id',body.id).maybeSingle();
-    if(priorError) return fail(req,'DATABASE_ERROR',500);
-    if(previous) return previous.actor_id===auth.id&&previous.payload_hash===hash?json(req,safeHistory(previous)):fail(req,'REQUEST_CHANGED',409);
-    const {data: ambiguous,error: ambiguousError}=await db.from('rucuso_sms_batches').select('id').eq('actor_id',auth.id).eq('payload_hash',hash).in('state',['submitting','unknown']).limit(1);
-    if(ambiguousError) return fail(req,'DATABASE_ERROR',500);
-    if(ambiguous?.length) return fail(req,'SUBMISSION_UNKNOWN',409);
-    const live=await overview();
-    if(!live.live) return fail(req,'LIVE_DISABLED',403);
-    if(targets.length>live.max_recipients) return fail(req,'LIVE_BATCH_LIMIT',403);
-    if(!live.approved) return fail(req,'SENDER_NOT_APPROVED',409);
-    const credits=targets.length*metrics.parts;
-    if(live.balance<credits) return fail(req,'INSUFFICIENT_CREDITS',409);
-    const record={id:body.id,actor_id:auth.id,payload_hash:hash,source,recipient_count:targets.length,credits,state:'submitting',statuses:{}};
-    const {error: insertError}=await db.from('rucuso_sms_batches').insert(record);
-    if(insertError) return fail(req,insertError.code==='23505'?'REQUEST_ALREADY_SUBMITTED':'DATABASE_ERROR',409);
-    let patch:any;
-    try {
-      const result=await darsms('sms/send',{senderId:SENDER,to:targets.map(p=>p.slice(1)),message});
-      const ids=messageIds(result,targets.length);
-      patch={state:'accepted',provider_batch_id:typeof result?.batchId==='string'?result.batchId.slice(0,128):null,statuses:Object.fromEntries(ids.map(id=>[id,'QUEUED']))};
-    } catch(e) {
-      patch={state:e instanceof GatewayError&&!e.ambiguous?'rejected':'unknown',error_code:e instanceof GatewayError?e.code:'DARSMS_UNKNOWN'};
-    }
-    const {data:saved,error: saveError}=await db.from('rucuso_sms_batches').update(patch).eq('id',body.id).select('*').single();
-    if(saveError||!saved) return fail(req,'SUBMISSION_UNKNOWN',503);
-    await logAudit(db,auth.id,auth.full_name,'RUCUSO SMS batch',`batch=${body.id}; recipients=${targets.length}; credits=${credits}; state=${patch.state}`);
-    return json(req,safeHistory(saved));
+    return json(req,{phones:await eligible(db,phones,source)});
   } catch(e) { return fail(req,e instanceof GatewayError?e.code:'INTERNAL_ERROR',502); }
 });
