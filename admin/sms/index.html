@@ -69,14 +69,14 @@
       <div class="sms-actions" style="margin-bottom:16px"><button class="sec" id="refreshBalance" type="button">Sasisha salio</button><span id="gatewayMessage" role="status" aria-live="polite"></span></div>
       <section class="card" id="feeCampaign" aria-labelledby="feeHeading">
         <h3 id="feeHeading">Kampeni ya ada na bima — 05/01/2027</h3>
-        <p class="sms-note">Wanafunzi wa 2023–2025 pekee. Kampeni isizidi wapokeaji 990. Chagua Wote ili kutuma waliobaki kwa bonyezo moja. Mfumo hutuma ujumbe binafsi kwa mfululizo, huweka unknown pembeni na huhifadhi credits 10. Hakiki kila ujumbe.</p>
+        <p class="sms-note">Wanafunzi wa 2023–2026 pekee. Orodha moja isizidi wapokeaji 990; orodha mpya ina wanafunzi 972. Historia ya awali inabaki. Chagua Wote ili kutuma waliobaki kwa bonyezo moja. Mfumo hutuma ujumbe binafsi kwa mfululizo, huweka unknown pembeni na huhifadhi credits 10. Hakiki kila ujumbe.</p>
         <label><input type="checkbox" id="feeAuthorized" style="width:auto"> Nimethibitisha tarehe, ujumbe wa Rais, na ridhaa ya wanafunzi kupokea taarifa rasmi.</label>
         <label for="feeCsv">CSV ya wanafunzi (reg,index,phone)</label><input type="file" id="feeCsv" accept=".csv,text/csv">
         <button type="button" class="sec" id="feePlan">Pakia na hakiki CSV ya wanafunzi</button>
         <p id="feeNotice" role="status" aria-live="polite"></p>
         
         <label for="feeTemplate">Ujumbe binafsi: {NAME} = jina la kwanza</label>
-        <textarea id="feeTemplate" rows="4" maxlength="160">Ndg {NAME}, Rais wa RUCUSO anakukumbusha kusaini ada ya HESLB, kulipia ADA/DIRECT COST na BIMA kabla ya 05/01/2027 kuepuka penalty.</textarea>
+        <textarea id="feeTemplate" rows="4" maxlength="160">Ndg {NAME}, Rais wa RUCUSO anakukumbusha kulipa ADA/DIRECT COST na BIMA kabla ya 05/01/2027 kuepuka PENALTY. Ada iliyorudi HESLB: mtajulishwa.</textarea>
         <label for="feeBatch">Orodha ya kuhakiki</label><select id="feeBatch"><option value="">Pakia orodha kwanza</option></select>
         <button type="button" class="sec" id="feeSelectAll">Chagua wote waliobaki kwenye orodha</button> <button type="button" class="sec" id="feeClear">Ondoa chaguo zote</button><label><input type="checkbox" id="feeShowPhone" style="width:auto"> Onyesha namba kamili kwa uhakiki wa ndani</label><p id="feeTotals"></p><div class="sms-table-wrap sms-recipients"><table><thead><tr><th>Chagua</th><th>Jina</th><th>Reg. No.</th><th>Simu</th><th>Ujumbe / credits</th><th>Hali</th></tr></thead><tbody id="feeRows"></tbody></table></div>
         <label><input type="checkbox" id="feeReview" style="width:auto"> Nimehakiki wapokeaji waliochaguliwa na ujumbe wa kila mmoja.</label>
@@ -154,6 +154,6 @@
 <script src="/js/auth-guard.js"></script>
 <script src="/js/heslb-import.js"></script>
 <script src="/js/admin-sms-darsms.js?v=3"></script>
-<script src="/js/admin-sms-fee.js?v=6"></script>
+<script src="/js/admin-sms-fee.js?v=7"></script>
 </body>
 </html>

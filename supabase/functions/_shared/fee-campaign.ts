@@ -1,7 +1,7 @@
 import { darsms, GatewayError, messageIds, overview, SENDER, smsMetrics } from './darsms.ts';
 import { normalizePhone, json } from './otp.ts';
-export const TEMPLATE='Ndg {NAME}, Rais wa RUCUSO anakukumbusha kusaini ada ya HESLB, kulipia ADA/DIRECT COST na BIMA kabla ya 05/01/2027 kuepuka penalty.';
-const REG=/^RU\/[A-Z0-9-]+\/(2023|2024|2025)\/[0-9]{1,8}$/;
+export const TEMPLATE='Ndg {NAME}, Rais wa RUCUSO anakukumbusha kulipa ADA/DIRECT COST na BIMA kabla ya 05/01/2027 kuepuka PENALTY. Ada iliyorudi HESLB: mtajulishwa.';
+const REG=/^RU\/[A-Z0-9-]+\/(2023|2024|2025|2026)\/[0-9]{1,8}$/;
 const phone=(p:unknown)=>{const n=normalizePhone(p);return n&&/^\+255[678]\d{8}$/.test(n)?n:null;};
 const first=(n:string)=>n.trim().split(/\s+/)[0];
 const clean=(v:unknown)=>String(v??'').trim().toUpperCase();
@@ -26,8 +26,24 @@ export async function feeCampaign(req:Request,db:any,auth:{id:string},body:any){
     return json(req,{rows:await students(db,body.rows)});
   }
   if(body.action==='fee_history'){
-    const {data,error}=await db.from('rucuso_fee_campaign').select('recipient_hash,kind,state,provider_id,created_at').eq('actor_id',auth.id).order('created_at',{ascending:false}).limit(990);
-    if(error)return err(req,'DATABASE_ERROR',500);const legacy=await db.from('rucuso_sms_batches').select('id,recipient_count,state,created_at').eq('actor_id',auth.id).in('state',['unknown','submitting']);if(legacy.error)return err(req,'DATABASE_ERROR',500);return json(req,{rows:data,unresolved:legacy.data,live_enabled:Deno.env.get('DARSMS_LIVE_ENABLED')==='true',fee_enabled:Deno.env.get('DARSMS_FEE_CAMPAIGN_ENABLED')==='true'});
+    // Page through the entire existing ledger. PostgREST may cap each response.
+    // Stable primary-key cursor; the recipient hash is unchanged from round one.
+    const rows:any[]=[];
+    let cursor:string|null=null;
+    while(true){
+      let query=db.from('rucuso_fee_campaign').select('recipient_hash,kind,state,provider_id,created_at').eq('actor_id',auth.id).order('recipient_hash',{ascending:true}).limit(500);
+      if(cursor!==null)query=query.gt('recipient_hash',cursor);
+      const {data,error}=await query;
+      if(error||!Array.isArray(data))return err(req,'DATABASE_ERROR',500);
+      if(!data.length)break;
+      const next=data[data.length-1]?.recipient_hash;
+      if(typeof next!=='string'||(cursor!==null&&next<=cursor))return err(req,'DATABASE_ERROR',500);
+      rows.push(...data);cursor=next;
+    }
+    rows.sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+    const legacy=await db.from('rucuso_sms_batches').select('id,recipient_count,state,created_at').eq('actor_id',auth.id).in('state',['unknown','submitting']);
+    if(legacy.error)return err(req,'DATABASE_ERROR',500);
+    return json(req,{rows,unresolved:legacy.data,live_enabled:Deno.env.get('DARSMS_LIVE_ENABLED')==='true',fee_enabled:Deno.env.get('DARSMS_FEE_CAMPAIGN_ENABLED')==='true'});
   }
   // Reconcile an old single-recipient submission without posting a new SMS.
   // Admin must match the exact original message, provider ID and delivery report.
