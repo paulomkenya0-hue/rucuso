@@ -1,0 +1,484 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:2:1-36:12
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:2:1-36:12
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:2:1-36:12
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:2:1-36:12
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:17:1-29:12
+MERGED from [androidx.appcompat:appcompat:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e66dfe8761f51bd826ba3094ec1fa6e3\transformed\appcompat-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.hilt:hilt-navigation-compose:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8a350b24d552e217c632dfdadcbf694a\transformed\hilt-navigation-compose-1.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.hilt:hilt-navigation:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf7c52a66b0ed7b8377e991c9de86d8f\transformed\hilt-navigation-1.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.dagger:hilt-android:2.52] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\efe1eb5ec7a04a651f85219455b74c4f\transformed\hilt-android-2.52\AndroidManifest.xml:16:1-19:12
+MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b562d3b58762ac6f2f3f8025f01d8e7b\transformed\navigation-common-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\807e42290c7a9de0af5b0b96eb772d3e\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f9ad1836d0996b75e71d7ec3a7dedadf\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5e224072ffe52f64a1bb052d3c184ad4\transformed\navigation-runtime-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-compose:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\426c63250df7d9d55eed441806c11750\transformed\navigation-compose-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-android:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\4f02feda038f3089e5e83eacdc718719\transformed\material3-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material:material-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8ddfc5baae8300cedcff136dc155ab99\transformed\material-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\053e25d827d616fa3de90f6998e96af3\transformed\material-ripple-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0ddd15a4a24187071f68c0e53cdf795b\transformed\foundation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d530af825102892633698d6084463a2d\transformed\foundation-layout-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fe92ce42e349e8b5d2bce7659ab2fc5b\transformed\animation-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\005dd6ac25097874437b4b0dabcf3a92\transformed\animation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9efdf81ab685aa39bebbfbae27e426\transformed\ui-tooling-data-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e09159b7b9b126e32b1b7d1401a97d4b\transformed\ui-unit-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\bce75b85e989b01e91dad922cd4cc1c5\transformed\ui-geometry-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\407171d1aafee2af6f09df32ac2da4c3\transformed\ui-util-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\787d07bfcef3730734b0b116e00ce61d\transformed\ui-text-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0eb92ce94f237d519e1bab13ee2365b9\transformed\ui-tooling-preview-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6784da59b188c489599a218179ade7a3\transformed\ui-graphics-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\82e38f96e08c4a4d63f4c0b12704b89c\transformed\material-icons-extended-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ffa0c2e514b68efc6ee314e7cce4ee98\transformed\material-icons-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [io.github.jan-tennert.supabase:functions-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\48a8558a1346033150da6d3f7dd5babc\transformed\functions-kt-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [io.github.jan-tennert.supabase:realtime-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e0749db5148a19247ed92907d1dc6e96\transformed\realtime-kt-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [io.github.jan-tennert.supabase:postgrest-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c3721b7c990447c4e550df14233cc372\transformed\postgrest-kt-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:2:1-20:12
+MERGED from [io.github.jan-tennert.supabase:supabase-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1cdbb7c5eca4fad503f16359465f6e4b\transformed\supabase-kt-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.fragment:fragment:1.5.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8a00d9d08490fa3feaac01e2730798ed\transformed\fragment-1.5.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b24540e137e799a1bbf17991f7261886\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0cd34917afe4dc446c102321c6aeb201\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\636c9f08e4869b89b9fa590b8cbb7842\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0f4a6734d3ba492af61f97560de6084e\transformed\lifecycle-viewmodel-2.8.7\AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e2e9f0920334d7ce2544f05a142260f8\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5437488ce58dec012ccdcc09722f26f8\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1970e4547c9d44ec26549aa04a5cd0d6\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb433741cde5c61bc39458aec53a6447\transformed\lifecycle-livedata-core-ktx-2.8.7\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf21280f3797476d0da9b92e03f2c55d\transformed\lifecycle-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\48e384ae2cf31a32c02b3d35843f125c\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\17a5369437df42ec999dcad4bb958aba\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fde0fb75705858a4d22fb4724a062a8b\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\72ab9891ea56acfe684afd1590a58869\transformed\lifecycle-livedata-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fb1a045178b4eeefb5cdee83d455dfc8\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf97d5cffc6aa7770d8c1707e6065008\transformed\ui-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.activity:activity-compose:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\a222db659a292218645ddc39fb6eea1a\transformed\activity-compose-1.9.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\a777997f84c0ec15218716785c6da9fe\transformed\activity-ktx-1.9.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3b36b0c2dbe7ee3110f7e8b7dd7c2949\transformed\activity-1.9.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ce20a1ae363b1d6e2ae1e246f1d593ca\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat-resources:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\950078109aa997dcbdc548ae65d41030\transformed\appcompat-resources-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3edff7eec90638000b5b590c78b0577b\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3b3165b5a011b179e271e56ab904240e\transformed\autofill-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf5437c47e737446d9671c6a896b9637\transformed\graphics-path-1.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d0b0c8efc94ea84e7538f398844e41b3\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.browser:browser:1.8.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1864744349aa8beef8b1db15116fc737\transformed\browser-1.8.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f09f84e9782db8141b29fedaf9c34b25\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8284abcd9c7e704ce4241ce533555358\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\848d4b92638ffd6d648be12321219d1b\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5b92e0fc7146db6764db1419990c3c43\transformed\core-ktx-1.13.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-core-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\336e17038c7bc1eb66f88adfc29802e4\transformed\datastore-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\53d738e895f0a784d9647b1ad314267a\transformed\datastore-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5cdbb26635083db139c94a0241aca2cb\transformed\datastore-preferences-release\AndroidManifest.xml:17:1-22:12
+MERGED from [com.russhwolf:multiplatform-settings-coroutines-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\2a92d474c370595906d8949fcfa04b5d\transformed\multiplatform-settings-coroutines-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\49e49e96199ba60e3bcc196ca1923116\transformed\runtime-saveable-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5ba3b0562dfe04b10104c64906e38591\transformed\runtime-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\628cebafeca8ca41ca37f4b1d66294d9\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.security:security-crypto:1.1.0-alpha06] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\84e3333f0bdcc6eeed03ad938dca6906\transformed\security-crypto-1.1.0-alpha06\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e736d0220cbf49d4bc09d3b73e6de479\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\543a51d6895aa42953763cc95748bf52\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\67b50389dfbdcea90d9194210b7ca077\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\36090b0d4f43ebc4df7596be1501f3c9\transformed\tracing-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d243bd172f08e3c1c13ef002eec8207c\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.soywiz.korlibs.krypto:krypto-android:4.0.10] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\7a4507c29cb321e35b31b30ac90dce6f\transformed\krypto-debug\AndroidManifest.xml:2:1-9:12
+MERGED from [com.russhwolf:multiplatform-settings-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3aa5891ce8bd17800d1081796f2e48a3\transformed\multiplatform-settings-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [co.touchlab:kermit-android-debug:2.0.4] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ee5fd19cdb715ee6397ce24130d7fb91\transformed\kermit-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [co.touchlab:kermit-core-android-debug:2.0.4] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e31f763f2c9e3aaf08a9299306e881e4\transformed\kermit-core-debug\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.dagger:dagger-lint-aar:2.52] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\7547bdfe87d86e8c28595b784f834425\transformed\dagger-lint-aar-2.52\AndroidManifest.xml:16:1-19:12
+	package
+		INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:5:5-67
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:5:22-64
+uses-permission#android.permission.USE_BIOMETRIC
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:8:5-72
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:24:5-72
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:24:5-72
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:8:22-69
+uses-permission#android.permission.USE_FINGERPRINT
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:9:5-74
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:27:5-74
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:27:5-74
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:9:22-71
+application
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:11:5-34:19
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:11:5-34:19
+MERGED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:8:5-18:19
+MERGED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:8:5-18:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e736d0220cbf49d4bc09d3b73e6de479\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e736d0220cbf49d4bc09d3b73e6de479\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:23:5-33:19
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:23:5-29:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:19:9-36
+	android:label
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:17:9-41
+	android:fullBackupContent
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:15:9-54
+	android:roundIcon
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:18:9-54
+	android:icon
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:16:9-43
+	android:allowBackup
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:13:9-36
+	android:theme
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:20:9-47
+	android:networkSecurityConfig
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:21:9-69
+	android:dataExtractionRules
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:14:9-65
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:12:9-37
+activity#online.rucuso.sms.MainActivity
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:23:9-32:20
+	android:screenOrientation
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:27:13-49
+	android:windowSoftInputMode
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:26:13-55
+	android:exported
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:24:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:28:13-31:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:29:17-69
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:29:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:30:17-77
+	android:name
+		ADDED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml:30:27-74
+uses-sdk
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9edc454e4b18d3038743dc81d32c92\transformed\biometric-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e66dfe8761f51bd826ba3094ec1fa6e3\transformed\appcompat-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e66dfe8761f51bd826ba3094ec1fa6e3\transformed\appcompat-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.hilt:hilt-navigation-compose:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8a350b24d552e217c632dfdadcbf694a\transformed\hilt-navigation-compose-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-navigation-compose:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8a350b24d552e217c632dfdadcbf694a\transformed\hilt-navigation-compose-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-navigation:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf7c52a66b0ed7b8377e991c9de86d8f\transformed\hilt-navigation-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-navigation:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf7c52a66b0ed7b8377e991c9de86d8f\transformed\hilt-navigation-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.dagger:hilt-android:2.52] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\efe1eb5ec7a04a651f85219455b74c4f\transformed\hilt-android-2.52\AndroidManifest.xml:18:3-42
+MERGED from [com.google.dagger:hilt-android:2.52] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\efe1eb5ec7a04a651f85219455b74c4f\transformed\hilt-android-2.52\AndroidManifest.xml:18:3-42
+MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b562d3b58762ac6f2f3f8025f01d8e7b\transformed\navigation-common-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b562d3b58762ac6f2f3f8025f01d8e7b\transformed\navigation-common-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\807e42290c7a9de0af5b0b96eb772d3e\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\807e42290c7a9de0af5b0b96eb772d3e\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f9ad1836d0996b75e71d7ec3a7dedadf\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f9ad1836d0996b75e71d7ec3a7dedadf\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5e224072ffe52f64a1bb052d3c184ad4\transformed\navigation-runtime-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5e224072ffe52f64a1bb052d3c184ad4\transformed\navigation-runtime-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\426c63250df7d9d55eed441806c11750\transformed\navigation-compose-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose:2.8.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\426c63250df7d9d55eed441806c11750\transformed\navigation-compose-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\4f02feda038f3089e5e83eacdc718719\transformed\material3-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\4f02feda038f3089e5e83eacdc718719\transformed\material3-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material:material-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8ddfc5baae8300cedcff136dc155ab99\transformed\material-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8ddfc5baae8300cedcff136dc155ab99\transformed\material-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\053e25d827d616fa3de90f6998e96af3\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\053e25d827d616fa3de90f6998e96af3\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0ddd15a4a24187071f68c0e53cdf795b\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0ddd15a4a24187071f68c0e53cdf795b\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d530af825102892633698d6084463a2d\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d530af825102892633698d6084463a2d\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fe92ce42e349e8b5d2bce7659ab2fc5b\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fe92ce42e349e8b5d2bce7659ab2fc5b\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\005dd6ac25097874437b4b0dabcf3a92\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\005dd6ac25097874437b4b0dabcf3a92\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9efdf81ab685aa39bebbfbae27e426\transformed\ui-tooling-data-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb9efdf81ab685aa39bebbfbae27e426\transformed\ui-tooling-data-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e09159b7b9b126e32b1b7d1401a97d4b\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e09159b7b9b126e32b1b7d1401a97d4b\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\bce75b85e989b01e91dad922cd4cc1c5\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\bce75b85e989b01e91dad922cd4cc1c5\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\407171d1aafee2af6f09df32ac2da4c3\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\407171d1aafee2af6f09df32ac2da4c3\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\787d07bfcef3730734b0b116e00ce61d\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\787d07bfcef3730734b0b116e00ce61d\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0eb92ce94f237d519e1bab13ee2365b9\transformed\ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0eb92ce94f237d519e1bab13ee2365b9\transformed\ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6784da59b188c489599a218179ade7a3\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6784da59b188c489599a218179ade7a3\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\82e38f96e08c4a4d63f4c0b12704b89c\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\82e38f96e08c4a4d63f4c0b12704b89c\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ffa0c2e514b68efc6ee314e7cce4ee98\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ffa0c2e514b68efc6ee314e7cce4ee98\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:functions-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\48a8558a1346033150da6d3f7dd5babc\transformed\functions-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:functions-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\48a8558a1346033150da6d3f7dd5babc\transformed\functions-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:realtime-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e0749db5148a19247ed92907d1dc6e96\transformed\realtime-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:realtime-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e0749db5148a19247ed92907d1dc6e96\transformed\realtime-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:postgrest-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c3721b7c990447c4e550df14233cc372\transformed\postgrest-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:postgrest-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c3721b7c990447c4e550df14233cc372\transformed\postgrest-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:6:5-44
+MERGED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:6:5-44
+MERGED from [io.github.jan-tennert.supabase:supabase-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1cdbb7c5eca4fad503f16359465f6e4b\transformed\supabase-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [io.github.jan-tennert.supabase:supabase-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1cdbb7c5eca4fad503f16359465f6e4b\transformed\supabase-kt-debug\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.fragment:fragment:1.5.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8a00d9d08490fa3feaac01e2730798ed\transformed\fragment-1.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.5.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8a00d9d08490fa3feaac01e2730798ed\transformed\fragment-1.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b24540e137e799a1bbf17991f7261886\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b24540e137e799a1bbf17991f7261886\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0cd34917afe4dc446c102321c6aeb201\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0cd34917afe4dc446c102321c6aeb201\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\636c9f08e4869b89b9fa590b8cbb7842\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\636c9f08e4869b89b9fa590b8cbb7842\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0f4a6734d3ba492af61f97560de6084e\transformed\lifecycle-viewmodel-2.8.7\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\0f4a6734d3ba492af61f97560de6084e\transformed\lifecycle-viewmodel-2.8.7\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e2e9f0920334d7ce2544f05a142260f8\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e2e9f0920334d7ce2544f05a142260f8\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5437488ce58dec012ccdcc09722f26f8\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5437488ce58dec012ccdcc09722f26f8\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1970e4547c9d44ec26549aa04a5cd0d6\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1970e4547c9d44ec26549aa04a5cd0d6\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb433741cde5c61bc39458aec53a6447\transformed\lifecycle-livedata-core-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\eb433741cde5c61bc39458aec53a6447\transformed\lifecycle-livedata-core-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf21280f3797476d0da9b92e03f2c55d\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf21280f3797476d0da9b92e03f2c55d\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\48e384ae2cf31a32c02b3d35843f125c\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\48e384ae2cf31a32c02b3d35843f125c\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\17a5369437df42ec999dcad4bb958aba\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\17a5369437df42ec999dcad4bb958aba\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fde0fb75705858a4d22fb4724a062a8b\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fde0fb75705858a4d22fb4724a062a8b\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\72ab9891ea56acfe684afd1590a58869\transformed\lifecycle-livedata-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\72ab9891ea56acfe684afd1590a58869\transformed\lifecycle-livedata-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fb1a045178b4eeefb5cdee83d455dfc8\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\fb1a045178b4eeefb5cdee83d455dfc8\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf97d5cffc6aa7770d8c1707e6065008\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf97d5cffc6aa7770d8c1707e6065008\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\a222db659a292218645ddc39fb6eea1a\transformed\activity-compose-1.9.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\a222db659a292218645ddc39fb6eea1a\transformed\activity-compose-1.9.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\a777997f84c0ec15218716785c6da9fe\transformed\activity-ktx-1.9.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\a777997f84c0ec15218716785c6da9fe\transformed\activity-ktx-1.9.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3b36b0c2dbe7ee3110f7e8b7dd7c2949\transformed\activity-1.9.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.9.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3b36b0c2dbe7ee3110f7e8b7dd7c2949\transformed\activity-1.9.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ce20a1ae363b1d6e2ae1e246f1d593ca\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ce20a1ae363b1d6e2ae1e246f1d593ca\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\950078109aa997dcbdc548ae65d41030\transformed\appcompat-resources-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat-resources:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\950078109aa997dcbdc548ae65d41030\transformed\appcompat-resources-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3edff7eec90638000b5b590c78b0577b\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3edff7eec90638000b5b590c78b0577b\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3b3165b5a011b179e271e56ab904240e\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3b3165b5a011b179e271e56ab904240e\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf5437c47e737446d9671c6a896b9637\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\cf5437c47e737446d9671c6a896b9637\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d0b0c8efc94ea84e7538f398844e41b3\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d0b0c8efc94ea84e7538f398844e41b3\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.browser:browser:1.8.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1864744349aa8beef8b1db15116fc737\transformed\browser-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.browser:browser:1.8.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1864744349aa8beef8b1db15116fc737\transformed\browser-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f09f84e9782db8141b29fedaf9c34b25\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f09f84e9782db8141b29fedaf9c34b25\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8284abcd9c7e704ce4241ce533555358\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\8284abcd9c7e704ce4241ce533555358\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\848d4b92638ffd6d648be12321219d1b\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\848d4b92638ffd6d648be12321219d1b\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5b92e0fc7146db6764db1419990c3c43\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5b92e0fc7146db6764db1419990c3c43\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\336e17038c7bc1eb66f88adfc29802e4\transformed\datastore-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\336e17038c7bc1eb66f88adfc29802e4\transformed\datastore-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\53d738e895f0a784d9647b1ad314267a\transformed\datastore-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\53d738e895f0a784d9647b1ad314267a\transformed\datastore-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5cdbb26635083db139c94a0241aca2cb\transformed\datastore-preferences-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5cdbb26635083db139c94a0241aca2cb\transformed\datastore-preferences-release\AndroidManifest.xml:20:5-44
+MERGED from [com.russhwolf:multiplatform-settings-coroutines-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\2a92d474c370595906d8949fcfa04b5d\transformed\multiplatform-settings-coroutines-debug\AndroidManifest.xml:5:5-44
+MERGED from [com.russhwolf:multiplatform-settings-coroutines-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\2a92d474c370595906d8949fcfa04b5d\transformed\multiplatform-settings-coroutines-debug\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\49e49e96199ba60e3bcc196ca1923116\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\49e49e96199ba60e3bcc196ca1923116\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5ba3b0562dfe04b10104c64906e38591\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\5ba3b0562dfe04b10104c64906e38591\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\628cebafeca8ca41ca37f4b1d66294d9\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\628cebafeca8ca41ca37f4b1d66294d9\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.security:security-crypto:1.1.0-alpha06] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\84e3333f0bdcc6eeed03ad938dca6906\transformed\security-crypto-1.1.0-alpha06\AndroidManifest.xml:20:5-44
+MERGED from [androidx.security:security-crypto:1.1.0-alpha06] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\84e3333f0bdcc6eeed03ad938dca6906\transformed\security-crypto-1.1.0-alpha06\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e736d0220cbf49d4bc09d3b73e6de479\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e736d0220cbf49d4bc09d3b73e6de479\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:21:5-44
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:21:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\543a51d6895aa42953763cc95748bf52\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\543a51d6895aa42953763cc95748bf52\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\67b50389dfbdcea90d9194210b7ca077\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\67b50389dfbdcea90d9194210b7ca077\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\36090b0d4f43ebc4df7596be1501f3c9\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\36090b0d4f43ebc4df7596be1501f3c9\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d243bd172f08e3c1c13ef002eec8207c\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\d243bd172f08e3c1c13ef002eec8207c\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [com.soywiz.korlibs.krypto:krypto-android:4.0.10] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\7a4507c29cb321e35b31b30ac90dce6f\transformed\krypto-debug\AndroidManifest.xml:5:5-7:41
+MERGED from [com.soywiz.korlibs.krypto:krypto-android:4.0.10] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\7a4507c29cb321e35b31b30ac90dce6f\transformed\krypto-debug\AndroidManifest.xml:5:5-7:41
+MERGED from [com.russhwolf:multiplatform-settings-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3aa5891ce8bd17800d1081796f2e48a3\transformed\multiplatform-settings-debug\AndroidManifest.xml:5:5-44
+MERGED from [com.russhwolf:multiplatform-settings-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\3aa5891ce8bd17800d1081796f2e48a3\transformed\multiplatform-settings-debug\AndroidManifest.xml:5:5-44
+MERGED from [co.touchlab:kermit-android-debug:2.0.4] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ee5fd19cdb715ee6397ce24130d7fb91\transformed\kermit-debug\AndroidManifest.xml:5:5-44
+MERGED from [co.touchlab:kermit-android-debug:2.0.4] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ee5fd19cdb715ee6397ce24130d7fb91\transformed\kermit-debug\AndroidManifest.xml:5:5-44
+MERGED from [co.touchlab:kermit-core-android-debug:2.0.4] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e31f763f2c9e3aaf08a9299306e881e4\transformed\kermit-core-debug\AndroidManifest.xml:5:5-44
+MERGED from [co.touchlab:kermit-core-android-debug:2.0.4] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\e31f763f2c9e3aaf08a9299306e881e4\transformed\kermit-core-debug\AndroidManifest.xml:5:5-44
+MERGED from [com.google.dagger:dagger-lint-aar:2.52] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\7547bdfe87d86e8c28595b784f834425\transformed\dagger-lint-aar-2.52\AndroidManifest.xml:18:3-42
+MERGED from [com.google.dagger:dagger-lint-aar:2.52] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\7547bdfe87d86e8c28595b784f834425\transformed\dagger-lint-aar-2.52\AndroidManifest.xml:18:3-42
+	android:targetSdkVersion
+		INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\Sazo Tronics\Desktop\rucuso\android-app\app\src\main\AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:9:9-17:20
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:24:9-32:20
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:24:9-32:20
+MERGED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:24:9-28:34
+MERGED from [androidx.startup:startup-runtime:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\f66b80f2879b7676c81aff74dbadd5b5\transformed\startup-runtime-1.2.0\AndroidManifest.xml:24:9-28:34
+	tools:node
+		ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:13:13-31
+	android:authorities
+		ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:11:13-68
+	android:exported
+		ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:12:13-37
+	android:name
+		ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:10:13-67
+meta-data#io.github.jan.supabase.auth.SupabaseInitializer
+ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:14:13-16:52
+	android:value
+		ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:16:17-49
+	android:name
+		ADDED from [io.github.jan-tennert.supabase:auth-kt-android-debug:3.0.2] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\ac01b0f250b66ba4e34a945889160e76\transformed\auth-kt-debug\AndroidManifest.xml:15:17-79
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\b3668a14e6cc291a225b46626187c911\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\da23198a591c048e7f00a07977a36173\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+activity#androidx.activity.ComponentActivity
+ADDED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\c18a2bd91252907fac2e37a5359107d2\transformed\ui-test-manifest-1.7.3\AndroidManifest.xml:24:13-63
+activity#androidx.compose.ui.tooling.PreviewActivity
+ADDED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.7.3] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1c5122c53414719e23b337c5072f70de\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+permission#online.rucuso.sms.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+uses-permission#online.rucuso.sms.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\6430b43ea772260c826d2bd856d3e6d0\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+meta-data#com.russhwolf.settings.SettingsInitializer
+ADDED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [com.russhwolf:multiplatform-settings-no-arg-android-debug:1.2.0] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\1390815fb01e0a6083ccf01a76fdcace\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:30:17-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sazo Tronics\.gradle\caches\8.9\transforms\99d39320bdd41a125a485a932edd80c4\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92

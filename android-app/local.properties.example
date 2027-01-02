@@ -1,0 +1,12 @@
+# Copy this file to local.properties and fill in your values.
+# local.properties is in .gitignore — NEVER commit real credentials.
+
+# --- Supabase (anon/publishable key only — safe to include in APK) ----------
+supabase.url=https://ratxhdnjigwuehcrzosm.supabase.co
+supabase.anon_key=PASTE_YOUR_ANON_KEY_HERE
+
+# --- Android release signing ------------------------------------------------
+# signing.keystore=/absolute/path/to/release.jks
+# signing.store_password=
+# signing.key_alias=rucuso-sms
+# signing.key_password=

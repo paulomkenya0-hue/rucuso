@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "online.rucuso.sms.app-debug-66:/xml_network_security_config.xml.flat",
+        "source": "online.rucuso.sms.app-main-68:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "online.rucuso.sms.app-debug-66:/xml_data_extraction_rules.xml.flat",
+        "source": "online.rucuso.sms.app-main-68:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "online.rucuso.sms.app-debug-66:/xml_backup_rules.xml.flat",
+        "source": "online.rucuso.sms.app-main-68:/xml/backup_rules.xml"
+    }
+]
