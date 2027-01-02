@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const {patchHtml}=require('../apply-rucuso-v2-phase4.cjs');
+const sample='<html><head><meta name="theme-color" content="#142b4b"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'"></head><body class="public-milk ru-v2"><form id="f"><input name="reg" required><button onclick="send()">Send</button></form><script src="/js/admin-sms-fee.js"></script><div hidden data-perm="x">Private</div></body></html>';
+test('idempotent',()=>{const x=patchHtml(sample,'home');assert.equal(patchHtml(x,'home'),x)});
+test('existing classes preserved',()=>assert.match(patchHtml(sample,'home'),/public-milk ru-v2 ru-phase4 ru-phase4-home/));
+test('form and permission markup unchanged',()=>{const x=patchHtml(sample,'admin');assert.ok(x.includes(sample.slice(sample.indexOf('<form'),sample.indexOf('</body>'))))});
+test('CSP unchanged',()=>assert.ok(patchHtml(sample,'home').includes('content="default-src \'self\'"')));
+test('admin referrer policy',()=>assert.match(patchHtml(sample,'admin'),/name="referrer" content="no-referrer"/));
+test('existing referrer preserved',()=>{const x=sample.replace('</head>','<meta name="referrer" content="same-origin"></head>');assert.equal((patchHtml(x,'admin').match(/name="referrer"/g)||[]).length,1)});
+test('public theme-color changed',()=>assert.match(patchHtml(sample,'home'),/name="theme-color" content="#073d34"/));
+test('theme appended after existing assets',()=>{const x=patchHtml(sample.replace('</head>','<link rel="stylesheet" href="/old.css"></head>'),'home');assert.ok(x.indexOf('/old.css')<x.indexOf('/css/rucuso-v2-phase4.css'))});
+test('reject malformed input',()=>assert.throws(()=>patchHtml('<body>','home')));
+test('CSS has dark and reduced motion support',()=>{const css=fs.readFileSync(path.join(__dirname,'../css/rucuso-v2-phase4.css'),'utf8');assert.match(css,/data-theme=dark/);assert.match(css,/prefers-reduced-motion/);assert.doesNotMatch(css,/\[hidden\].*display\s*:\s*(block|flex|grid)/)});

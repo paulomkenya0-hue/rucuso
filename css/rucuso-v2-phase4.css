@@ -1,0 +1,96 @@
+/* Phase 4: Forest / Emerald. Load last; no application state or visibility changes. */
+body.ru-phase4 {
+  --navy:#09644f; --navy-700:#073d34; --navy2:#08735a;
+  --gold:#e4a74b; --gold-soft:#f5dfb8; --gold-ink:#30230f; --gold-text:#805217;
+  --bg:#f3f6f2; --bg-alt:#e5efe8; --cream:#f5f4ec; --cream-soft:#e9ede3;
+  --surface:#fff; --card:#fff; --border:#d2e0d7; --border-strong:#9ebaaa;
+  --text:#18332c; --text-strong:#102a24; --muted:#4c665e; --muted-2:#526960;
+  --brand-heading:#123b30; --brand-soft:#e0f1e8; --brand-button:#09644f;
+  --brand-button-hover:#074a3d; --brand-button-ink:#fff;
+  --v2-navy:#073d34; --v2-blue:#09644f; --v2-gold:#e4a74b;
+  --ru2-accent:#09644f; --ru2-ink:#123b30; --ru2-soft:#e0f1e8;
+  --font-display:var(--font-sans,system-ui); --radius:14px; --radius-lg:22px;
+  --shadow-sm:0 2px 8px #123b300b; --shadow-md:0 10px 32px #123b3010;
+  --v2-shadow:0 4px 20px #123b300d;
+  background:var(--bg); color:var(--text); accent-color:var(--brand-button);
+}
+html[data-theme=dark] body.ru-phase4 {
+  --navy:#9ce0bb; --navy2:#9ce0bb; --navy-700:#073d34;
+  --gold:#e9b762; --gold-soft:#f4dbad; --gold-text:#f4dbad;
+  --bg:#101f1b; --bg-alt:#1b332b; --cream:#1b332b; --cream-soft:#203b31;
+  --surface:#172c25; --card:#172c25; --border:#365348; --border-strong:#527565;
+  --text:#e6f5ec; --text-strong:#f1fff6; --muted:#b3c9bd; --muted-2:#b3c9bd;
+  --brand-heading:#e6f5ec; --brand-soft:#23483a; --brand-button:#a1e3bb;
+  --brand-button-hover:#c0f1d2; --brand-button-ink:#102a24;
+  --ru2-accent:#a1e3bb; --ru2-ink:#e6f5ec; --ru2-soft:#23483a;
+  --shadow-sm:none; --shadow-md:none; --v2-shadow:none;
+}
+.ru-phase4 :is(a,button,input,select,textarea,summary):focus-visible {outline:3px solid var(--ru2-accent);outline-offset:3px}
+.ru-phase4 :is(.btn--primary,.btn-primary,.ru3-btn):not(:disabled) {background:var(--brand-button);color:var(--brand-button-ink);border-color:var(--brand-button)}
+.ru-phase4 :is(.btn--primary,.btn-primary,.ru3-btn):hover:not(:disabled) {background:var(--brand-button-hover);color:var(--brand-button-ink);border-color:var(--brand-button-hover)}
+.ru-phase4 :is(.card,.panel,.study-form,.study-card,.ru3-panel,.ru3-tile) {background:var(--surface);color:var(--text);border-color:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.ru-phase4 :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select) {border-color:var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text)}
+.ru-phase4 :is(.ru2-form-progress,.ru3-preview) {border-color:var(--border)}
+.ru-phase4 .ru2-service-list {box-shadow:var(--shadow-md)}
+.ru-phase4 .ru3-preview {border-left-color:var(--gold)}
+.ru-phase4 .v2-notice {border-radius:18px;border-left:5px solid #b77a25;box-shadow:var(--shadow-sm)}
+.ru-phase4 .v2-notice a {background:#073d34}
+html[data-theme=dark] .ru-phase4 .v2-notice a {background:#e9b762;color:#102a24!important}
+/* Public portal: lighter editorial header, compact service-first home. */
+.ru-phase4-home .utilitybar {background:#073d34;color:#e6f5ec;border:0}
+.ru-phase4-home .utilitybar a {color:inherit}
+.ru-phase4-home .siteheader {background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.ru-phase4-home .siteheader .brand__name {color:var(--brand-heading);font-weight:800;letter-spacing:-.04em}
+.ru-phase4-home .navlist a {border-radius:999px}
+.ru-phase4-home .navlist a.active,.ru-phase4-home .navlist a[aria-current=page] {background:var(--brand-soft);color:var(--navy)}
+.ru-phase4-home .hero {width:calc(100% - 32px);max-width:1240px;margin:16px auto 0;padding:0;border:1px solid var(--border);border-radius:28px;background:var(--brand-soft);color:var(--text);overflow:hidden;box-shadow:var(--shadow-md)}
+.ru-phase4-home .hero__inner {max-width:none;width:100%;padding:clamp(22px,4vw,52px);gap:clamp(20px,4vw,44px);align-items:center}
+.ru-phase4-home .hero__title,.ru-phase4-home .hero__title em {color:var(--text-strong);max-width:none}
+.ru-phase4-home .hero__title {font-size:clamp(2.65rem,6vw,5rem);font-weight:800;line-height:1.02;letter-spacing:-.065em;margin-bottom:18px}
+.ru-phase4-home .hero__title em {font-size:clamp(1.2rem,2.7vw,2rem);line-height:1.22;letter-spacing:-.035em;margin-top:15px;font-weight:650}
+.ru-phase4-home .hero__eyebrow,.ru-phase4-home .hero__eyebrow span {color:var(--navy)}
+.ru-phase4-home .hero__lede {color:var(--muted);font-size:1rem;line-height:1.65}
+.ru-phase4-home .hero .btn--primary {background:var(--brand-button);border-color:var(--brand-button);color:var(--brand-button-ink);border-radius:12px;padding:12px 20px}
+.ru-phase4-home .hero .btn--primary:hover {background:var(--brand-button-hover);color:var(--brand-button-ink)}
+.ru-phase4-home .hero__panel {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#073d34;border:0;border-radius:22px;padding:18px;color:#fff;box-shadow:none}
+.ru-phase4-home .hero__panel::before {content:'';display:block;grid-column:1/-1;min-height:115px;border-radius:12px;background:linear-gradient(0deg,#073d3440,#073d3410),url('../assets/rucu-campus-hero.webp') center 47%/cover no-repeat}
+.ru-phase4-home .hero__panel h2 {grid-column:1/-1;color:#d7f0e1;margin:5px 0;font-size:.75rem;letter-spacing:.08em}
+.ru-phase4-home .hero__stat {display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:7px;padding:12px!important;border:1px solid #ffffff25;border-radius:12px;background:#ffffff0b;min-width:0}
+.ru-phase4-home .hero__stat b {font-family:inherit;color:#fff;font-size:1.45rem;min-width:0}
+.ru-phase4-home .hero__stat span {grid-column:1/-1;color:#d7f0e1;font-size:.76rem;line-height:1.35;overflow-wrap:anywhere}
+.ru-phase4-home .hero__stat svg {color:#a1e3bb;stroke:currentColor;width:22px;height:22px}
+.ru-phase4-home .home-priority-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ru-phase4-home .home-service {border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);background:var(--surface)}
+.ru-phase4-home .home-service svg,.ru-phase4-home .servicecard__icon {background:var(--brand-soft);color:var(--navy);stroke:var(--navy);border-radius:14px}
+.ru-phase4-home .home-service h3 {font-size:1.15rem;letter-spacing:-.02em}
+.ru-phase4-home .home-service:hover {border-color:var(--ru2-accent)}
+.ru-phase4-home :is(.quickcard,.servicecard,.leadercard,.parlcard) {border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm)}
+.ru-phase4-home .home-disclosure {border-radius:14px;box-shadow:none}
+.ru-phase4-home .sitefooter {background:#073d34;color:#e6f5ec}
+.ru-phase4-home .v2-bottom {background:var(--surface);border-color:var(--border)}
+.ru-phase4-home .v2-bottom button:first-child {color:var(--navy)}
+/* Service forms and admin workspace. Preserve native visibility/permissions. */
+.ru-phase4-service .study-header {border-color:var(--border)}
+.ru-phase4-service .study-intro {background:var(--brand-soft);border:1px solid var(--border);border-radius:22px;padding:clamp(18px,3vw,34px);margin-block:18px}
+.ru-phase4-service .study-intro h1 {color:var(--text-strong)}
+.ru-phase4-admin header.top {background:#073d34;color:#fff}
+.ru-phase4-admin .sidebar {background:#073d34;color:#e6f5ec;border-color:#073d34}
+.ru-phase4-admin .sidebar a {color:#d7f0e1}
+.ru-phase4-admin .sidebar a.active,.ru-phase4-admin .sidebar a[aria-current=page] {background:#ffffff20;color:#fff;box-shadow:inset 3px 0 #a1e3bb}
+.ru-phase4-admin .pagehead {border:1px solid var(--border);background:var(--brand-soft);border-radius:18px;padding:20px;margin-bottom:22px}
+.ru-phase4-admin .pagehead h2 {color:var(--text-strong);font-size:clamp(1.25rem,2vw,1.65rem);letter-spacing:-.035em}
+.ru-phase4-admin .pagehead .accent {background:var(--ru2-accent)}
+.ru-phase4-admin .statgrid .card {text-align:left;padding:18px;border-top:3px solid var(--ru2-accent)}
+.ru-phase4-admin .statgrid .card b {color:var(--navy);font-size:clamp(1.5rem,2.5vw,2rem);font-variant-numeric:tabular-nums}
+.ru-phase4-admin .statgrid .card span {font-size:.78rem;color:var(--muted)}
+.ru-phase4-admin .pagetools {border-left-color:var(--ru2-accent)}
+.ru-phase4-admin :is(.bar-fill,.dashboard-status-row__track>span) {background:var(--ru2-accent)}
+.ru-phase4-admin :is(.content,.main) {min-width:0}
+@media(max-width:850px){.ru-phase4-home .home-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ru-phase4-home .hero{border-radius:20px;margin-top:10px}.ru-phase4-home .hero__inner{padding:20px;gap:20px}.ru-phase4-home .hero__panel{padding:12px;gap:8px}.ru-phase4-home .hero__panel::before{min-height:92px}.ru-phase4-home .home-service{padding:15px}.ru-phase4-admin .pagehead{padding:14px}.ru-phase4-admin .statgrid .card{padding:13px}}
+@media(max-width:350px){.ru-phase4-home .home-priority-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ru-phase4 :is(.home-service,.quickcard,.leadercard,.btn){transition:none;transform:none!important}}
+/* Remove legacy dark-hero text effects now that the hero is light. */
+.ru-phase4-home .hero__title,.ru-phase4-home .hero__title em {text-shadow:none}
+.ru-phase4-home .utilitybar .utilitybar__item a {color:#e6f5ec}
+.ru-phase4-home .utilitybar .utilitybar__item a:hover {color:#fff;text-decoration:underline}
