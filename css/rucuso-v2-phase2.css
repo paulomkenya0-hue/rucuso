@@ -1,0 +1,53 @@
+/* Phase 2: scoped styles, preserving existing themes, IDs and handlers. */
+.ru-phase2 { --ru2-accent:#245b9e; --ru2-ink:#142b4b; --ru2-soft:#eef4fb; }
+html[data-theme=dark] .ru-phase2 { --ru2-accent:#91bfff; --ru2-ink:#e3edff; --ru2-soft:#202e43; }
+.ru-phase2 [hidden] { display:none!important; }
+.ru-phase2 :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--ru2-accent);outline-offset:3px; }
+.ru-phase2-service .study-shell { max-width:1120px; }
+.ru-phase2-service .study-header { padding-bottom:16px; }
+.ru-phase2-service .study-intro h1 { font-size:clamp(1.65rem,3.8vw,2.75rem);line-height:1.18;letter-spacing:-.035em; }
+.ru-phase2-service .study-intro { padding-block:28px 18px; }
+.ru2-service-nav { position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;padding:10px 0;border-bottom:1px solid var(--border,#dce3ed);font-size:.875rem; }
+.ru2-service-nav .ru2-home-link { color:var(--ru2-accent);font-weight:650; }
+.ru2-current { font-weight:650;overflow-wrap:anywhere; }
+.ru2-separator { color:var(--muted,#64748b); }
+.ru2-service-menu { margin-left:auto;position:relative; }
+.ru2-service-menu summary { cursor:pointer;display:list-item;min-height:44px;padding:11px 13px;border:1px solid var(--border,#dce3ed);border-radius:10px;background:var(--surface,#fff);font-weight:650; }
+.ru2-service-list { position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:min(360px,calc(100vw - 40px));max-height:min(62vh,460px);overflow:auto;padding:8px;border:1px solid var(--border,#dce3ed);border-radius:14px;background:var(--surface,#fff);box-shadow:0 12px 32px #142b4b26; }
+.ru2-service-list a { display:grid;gap:2px;padding:11px 12px;border-radius:9px;color:var(--text,#142b4b);text-decoration:none; }
+.ru2-service-list a:hover,.ru2-service-list a[aria-current=page] { background:var(--ru2-soft); }
+.ru2-service-list small { color:var(--muted,#64748b);font-size:.75rem; }
+.ru-phase2-service form[data-ru-phase2-form] { border-radius:16px;min-width:0; }
+.ru2-form-progress { padding:15px 16px;margin-bottom:22px;border:1px solid var(--border,#dce3ed);border-radius:12px;background:var(--ru2-soft); }
+.ru2-progress-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.875rem;color:var(--ru2-ink); }
+.ru2-progress-heading span { font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap; }
+.ru2-form-progress progress { appearance:none;display:block;width:100%;height:8px;margin:10px 0 8px;border:0;border-radius:20px;overflow:hidden;background:var(--border,#dce3ed);color:var(--ru2-accent);accent-color:var(--ru2-accent); }
+.ru2-form-progress progress::-webkit-progress-bar { background:var(--border,#dce3ed); }
+.ru2-form-progress progress::-webkit-progress-value { background:var(--ru2-accent);border-radius:20px; }
+.ru2-form-progress progress::-moz-progress-bar { background:var(--ru2-accent);border-radius:20px; }
+.ru2-progress-help { font-size:.75rem;color:var(--muted,#526175);margin:0;line-height:1.5; }
+.ru-phase2-service form[data-ru-phase2-form] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) { min-width:0;max-width:100%;font-size:max(16px,1rem);border-radius:9px; }
+.ru-phase2-service form[data-ru-phase2-form] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,button[type=submit]) { min-height:44px; }
+.ru-phase2-service form[data-ru-phase2-form] textarea { resize:vertical; }
+.ru-phase2-service form[data-ru-phase2-form] :is(input,select,textarea)[aria-invalid=true] { border-color:#b91c1c;outline:1px solid #b91c1c; }
+.ru2-status { padding:12px 14px;border:1px solid var(--border,#dce3ed);border-radius:10px;overflow-wrap:anywhere;line-height:1.55; }
+.ru2-status[data-ru2-kind=loading] { background:var(--ru2-soft);color:var(--ru2-ink); }
+.ru2-status[data-ru2-kind=success] { border-color:#43875b; }
+.ru2-offline { background:#fff8e7;color:#593b09;border:1px solid #d9b35f;padding:12px;border-radius:10px;font-size:.875rem; }
+.ru2-submitting::before { content:'';display:inline-block;width:14px;height:14px;margin-inline-end:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:ru2-spin .8s linear infinite; }
+@keyframes ru2-spin { to {transform:rotate(360deg);} }
+.ru-phase2-admin .ru2-table-scroll { max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain; }
+.ru-phase2-admin :is(.main,.content,.study-shell) { min-width:0; }
+/* Legacy consoles use admin-modern.css. Scope overrides to their original class structure. */
+.ru-phase2-admin:not(.ru-v2) .sidebar { background:#142b4b; }
+.ru-phase2-admin:not(.ru-v2) .sidebar .nav a { border-radius:8px; }
+.ru-phase2-admin:not(.ru-v2) :is(.card,.panel) { border-radius:16px; }
+.ru-phase2-admin:not(.ru-v2) .btn-primary { background:#245b9e; }
+@media(max-width:640px){
+ .ru-phase2-service .study-form { padding:16px; }
+ .ru-phase2-service .study-fields { gap:14px; }
+ .ru-phase2-service form[data-ru-phase2-form] button[type=submit] { max-width:100%;white-space:normal; }
+ .ru2-service-menu { margin-left:auto; }
+ .ru2-form-progress { padding:12px; }
+}
+@media(prefers-reduced-motion:reduce){.ru2-submitting::before{animation:none;}}

@@ -1,0 +1,13 @@
+'use strict';
+const {test}=require('node:test');const a=require('node:assert/strict');
+const {patchHtml}=require('../apply-rucuso-v2-phase2.cjs');
+const {statusKind,normalizedPath,services}=require('../js/rucuso-v2-phase2.js');
+const html='<!doctype html><html><head><script src="/js/current.js"></script></head><body class="existing ru-v2"><form id="f"><input required name="name"></form></body></html>';
+test('preserves existing script, classes and form',()=>{const p=patchHtml(html,'service');a.ok(p.includes('<script src="/js/current.js"></script>'));a.ok(p.includes('existing ru-v2 ru-phase2 ru-phase2-service'));a.ok(p.includes('<form id="f"><input required name="name"></form>'));});
+test('idempotent',()=>{const p=patchHtml(html,'service');a.equal(patchHtml(p,'service'),p);});
+test('repairs missing asset individually',()=>{const p=patchHtml(html,'service').replace(/<script defer src="\/js\/rucuso-v2-phase2[^>]*><\/script>\n/,'');a.equal((patchHtml(p,'service').match(/rucuso-v2-phase2\.css/g)||[]).length,1);a.ok(patchHtml(p,'service').includes('/js/rucuso-v2-phase2.js'));});
+test('legacy class insertion',()=>a.ok(patchHtml('<html><head></head><body><main></main></body></html>','admin').includes('<body class="ru-phase2 ru-phase2-admin">')));
+test('rejects malformed document',()=>a.throws(()=>patchHtml('<html>','admin')));
+test('classifies known pending statuses',()=>{for(const s of ['Inapakia…','Inahifadhi taarifa zako…','Inatuma…'])a.equal(statusKind(s),'loading');});
+test('does not mislabel an error as success',()=>{a.equal(statusKind('Hatua haijakamilika'),'neutral');a.equal(statusKind('TAARIFA ZAKO ZIMEHIFADHIWA. USIJAZE TENA.'),'success');});
+test('all ten distinct service routes',()=>{a.equal(new Set(services.map(x=>x[0])).size,10);a.equal(normalizedPath('/heslb/index.html'),'/heslb/');});
